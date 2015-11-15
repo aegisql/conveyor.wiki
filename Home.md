@@ -11,3 +11,5 @@ It starts with creating an instance of the Builder. Builder can be empty or prov
 Classic Builder schema is usually insensitive to order of its building parts. However, decision when exactly call building process is critically important to obtain correct and consistent results. Knowledge about that exact moment is implicitly present in code which is using the Builder and providing building parts to it.
 
 ## What is Reactive Builder?
+
+Now imagine that different building parts arrive asynchronously from independent sources. You do not know which parts already arrived and which are not. You need to make a decision and build the Product as soon as all necessary part became available or discard the build.
