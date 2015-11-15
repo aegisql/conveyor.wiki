@@ -8,4 +8,6 @@ Schema below shows a typical time line for the builder pattern in a single threa
 
 It starts with creating an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrive, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard.
 
+Classic Builder schema is usually insensitive to order of its building parts. However, decision when exactly call building process is critically important to obtain correct and consistent results.
+
 ## What is Reactive Builder?
