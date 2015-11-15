@@ -4,5 +4,5 @@ The builder pattern is an object creation software design pattern. You can find 
 https://en.wikipedia.org/wiki/Builder_pattern 
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
-![Single Thread Builder](https://cvws.icloud-content.com/B/ARsawB7di-f8dwy8Jc1fBnuXDETSAdyhYRgD0v9i8ofrL-v2gncFBOv7/builder1.png?o=ArsJ9sRvniKmOg44FFIfS7-sE5zJ6IeowUPjm1aRd-Lg&v=1&x=3&a=Be-VNNBN0rBMA-McLw&e=1447559193&k=KPfOq22uD6Mg0IbrkiWN5w&fl=&r=b3fea440-b616-50e6-6e23-0945ac4c4ad3-1&ckc=com.apple.clouddocs&ckz=com.apple.CloudDocs&z=https%3A%2F%2Fp05-content.icloud.com&s=uI7u2p66QT218Npg2ria9aZGvJM&cd=i)
+![Single Thread Builder](https://cvws.icloud-content.com/B/ARsawB7di-f8dwy8Jc1fBnuXDETSAdyhYRgD0v9i8ofrL-v2gncFBOv7/builder1.png?o=ArsJ9sRvniKmOg44FFIfS7-sE5zJ6IeowUPjm1aRd-Lg&v=1&x=3&a=Be-VNNBN0rBMA-McLw&e=1447559193&k=KPfOq22uD6Mg0IbrkiWN5w&fl=&r=b3fea440-b616-50e6-6e23-0945ac4c4ad3-1&ckc=com.apple.clouddocs&ckz=com.apple.CloudDocs&z=https%3A%2F%2Fp05-content.icloud.com&s=uI7u2p66QT218Npg2ria9aZGvJM&cd=i height=100 width=50)
 ## What is Reactive Builder?
