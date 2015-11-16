@@ -39,3 +39,7 @@ The Conveyor interface copies a front part of the Java's [Queue](https://docs.or
 	public boolean offer(IN cart);
 ```
 It has one additional method which will be discussed later. Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
+
+## Classes
+
+
