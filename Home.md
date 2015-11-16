@@ -27,5 +27,8 @@ Its quite obvious that each Builder and its Building parts must possess some ID 
 
 ### Builder
 
-### Conveyor
+Of the product class is OUT than the Builder must implement a single method
 
+OUT build();
+
+### Conveyor
