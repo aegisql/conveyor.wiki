@@ -40,6 +40,9 @@ The Conveyor interface copies a front part of the Java's [Queue](https://docs.or
 ```
 It has one additional method which will be discussed later. Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
 
-## Classes
+### Delayed
 
+Since reactive building is time sensitive, we need to provide a mechanism to control elapsed time. Java has a standard [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface for that. We'll discuss details of its implementation later
+
+## Classes
 
