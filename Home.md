@@ -21,4 +21,4 @@ Now imagine that you have to build more than one Product objects (usually, much 
 Language in which Reactive Builder is now implemented is Java 8
 
 We can expect some features from the Reactive Builder that will make it useful and convenient.
-Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. Building process will have some well defined life span. 
+Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. Building process will have some well defined life span and Time To Live. 
