@@ -18,5 +18,7 @@ Now imagine that you have to build more than one Product objects (usually, much 
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.png height=100% width=100% alt="Reactive Builder">
 
+Language in which Reactive Builder is now implemented is Java 8
+
 We can expect some features from the Reactive Builder that will make it useful and convenient.
-Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. 
+Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. Building process will have some well defined life span. 
