@@ -42,7 +42,10 @@ It has one additional method which will be discussed later. Conveyor does not im
 
 ### Delayed
 
-Since reactive building is time sensitive, we need to provide a mechanism to control elapsed time. Java has a standard [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface for that. We'll discuss details of its implementation later
+Since reactive building is time sensitive, we need to provide a mechanism to control elapsed time. Java has a standard [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface for that. We'll discuss details of its implementation later. Delayed interface extends [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) and requires implementation of 2 methods.
+```java
+long getDelay(TimeUnit unit);
+int compareTo(Delayed other);
+```
 
 ## Classes
-
