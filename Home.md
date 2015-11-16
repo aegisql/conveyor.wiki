@@ -12,6 +12,6 @@ Classic Builder schema is usually insensitive to order of its building parts. Ho
 
 ## What is Reactive Builder?
 
-Now imagine that different building parts arrive asynchronously from independent sources. You do not know which parts already arrived and which are not. You need to make a decision and build the Product as soon as all necessary part became available or discard the build after certain awaiting time.
+Now imagine that you have to build more than one Product objects (usually, much more than one), and that different building parts arrive asynchronously from independent sources. It means that at every moment you can have several instances of the Building waiting for their parts, in different state of incompletion. You do not know which parts already arrived and which are not. You need to make a decision and build the Product as soon as all necessary part became available or discard the build after certain awaiting time. You also cannot make any assumptions about pace at which data arrive.
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.png height=100% width=100% alt="Reactive Builder">
