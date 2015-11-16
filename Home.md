@@ -25,11 +25,11 @@ Its quite obvious that each Builder and its Building parts must possess some ID 
 
 ## Interfaces
 
-### Builder
+### Supplier
 
-If the product class is OUT than the Builder must implement a single method
+If the Product class is OUT than the Builder must implement Java 8's [Supplier](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) interface with a single method
 ```java
-OUT build();
+OUT get();
 ```
 ### Conveyor
 
