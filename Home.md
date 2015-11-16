@@ -27,7 +27,7 @@ Its quite obvious that each Builder and its Building parts must possess some ID 
 
 ### Builder
 
-Of the product class is OUT than the Builder must implement a single method
+If the product class is OUT than the Builder must implement a single method
 ```java
 OUT build();
 ```
