@@ -32,3 +32,10 @@ If the product class is OUT than the Builder must implement a single method
 OUT build();
 ```
 ### Conveyor
+
+The Conveyor interface represents a font port of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
+```java
+	public boolean add(IN cart);
+	public boolean offer(IN cart);
+```
+
