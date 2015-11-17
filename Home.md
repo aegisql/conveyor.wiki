@@ -58,8 +58,27 @@ Smart labels go one step forward and keep a reference to a piece of Builder's co
 ```java
 BiConsumer<B, Object> getSetter();
 ```
-Code which is using Smart Labels is easier to read and support.
+Code which is using Smart Labels is easier to read and support.  SmartLabel implement Serializable interface.
 
 ## Classes
 ### Cart
-Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE it stores. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Details will be discussed later. Value can be pretty much anything. Cart and SmartLabel implement Serializable interface.
+Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Details will be discussed later. Value can be pretty much anything.
+
+Cart also contains two timestamps. One for the moment the Cart was created. The second one for the time in the future when the Cart will expire, or 0 if Cart never expires.
+
+Cart is immutable and Serializable. It has three constructors and two factories.
+```java
+//Creates unexpireable Cart
+public Cart(K k, V v, L label) 
+//Creates Cart with certain time to live
+public Cart(K k, V v, L label, long ttl, TimeUnit timeUnit)
+//Creates Cart that will expire at some known moment in the future. 
+public Cart(K k, V v, L label, long expiration) 
+
+//Create new Cart with new value and label keeping same expiration time
+public <L1,V1> Cart<K,V1,L1> nextCart(V1 newValue,L1 newLabel) 
+//Create new Cart with new value keeping same label and same expiration time
+//This can be useful when passing sequential data.
+public <V1> Cart<K,V1,L> nextCart(V1 newValue)
+
+```
