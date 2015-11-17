@@ -61,3 +61,5 @@ BiConsumer<B, Object> getSetter();
 Code which is using Smart Labels is easier to read and support.
 
 ## Classes
+### Cart
+Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE it stores. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Details will be discussed later. Value can be pretty much anything. Cart and SmartLabel implement Serializable interface.
