@@ -49,7 +49,7 @@ int compareTo(Delayed other);
 ```
 
 ### SmartLabel
-Labels used to tag some arbitrary building parts and bind those tags with certain Builder APIs. Smart tags go one step forward and keep a reference to piece of Builder code designated to process corresponding Building part SmartLabel  provides a method that returns a [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) for the builder and building part
+Labels used to tag building parts and bind those tags with certain Builder APIs. Smart tags go one step forward and keep a reference to a piece of Builder's code designated to process corresponding Building part. SmartLabel  provides a method that returns a [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) for the builder and building part
 ```java
 BiConsumer<B, Object> getSetter();
 ```
