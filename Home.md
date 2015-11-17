@@ -48,9 +48,16 @@ long getDelay(TimeUnit unit);
 int compareTo(Delayed other);
 ```
 
+### LabeledValueConsumer
+Labels used to tag building parts and bind those tags with certain Builder APIs. Java 8 does not have a TriConsumer interface, so we provided one that takes three input parameters. Label, Value and Builder. 
+```java
+public void accept(L label, V value, B builder);
+```
 ### SmartLabel
-Labels used to tag building parts and bind those tags with certain Builder APIs. Smart tags go one step forward and keep a reference to a piece of Builder's code designated to process corresponding Building part. SmartLabel  provides a method that returns a [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) for the builder and building part
+Smart labels go one step forward and keep a reference to a piece of Builder's code designated to process corresponding Building part. SmartLabel  provides a method that returns a [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) for the builder and building part
 ```java
 BiConsumer<B, Object> getSetter();
 ```
+Code which is using Smart Labels is easier to read and support.
+
 ## Classes
