@@ -94,6 +94,7 @@ public <V1> Cart<K,V1,L> nextCart(V1 newValue)
 
 ```
 ### AssemblingConveyor
+Main engine class.
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 ### Command
