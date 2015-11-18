@@ -60,6 +60,17 @@ BiConsumer<B, Object> getSetter();
 ```
 Code which is using Smart Labels is easier to read and support.  SmartLabel implement Serializable interface.
 
+### Testing and TestingState
+When Builder implements one of those interfaces, it tells the conveyor to use it for readiness evaluation instead of internal evaluator. This makes easier to implement more individual (object level) approach to readiness evaluation when it is necessary.
+The difference is that Testing interface uses very simple method
+```java
+public boolean test();
+```
+while TestState accepts additional context parameter
+```java
+boolean test(State<K> t);
+```
+
 ## Classes
 ### Cart
 Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Details will be discussed later. Value can be pretty much anything.
