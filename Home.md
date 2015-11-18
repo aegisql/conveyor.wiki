@@ -95,6 +95,7 @@ public <V1> Cart<K,V1,L> nextCart(V1 newValue)
 ```
 ### AssemblingConveyor
 ### ParallelConveyor
+Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 ### Command
 SmartLabel created specifically for the management queue Carts
 There are tree management commends:
