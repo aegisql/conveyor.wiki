@@ -96,4 +96,10 @@ public <V1> Cart<K,V1,L> nextCart(V1 newValue)
 ### AssemblingConveyor
 ### ParallelConveyor
 ### Command
+SmartLabel created specifically for the management queue
+There are tree management commends:
+* CREATE_BUILD
+* CANCEL_BUILD
+* TIMEOUT_BUILD
+
 ### State
