@@ -40,7 +40,7 @@ The Conveyor interface copies a front part of the Java's [Queue](https://docs.or
 	public boolean add(IN cart); //add command can throw IllegalStateException
 	public boolean offer(IN cart); //offer command does not throw exceptions
 
-        public boolean addCommand(Cart<K,?,Command> cart); //add management command bypassing main input queue
+	public boolean addCommand(Cart<K,?,Command> cart); //add management command bypassing main input queue
 ```
 Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
 
