@@ -70,7 +70,7 @@ public boolean test();
 ```
 while TestState accepts additional context parameter
 ```java
-boolean test(State<K> t);
+boolean test(State<K,L> state);
 ```
 
 ## Classes
