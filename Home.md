@@ -103,6 +103,20 @@ public <V1> Cart<K,V1,L> nextCart(V1 newValue)
 Main engine class.
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+
+ParallelConveyor has a constructor with a single parameter - number of internal Assembling Conveyors
+```java
+ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conveyor = new ParallelConveyor<>(4);
+```
+Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
+
+```java
+public int getCollectorSize(int idx)
+public int getInputQueueSize(int idx)
+public int getDelayedQueueSize(int idx) 
+public boolean isRunning(int idx)
+```
+
 ### Command
 SmartLabel created specifically for the management queue Carts
 There are tree management commands:
