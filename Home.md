@@ -37,7 +37,7 @@ OUT get();
 
 The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
 ```java
-//add command can throw IllegalStateException
+//add command can throw [IllegalStateException](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html)
 public boolean add(IN cart); 
 //offer command does not throw exceptions
 public boolean offer(IN cart); 
@@ -101,6 +101,14 @@ public <V1> Cart<K,V1,L> nextCart(V1 newValue)
 ```
 ### AssemblingConveyor
 Main engine class.
+
+It has a single constructor without parameters.
+
+```java
+AssemblingConveyor<K, L, Cart<K, ?, L>, User> conveyor = new AssemblingConveyor<>();
+```
+Assembling Conveyor requires some simple configuration. Until then it will throw [IllegalStateException](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html) on any attempt to work with it.
+
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 
