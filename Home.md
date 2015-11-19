@@ -170,6 +170,7 @@ ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
 Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
 
 ```java
+public int getNumberOfConveyors() 
 public int getCollectorSize(int idx)
 public int getInputQueueSize(int idx)
 public int getDelayedQueueSize(int idx) 
