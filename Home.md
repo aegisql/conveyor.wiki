@@ -106,9 +106,15 @@ Main engine class.
 It has a single constructor without parameters.
 
 ```java
-AssemblingConveyor<K, L, Cart<K, ?, L>, User> conv = new AssemblingConveyor<>();
+AssemblingConveyor<K, L, Cart<K, ?, L>, OUT> conv = new AssemblingConveyor<>();
 ```
 Assembling Conveyor requires some simple configuration. Until then it will throw [IllegalStateException](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html) on any attempt to work with it.
+
+Running conveyor can by stopped by calling the
+```java
+public void stop()
+```
+This command can be called only once.After that conveyor will reject any new incoming messages and drain it internal queues. It is also called if any unhandled [Error](https://docs.oracle.com/javase/8/docs/api/java/lang/Error.html) is thrown inside it. This protects from sending messages to a broken conveyor
 
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
