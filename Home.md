@@ -75,7 +75,7 @@ boolean test(State<K,L> state);
 
 ## Classes
 ### Cart
-Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Details will be discussed later. Value can be pretty much anything.
+Cart is a container class for labeled Building parts. It has very few limitations on types that can be used as a KEY, LABEL or VALUE. KEY Type should follow requirements for HashMap keys. i.e. implement hashCode() and equals() methods. It is recommended that LABEL type implements the SmartLabel interface. Good choice for Smart Label is to create an enumerated type Details will be discussed later. Value can be pretty much anything.
 
 Cart also contains two timestamps. One for the moment the Cart was created. The second one for the time in the future when the Cart will expire, or 0 if Cart never expires.
 
