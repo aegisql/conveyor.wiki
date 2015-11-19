@@ -116,6 +116,11 @@ public void stop()
 ```
 This command can be called only once. After that conveyor will reject any new incoming messages and drain it internal queues. It is also called if any unhandled [Error](https://docs.oracle.com/javase/8/docs/api/java/lang/Error.html) is thrown inside it. This protects from sending messages to a broken conveyor.
 
+You can check if the conveyor is running by calling.
+```java
+public boolean isRunning() 
+```
+
 Three methods help conveyor health monitoring
 
 ```java
