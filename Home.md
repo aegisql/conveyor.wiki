@@ -101,7 +101,7 @@ Main engine class.
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 ### Command
 SmartLabel created specifically for the management queue Carts
-There are tree management commends:
+There are tree management commands:
 * CREATE_BUILD - starts new build without calling any Builder setters.  
 * CANCEL_BUILD - terminates the build without any conditions
 * TIMEOUT_BUILD - terminates the build as if it reached it timeout. Gives the build a last chance to produce a Product
