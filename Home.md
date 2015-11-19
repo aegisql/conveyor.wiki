@@ -137,13 +137,20 @@ public int getDelayedQueueSize()
 **Builder Timeout**
 
 Builder Expiration Timeout can be defined in 3 places
-* By implementing [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the Builder class -  his has the highs priority.
+* By implementing [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the Builder class -  this has the highest priority.
 * Expiration time or TTL can be delivered with the first Cart. When conveyor sees a key which it cannot map to existing Builder it will create a new one, with expiration time taken from the Cart.
-* If neither Cart nor Builder provide expiration information conveyor will use default values.
-So, it is always a good idea to set some reasonable defaults. Otherwise conveyor can start accumulate broken unfinished Builders
+* If neither Cart nor Builder provide expiration information conveyor will use its default values.
+So, it is always a good idea to set some reasonable defaults. Otherwise conveyor can start accumulate broken unfinished Builders.
 ```java
 public void setDefaultBuilderTimeout(long builderTimeout, TimeUnit unit)
 public long getDefaultBuilderTimeout()
+```
+Which way is the best to set the TTL depends on the application nature. Cart-driven TTL is convenient when TTL limited at the query time. Builder-driven TTL is useful when decision about expiration depends on the previously collected data. Default TTL is the same for all builders, it's the easiest way and may work well in many cases.
+
+There is one addition method that helps to protect incoming queue from a flood of useless data, esp. when conveyor works with default expiration time. It can happen that input can be paused for a long period of time and accumulate lots of data that are useless from the application point of view. In this case Carts that are too old will be just rejected. The input queue will be drained fast and normal process will restore in a shorter time.
+
+```java
+public void rejectUnexpireableCartsOlderThan(long timeout, TimeUnit unit)
 ```
 
 
