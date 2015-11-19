@@ -107,4 +107,4 @@ There are tree management commands:
 * TIMEOUT_BUILD - terminates the build as if it reached it timeout. Gives the build a last chance to produce a Product
 
 ### State
-Keeps some build context, like key, start and expiration time, event counter and a map of seen labels with individual counter for each label.
+Keeps some build context, like access key, start and expiration time, events counter and a map of seen labels with individual counter for each label.
