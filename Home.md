@@ -134,6 +134,19 @@ public int getCollectorSize()
 //all data then they will be never evicted from the delayed queue
 public int getDelayedQueueSize()
 ```
+**Builder Timeout**
+
+Builder Expiration Timeout can be defined in 3 places
+* By implementing [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the Builder class -  his has the highs priority.
+* Expiration time or TTL can be delivered with the first Cart. When conveyor sees a key which it cannot map to existing Builder it will create a new one, with expiration time taken from the Cart.
+* If neither Cart nor Builder provide expiration information conveyor will use default values.
+So, it is always a good idea to set some reasonable defaults. Otherwise conveyor can start accumulate broken unfinished Builders
+```java
+public void setDefaultBuilderTimeout(long builderTimeout, TimeUnit unit)
+public long getDefaultBuilderTimeout()
+```
+
+
 
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
