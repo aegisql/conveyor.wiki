@@ -37,11 +37,12 @@ OUT get();
 
 The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
 ```java
-//add command can throw [IllegalStateException](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html)
+//add command can throw IllegalStateException
 public boolean add(IN cart); 
 //offer command does not throw exceptions
 public boolean offer(IN cart); 
 //add management command bypassing main input queue
+//can throw IllegalStateException
 public boolean addCommand(Cart<K,?,Command> cart); 
 ```
 Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
