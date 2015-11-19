@@ -106,7 +106,7 @@ Main engine class.
 It has a single constructor without parameters.
 
 ```java
-AssemblingConveyor<K, L, Cart<K, ?, L>, User> conveyor = new AssemblingConveyor<>();
+AssemblingConveyor<K, L, Cart<K, ?, L>, User> conv = new AssemblingConveyor<>();
 ```
 Assembling Conveyor requires some simple configuration. Until then it will throw [IllegalStateException](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html) on any attempt to work with it.
 
@@ -115,7 +115,7 @@ Wrapper that launches several instances of the AssemblingConveyor. Each with its
 
 ParallelConveyor has a constructor with a single parameter - number of internal Assembling Conveyors
 ```java
-ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conveyor = new ParallelConveyor<>(4);
+ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
 ```
 Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
 
