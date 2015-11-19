@@ -23,6 +23,8 @@ Language in which Reactive Builder is now implemented is Java 8
 We can expect some features from the Reactive Builder that will make it useful and convenient.
 Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. I.e. if builder has not received all necessary data in certain period of time, then the building process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for the customer. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduce to absolute minimum.
 
+The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
+
 ## Interfaces
 
 ### Supplier
