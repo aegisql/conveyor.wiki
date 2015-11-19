@@ -186,3 +186,12 @@ There are tree management commands:
 
 ### State
 Keeps some build context, like access key, start and expiration time, events counter and a map of seen labels with individual counter for each label.
+```java
+public final K key;
+public final long builderCreated;
+public final long builderExpiration;
+public final long cartCreated;
+public final long cartExpiration;
+public final int previouslyAccepted;
+public final Map<L,AtomicInteger> eventHistory; //unmodifiable map
+```
