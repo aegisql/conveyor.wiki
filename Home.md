@@ -114,7 +114,26 @@ Running conveyor can by stopped by calling the
 ```java
 public void stop()
 ```
-This command can be called only once.After that conveyor will reject any new incoming messages and drain it internal queues. It is also called if any unhandled [Error](https://docs.oracle.com/javase/8/docs/api/java/lang/Error.html) is thrown inside it. This protects from sending messages to a broken conveyor
+This command can be called only once. After that conveyor will reject any new incoming messages and drain it internal queues. It is also called if any unhandled [Error](https://docs.oracle.com/javase/8/docs/api/java/lang/Error.html) is thrown inside it. This protects from sending messages to a broken conveyor.
+
+Three methods help conveyor health monitoring
+
+```java
+//It is important to control the Input queue size
+//If building takes a lot of time or if conveyor is flooded with 
+//SPAM messages then the input queue can grow
+public int getInputQueueSize() 
+
+//Number of Builders waiting for Building parts
+//If expiration is not set properly and some builder never get
+//all data then they will be never evicted from the collector
+//and it will start grow uncontrollably
+public int getCollectorSize() 
+
+//If expiration is not set properly and some builder never get
+//all data then they will be never evicted from the delayed queue
+public int getDelayedQueueSize()
+```
 
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
