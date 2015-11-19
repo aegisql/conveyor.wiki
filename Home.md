@@ -193,5 +193,5 @@ public final long builderExpiration;
 public final long cartCreated;
 public final long cartExpiration;
 public final int previouslyAccepted;
-public final Map<L,AtomicInteger> eventHistory; //unmodifiable map
+public final Map<L,Integer> eventHistory; //unmodifiable map
 ```
