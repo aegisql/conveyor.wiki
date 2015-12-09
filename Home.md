@@ -32,24 +32,24 @@ The main class for the Reactive Builder is AssemblingConveyor. It is easy to use
 
 First set of questions is about generic types required by the Assembling Conveyor constructor.
 
-* What is the type of your product class
 * What would be the type of the unique identifier for each data batch
 * What would be the unique identifier for different building parts
+* What is the type of your product class
 
 As soon as you know the answers you can create an instance of the conveyor.
 
 Example. 
 
-* Your product class is MyProduct
-* Every new build of an instance of MyProduct will have a unique incremental Integer ID
-* Building parts required to create an instance of MyProduct will be identified by String labels
+* Every new build of an instance of MyProduct will have a unique incremental **Integer** ID
+* Building parts required to create an instance of MyProduct will be identified by **String** labels
+* Your product class is **MyProduct**
 
 With this in mind you can create an instance of the conveyor:
 
 ```java
-	AssemblingConveyor<Integer, String, MyProduct> 
-		conveyor = new AssemblingConveyor<>();
+AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
+Assembling conveyor now created, however, it is not very useful at this point. You need to tell it how exactly you going to build the MyProduct. You need to answer more questions:
 
 
 
