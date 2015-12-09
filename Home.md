@@ -27,6 +27,30 @@ Its quite obvious that each Builder and its Building parts must possess some ID 
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
+## Quick start
+The main class for the Reactive Builder is AssemblingConveyor. It is easy to use, but before you can start using it you need to answer some questions.
+
+First set of questions is about generic types required by the Assembling Conveyor constructor.
+
+* What is the type of your product class
+* What would be the type of the unique identifier for each data batch
+* What would be the unique identifier for different building parts
+
+As soon as you know the answers you can create an instance of the conveyor.
+
+Example. 
+
+* Your product class is MyProduct
+* Every new build of an instance of MyProduct will have a unique incremental Integer ID
+* Building parts required to create an instance of MyProduct will be identified by String labels
+
+With this in mind you can create an instance of the conveyor:
+
+```java
+	AssemblingConveyor<Integer, String, Cart<Integer, ?, String>, MyProduct> 
+		conveyor = new AssemblingConveyor<>();
+```
+
 ## Interfaces
 
 ### Supplier
