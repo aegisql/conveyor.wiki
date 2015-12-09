@@ -47,9 +47,11 @@ Example.
 With this in mind you can create an instance of the conveyor:
 
 ```java
-	AssemblingConveyor<Integer, String, Cart<Integer, ?, String>, MyProduct> 
+	AssemblingConveyor<Integer, String, MyProduct> 
 		conveyor = new AssemblingConveyor<>();
 ```
+
+
 
 ## Interfaces
 
