@@ -69,7 +69,7 @@ Then you can tell your conveyor how to create new builder for every new build.
 ```java
 conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
-MyProductBuilder::new is, by the way, is a Supplier<MyProductBuilder> too. So, if construction of your builder is more complicated than a cake of a simple constructor the you can create any Supplier you like.
+MyProductBuilder::new is, by the way, is a Supplier<MyProductBuilder> too. So, if construction of your builder is more complicated than a call of a simple constructor then you can provide any Supplier you need to create and initialize your builder.
 
 **2 - Tell the conveyor how to use arriving building parts**
 
