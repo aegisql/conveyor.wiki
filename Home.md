@@ -51,7 +51,8 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor
 ```
 Assembling conveyor now created, however, it is not very useful at this point. You need to tell it how exactly you going to build the MyProduct. You need to answer more questions:
 
-**1 - Tell the conveyor how to build the builder. **
+**1 - Tell the conveyor how to build the builder.**
+
 Builder is a class that should at some point create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns your target object. So, your builder must implement the Supplier<MyProduct>. e.g. 
 ```java
 public class MyProductBuilder implements Supplier<MyProduct> {
