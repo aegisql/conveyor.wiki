@@ -116,6 +116,28 @@ public class PersonBuilder implements Supplier<Person>{
 }
 ```
 
+```java
+AssemblingConveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
+
+conveyor.setBuilderSupplier(PersonBuilder::new);
+conveyor.setDefaultCartConsumer((label, value, builder) -> {
+			PersonBuilder personBuilder = (PersonBuilder) builder;
+			switch (label) {
+			case "setFirst":
+				personBuilder.setFirstName((String) value);
+				break;
+			case "setLast":
+				personBuilder.setLastName((String) value);
+				break;
+			case "setYearOfBirth":
+				userBuilder.setDateOfBirth((Date) value);
+				break;
+			default:
+				throw new RuntimeException("Unknown label " + label);
+			}
+		});
+
+```
 
 
 
