@@ -73,6 +73,10 @@ MyProductBuilder::new is, by the way, is a Supplier<MyProductBuilder> too. So, i
 
 **2 - Tell the conveyor how to use arriving building parts**
 
+Building parts can have absolutely any type. No restrictions. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take a parameter and return nothing. There is also a [BiConsumer<T,U>](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) interface that takes two input parameters. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second type parameter we gave to the Conveyor was for Labels.
+
+
+
 **3 - Tell the conveyor when the product is ready to be built.**
 
 **4 - Tell the conveyor what to do with the result**
