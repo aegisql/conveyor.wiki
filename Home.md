@@ -73,7 +73,49 @@ MyProductBuilder::new is, by the way, is a Supplier<MyProductBuilder> too. So, i
 
 **2 - Tell the conveyor how to use arriving building parts**
 
-Building parts can have absolutely any type. No restrictions. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take a parameter and return nothing. There is also a [BiConsumer<T,U>](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) interface that takes two input parameters. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second type parameter we gave to the Conveyor was for Labels.
+Building parts can have absolutely any type. No restrictions. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take a parameter and return nothing. There is also a [BiConsumer<T,U>](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) interface that takes two input parameters. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second type parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree fields.
+```java
+public class Person {
+   private final String firstName;
+   private final String lastName;
+   private final Date dateOfBirth;
+ 
+   Person(String firstName, String lastName, Date dateOfBirth) {
+      this.firstName = firstName;
+      this.lastName = lastName;
+      this.dateOfBirth = dateOfBirth;
+   }
+}
+```
+
+Note that Person is immutable (all fields declared as final) and has no public constructor. Lets create a builder for it in the same package.
+
+```java
+public class PersonBuilder implements Supplier<Person>{
+   private String firstName;
+   private String lastName;
+   private Date dateOfBirth;
+ 
+   public PersonBuilder() {
+   }
+
+   public void setFirstName(String firstName) {
+      this.firstName = firstName;
+   }
+   public void setLastName(String lastName) {
+      this.lastName = lastName;
+   }
+   public void setDateOfBirth(Date dateOfBirth) {
+      this.dateOfBirth = dateOfBirth;
+   }
+
+   public Person get() {
+      return new Person(firstName,lastName,dateOfBirth);
+   }
+
+}
+```
+
 
 
 
