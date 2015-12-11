@@ -73,12 +73,12 @@ MyProductBuilder::new is, by the way, is a Supplier<MyProductBuilder> too. So, i
 
 **2 - Tell the conveyor how to use arriving building parts**
 
-Building parts can have absolutely any type. No restrictions. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take a parameter and return nothing. There is also a [BiConsumer<T,U>](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) interface that takes two input parameters. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second type parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree fields.
+Building parts can have absolutely any type. No restrictions. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take a parameter and return nothing. There is also a [BiConsumer<T,U>](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) interface that takes two input parameters. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second type parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields. Thus, builder will expect three building parts.
 ```java
 public class Person {
-   private final String firstName;
-   private final String lastName;
-   private final Date dateOfBirth;
+   private final String firstName; // First building part
+   private final String lastName;  // Second building part
+   private final Date dateOfBirth; // Third building part
  
    Person(String firstName, String lastName, Date dateOfBirth) {
       this.firstName = firstName;
@@ -123,13 +123,13 @@ conveyor.setBuilderSupplier(PersonBuilder::new);
 conveyor.setDefaultCartConsumer((label, value, builder) -> {
 			PersonBuilder personBuilder = (PersonBuilder) builder;
 			switch (label) {
-			case "setFirst":
+			case "FirstName":
 				personBuilder.setFirstName((String) value);
 				break;
-			case "setLast":
+			case "LastName":
 				personBuilder.setLastName((String) value);
 				break;
-			case "setYearOfBirth":
+			case "DateOfBirth":
 				userBuilder.setDateOfBirth((Date) value);
 				break;
 			default:
