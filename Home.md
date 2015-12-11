@@ -116,12 +116,11 @@ public class PersonBuilder implements Supplier<Person>{
 
 }
 ```
-
-Now when we have a Product class and its Builder we can tell the conveyor how to find right destination for building parts.
+Now when we have a Product class and its Builder we can tell the conveyor how to find right destinations for building parts.
 
 There are two methods for that. Both use Labels to bind data with corresponding Builders's API
 
-First method - Use simple descriptive labels, like Strings with speaking for themselves values or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [Consumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). The values are - label, value, and and instance if builder. 
+First method - Use simple descriptive labels, like Strings with speaking for themselves texts (setter method or field names work well) or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [Consumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). The values are - label, value, and an instance of builder. 
 
 ```java
 AssemblingConveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
@@ -145,7 +144,6 @@ conveyor.setDefaultCartConsumer((label, value, builder) -> {
 		});
 
 ```
-
 
 
 **3 - Tell the conveyor when the product is ready to be built.**
