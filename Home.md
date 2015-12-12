@@ -144,7 +144,13 @@ conveyor.setDefaultCartConsumer((label, value, builder) -> {
 		});
 
 ```
-**Second method** - use **Smart Labels**
+**Second method** - use [Smart Labels](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java)
+
+What is smart label? Smart Label is any class implementing the SmartLabel interface.
+```java
+BiConsumer<B, Object> getSetter();
+```
+
 
 **3 - Tell the conveyor when the product is ready to be built.**
 
