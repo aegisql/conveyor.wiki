@@ -150,7 +150,59 @@ What is smart label? Smart Label is any class implementing the SmartLabel interf
 ```java
 BiConsumer<B, Object> getSetter();
 ```
+[BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) getSetter expects two parameters - builder and any object that need to be passed to this builder.
 
+Let's illustrate how to use the Smart Labels. First, builder we made for the first method need to be slightly modified. 
+
+```java
+public class PersonBuilder implements Supplier<Person>{
+   private String firstName;
+   private String lastName;
+   private Date dateOfBirth;
+ 
+   public PersonBuilder() {
+   }
+
+   public static void setFirstName(PersonBuilder builder, String firstName) {
+      builder.firstName = firstName;
+   }
+   public static void setLastName(PersonBuilder builder, String lastName) {
+      builder.lastName = lastName;
+   }
+   public static void setDateOfBirth(PersonBuilder builder, Date dateOfBirth) {
+      builder.dateOfBirth = dateOfBirth;
+   }
+
+   @Override
+   public Person get() {
+      return new Person(firstName,lastName,dateOfBirth); //Create and return a new instance of the Person
+   }
+
+}
+```
+That's it. All setters became static, and since static methods have not _this_ reference we provide one in a first method parameter.
+
+Next step, lets create a SmartLabel
+
+```java
+public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
+	FIRST_NAME(PersonBuilder::setFirstName),
+	LAST_NAME(PersonBuilder::setLastName),
+	DATE_OF_BIRTH(PersonBuilder::setDateOfBirth);
+
+	BiConsumer<PersonBuilder, Object> setter;
+
+	<T> PersonBuilderLabel(BiConsumer<PersonBuilder,T> setter) {
+		this.setter = (BiConsumer<PersonBuilder, Object>) setter;
+	}
+	@Override
+	public BiConsumer< PersonBuilder, Object> getSetter() {
+		return setter;
+	}
+}
+```
+
+See what happened? We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marled with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable.
 
 **3 - Tell the conveyor when the product is ready to be built.**
 
