@@ -144,9 +144,9 @@ conveyor.setDefaultCartConsumer((label, value, builder) -> {
 		});
 
 ```
-**Second method** - use [Smart Labels](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java)
+**Second method** - use Smart Labels.
 
-What is smart label? Smart Label is any class implementing the SmartLabel interface.
+What is smart label? Smart Label is any class implementing the[SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
 ```java
 BiConsumer<B, Object> getSetter();
 ```
@@ -180,7 +180,7 @@ public class PersonBuilder implements Supplier<Person>{
 
 }
 ```
-That's it. All setters became static, and since static methods have not _this_ reference we provide one in a first method parameter.
+That's it. All setters became static, and since static methods have no _this_ reference, we provided one in a first methods parameter.
 
 Next step, lets create a SmartLabel
 
