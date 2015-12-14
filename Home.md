@@ -273,8 +273,11 @@ conveyor.setOnTimeoutAction((builder)->{
 If timeout happened, conveyor will call the OnTimeoutAction algorithm and immediately after that the Readiness evaluator.
 If readiness evaluator return "true" - the the conveyor will build the Product and call the Product Supplier. Otherwise, builder will be evicted and send to Scrap Consumer. 
 
+Second Method - Implement the [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the builder. If builder implements the Delayed interface this has higher priority than timeout parameters you pass to the conveyor. You can also implement the [TimeoutAction](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TimeoutAction.java) interface to make some last moment decisions. Usually in this case Builder should also implement the Test or TestState interface.
 
 **7 - Start sending data to the conveyor**
+
+### Commands
 
 
 
