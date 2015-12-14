@@ -239,7 +239,7 @@ result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/m
 
 **5 - Tell the conveyor what to do if something go's wrong**
 
-If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with this unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with explanation and the a consumer code will be called.
+If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with this unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with explanation and then a consumer code will be called.
 ```java
 conveyor.setScrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
@@ -247,7 +247,36 @@ conveyor.setScrapConsumer((scrapBin)->{
 ```
 It is probably a good idea to at least log the rejected data.
 
-**6 - Start sending data to the conveyor**
+**6 - Control data expiration**
+
+Again, we provide several methods to provide full support for timing out and finalizing builds.
+
+**First method** - let conveyor control time.
+```java
+conveyor.setDefaultBuilderTimeout(1, TimeUnit.SECONDS);
+```
+Easy. If after one second the builder is still not ready (as it defined by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap consumer.
+Precision of this timer, however, is not guaranteed. You also should tell the conveyor how often it should check for builder expiration
+```java
+conveyor.setExpirationCollectionInterval(500, TimeUnit.MILLISECONDS);
+```
+If you care about clock precision the Expiration Collection Interval should not exceed the Default Builder Timeout.
+
+There is also an option to give the builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some Building Parts were not delivered. Still, delivering incomplete product can be better than delivering nothing. In this case Builder can use default values.
+```java
+conveyor.setOnTimeoutAction((builder)->{
+	if(builder.mandatoryPart != null) {
+           builder.ready = true;
+        }
+});
+```
+If timeout happened, conveyor will call the OnTimeoutAction algorithm and immediately after that the Readiness evaluator.
+If readiness evaluator return "true" - the the conveyor will build the Product and call the Product Supplier. Otherwise, builder will be evicted and send to Scrap Consumer. 
+
+
+**7 - Start sending data to the conveyor**
+
+
 
 ## Interfaces
 
