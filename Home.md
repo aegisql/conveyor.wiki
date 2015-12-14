@@ -205,10 +205,27 @@ public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
 See what happened? We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marled with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable.
 
 **3 - Tell the conveyor when the product is ready to be built.**
+Each time a portion of data arrives, the conveyor should decide if the Product ready to be built. So, we just have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product.
+**First Method** - 
+```java
+conveyor.setReadinessEvaluator((state, builder) -> {
+	return state.previouslyAccepted == 3;
+});
+```
+First parameter is [State](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java). This class just keeps some basic information about the build progress. Second parameter is builder. Use either or both of them to make a decision. Im most case answer will be as simple as in example above. It means that State's counter received 3 building parts and that is exactly what we expect. 
 
 **4 - Tell the conveyor what to do with the result**
+Just provide a Consumer<OUT>
+```java
+conveyor.setResultConsumer(result->{
+    System.out.println(result.product);
+});
+```
+result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination.
 
-**5 - Tell the conveyor what to do if something dos wrong**
+**5 - Tell the conveyor what to do if something go's wrong**
+
+**6 - Start sending data to the conveyor**
 
 ## Interfaces
 
