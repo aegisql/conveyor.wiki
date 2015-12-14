@@ -239,6 +239,14 @@ result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/m
 
 **5 - Tell the conveyor what to do if something go's wrong**
 
+If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with this unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with explanation and the a consumer code will be called.
+```java
+conveyor.setScrapConsumer((scrapBin)->{
+	System.out.println(scrapBin);
+});
+```
+It is probably a good idea to at least log the rejected data.
+
 **6 - Start sending data to the conveyor**
 
 ## Interfaces
