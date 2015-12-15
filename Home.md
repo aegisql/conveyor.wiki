@@ -48,7 +48,7 @@ With this in mind you can create an instance of the conveyor:
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 
-For the build keys you can use any type you fin appropriate. It can be a numeric type as in example above, it can be a String, Session ID, UUID, or your own Class. In this case, however, it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods
+For the build keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case, however, it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
 Assembling conveyor now created, however, it is not very useful at this point. You need to tell it how exactly you going to build the MyProduct. You need to answer more questions:
 
