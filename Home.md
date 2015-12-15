@@ -275,11 +275,70 @@ If readiness evaluator return "true" - the the conveyor will build the Product a
 
 Second Method - Implement the [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the builder. If builder implements the Delayed interface this has higher priority than timeout parameters you pass to the conveyor. You can also implement the [TimeoutAction](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TimeoutAction.java) interface to make some last moment decisions. Usually in this case Builder should also implement the Test or TestState interface.
 
+There is one more way to control data expiration. Building parts can be rejected if they just too old. Two previously described methods set Time To Live based on the moment when the builder was created. However, this could be too late. Data can be accumulated in some message queue for a long tome. When connection is restored it can be too late for the data. It will be just wasting of CPU resources and memory to process them. Conveyor provides a method that allows to control expiration base on Building Part creation timestamp. 
+```java
+conveyor.rejectUnexpireableCartsOlderThan(5.TimeUnit.SECONDS);
+``` 
+In this examples, all Building Parts created more than 5 seconds ago will be quickly drained, using Scrap Consumer algorithm.
+
 **7 - Start sending data to the conveyor**
 
-### Commands
+So, to send data to the conveyor you need at least three things. 
+* Key to identify the unique build
+* Label to identify building part
+* Building part object
 
+Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative TTL
 
+Conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
+
+We provide several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
+
+```java
+//Creates unexpireable Cart
+public ShoppingCart(K k, V v, L label) 
+//Creates Cart with certain time to live
+public ShoppingCart(K k, V v, L label, long ttl, TimeUnit timeUnit)
+//Creates Cart that will expire at some known moment in the future. 
+public ShoppingCart(K k, V v, L label, long expiration) 
+
+//Create new Cart with new value and label keeping same expiration time
+public <V1> ShoppingCart <K,V1,L1> nextCart(V1 newValue,L newLabel) 
+//Create new Cart with new value keeping same label and same expiration time
+//This can be useful when passing sequential data.
+public <V1> ShoppingCart <K,V1,L> nextCart(V1 newValue)
+```
+The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
+```java
+//add command can throw IllegalStateException
+public boolean add(IN cart); 
+//offer command does not throw exceptions
+public boolean offer(IN cart); 
+//add management command bypassing main input queue
+//can throw IllegalStateException
+public boolean addCommand(Cart<K,?,Command> cart); 
+```
+Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
+
+There are two special type of carts.
+
+**7.1 - Creating Cart**
+
+Above we described how you set the Builder Supplier. If Builder Supplier set then new Builder will be created each time conveyor detects a new key. You can chose to create new instance of builder without any building parts. Main reason for that is more precise control if expiration time base on TTL duration.
+
+You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - value must be a Builder Supplier.  
+
+**7.2 - Commands**
+
+In some cases you can decide to bypass the main input queue. Conveyor interface provides a method
+```java
+public boolean addCommand(Cart<K,?,Command> cart);
+```
+
+There are three commands
+* [CancelCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CancelCommand.java) -Immediately remove existing builder and drain unfinished data.
+* [TimeoutCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
+* [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
 
 ## Interfaces
 
