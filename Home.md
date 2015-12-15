@@ -2,7 +2,7 @@
 ### _Draft_
 
 ## What is Builder?
-The builder pattern is a popular object creation software design pattern. You can find more details on the Wikipedia page
+Builder pattern is a popular object creation software design pattern. You can find more details on the Wikipedia page
 https://en.wikipedia.org/wiki/Builder_pattern with code examples and diagrams.
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
