@@ -8,22 +8,20 @@ https://en.wikipedia.org/wiki/Builder_pattern with code examples, diagrams and u
 Schema below shows a typical time line for the builder pattern in a single thread app.
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Singl Thread Builder">
 
-It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrive, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard.
+It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrived, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard.
 
 Classic Builder schema is usually insensitive to order of its building parts. However, decision when exactly call building process is critically important to obtain correct and consistent results. Knowledge about that exact moment is implicitly present in code which is using the Builder and providing building parts to it.
 
-Traditional Builders also widely used to build immutable objects and to separate logic of building part validation from the Product class.
+Traditional Builders widely used to create immutable objects, to separate logic of building part validation from the Product class creation, to apply flexible and configurable default values and Product prototyping.
 
 ## What is Reactive Builder?
 
-Now imagine that you have to build more than one Product objects (usually, much more than one), and that different building parts arrive asynchronously in parallel from independent sources and threads. It means that at every moment you have several instances of the Builder waiting for their parts, in different state of incompletion. You know which parts already arrived, but you cannot make any predictions about size, order and pace of other coming data. You need to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm oriented around data flows. Reactive Builder project, thus, is an attempt to create a bridge between reactive non-blocking data flows and classic object creating pattern. 
+Now imagine that you have to build more than one Product object (usually, much more than one), and that different building parts arrive asynchronously, in parallel from independent sources and threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. You know which parts already arrived, but you cannot make any predictions about size, order and pace of other coming data. You need to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm oriented around data flows. Reactive Builder project, thus, is an attempt to create a bridge between reactive non-blocking data flows and classic object creating pattern in Java 8 language. 
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.png height=100% width=100% alt="Reactive Builder">
 
-Language in which Reactive Builder is now implemented is Java 8
-
 We can expect some features from the Reactive Builder that will make it useful and convenient.
-Its quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not block other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. I.e. if builder has not received all necessary data in certain period of time, then the building process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for the customer. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduce to absolute minimum.
+It is quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not affect other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. I.e. if builder has not received all necessary data in certain period of time, then the building process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for developer. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduced to absolute minimum.
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
@@ -32,23 +30,26 @@ The main class for the Reactive Builder is AssemblingConveyor. It is easy to use
 
 First set of questions is about generic types required by the Assembling Conveyor constructor.
 
-* What would be the type of the unique identifier for each data batch
-* What would be the unique identifier for different building parts
-* What is the type of your product class
+* Class of unique identifier for each build
+* Class of unique identifier for building parts
+* Class of the Product
 
 As soon as you know the answers you can create an instance of the conveyor.
 
 Example. 
 
-* Every new build of an instance of MyProduct will have a unique incremental **Integer** ID
-* Building parts required to create an instance of MyProduct will be identified by **String** labels
-* Your product class is **MyProduct**
+* Every new build will have a unique incremental **Integer** ID
+* Building parts required to create an instance of the Product will be identified by **String** labels
+* Product class is **MyProduct**
 
 With this in mind you can create an instance of the conveyor:
 
 ```java
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
+
+For the build keys you can use any type you fin appropriate. It can be a numeric type as in example above, it can be a String, Session ID, UUID, or your own Class. In this case, however, it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods
+
 Assembling conveyor now created, however, it is not very useful at this point. You need to tell it how exactly you going to build the MyProduct. You need to answer more questions:
 
 **1 - Tell the conveyor how to build the builder.**
