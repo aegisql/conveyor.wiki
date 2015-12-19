@@ -391,7 +391,25 @@ sc.add(c);
 ### Maps
 ### Batches
 ### Chaining conveyors
-### Parallel
+### ParallelConveyor
+Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+
+ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
+```java
+ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
+```
+Second - with a supplier method to create instances of AssemblingConveyor. In case you have to run in parallel a child of the AssemblingConveyor, like discussed here utility conveyors.
+
+Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
+
+```java
+public int getNumberOfConveyors() 
+public int getCollectorSize(int idx)
+public int getInputQueueSize(int idx)
+public int getDelayedQueueSize(int idx) 
+public boolean isRunning(int idx)
+```
+
 
 
 
@@ -526,25 +544,6 @@ There is one addition method that helps to protect incoming queue from a flood o
 
 ```java
 public void rejectUnexpireableCartsOlderThan(long timeout, TimeUnit unit)
-```
-
-
-
-### ParallelConveyor
-Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
-
-ParallelConveyor has a constructor with a single parameter - number of internal Assembling Conveyors
-```java
-ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
-```
-Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
-
-```java
-public int getNumberOfConveyors() 
-public int getCollectorSize(int idx)
-public int getInputQueueSize(int idx)
-public int getDelayedQueueSize(int idx) 
-public boolean isRunning(int idx)
 ```
 
 ### Command
