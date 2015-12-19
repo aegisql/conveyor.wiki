@@ -12,7 +12,17 @@ It starts with creation of an instance of the Builder. Builder can be empty or p
 
 Classic Builder schema is usually insensitive to order of its building parts. However, decision when exactly call building process is critically important to obtain correct and consistent results. Knowledge about that exact moment is implicitly present in code which is using the Builder and providing building parts to it.
 
-Traditional Builders widely used to create immutable objects, to separate logic of building part validation from the Product class creation, to apply flexible and configurable default values and Product prototyping.
+Some reasons why developers can decide to use builders:
+
+* Avoid “constructor hell”
+* Building parts require complex validation
+* Building parts require non trivial processing
+* Avoid unnecessary dependencies in the Product
+* Create immutable objects
+* Object prototyping
+* Flexible and configurable defaults
+* Product Polymorphism
+
 
 ## What is Reactive Builder?
 
