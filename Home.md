@@ -35,8 +35,8 @@ It is quite obvious that each Builder and its Building parts must possess some I
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
-## Quick start
-Main class of the Reactive Builder is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
+## Let's start
+Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
 
 First set of questions is about generic types required by the AssemblingConveyor constructor.
 
