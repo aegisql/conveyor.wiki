@@ -358,6 +358,43 @@ There are three commands
 * [TimeoutCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
 * [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
 
+## Some use cases
+### Scalars
+If readiness evaluation algorithm always return false
+```java
+(state,builder)->false;
+```
+then the builder can process exactly one Cart. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier.
+
+Example with a simple CSV line parser:
+```java
+static class StringToUserBuulder extends ScalarConvertingBuilder<String,User> {
+	@Override
+	public User get() {
+		String[] fields = scalar.split(",");
+		return new User(fields[0], fields[1], Integer.parseInt(fields[2]));
+	}
+}
+...
+ScalarConvertingConveyor<String, String, Person> sc = new ScalarConvertingConveyor<>();
+sc.setBuilderSupplier(StringToUserBuulder::new);
+AtomicReference< Person > usr = new AtomicReference<User>(null);
+sc.setResultConsumer(u->{
+	System.out.println("RESULT: "+u);
+	usr.set(u.product);
+});
+String csv = "John,Dow,1990";
+ScalarCart<String,String> c = new ScalarCart<String, String>("test", csv);
+sc.add(c);
+```
+### Collections
+### Maps
+### Batches
+### Chaining conveyors
+### Parallel
+
+
+
 ## Interfaces
 
 ### Supplier
