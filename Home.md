@@ -82,7 +82,7 @@ Then you can tell your conveyor how to create new builder for every new build.
 ```java
 conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
-MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier<Supplier<? extends OUT>> you need to create and activate your builder. <? extends OUT> means that you are not limited with one OUT class. Your builders can produce OUT class and any class derived from it.
+MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with one OUT class. Your builders can produce OUT class and any class derived from it.
 
 **2 - Tell the conveyor how to identify and use Building Parts**
 
@@ -344,7 +344,7 @@ There are two special type of carts.
 
 Above we described how you set the Builder Supplier. If Builder Supplier is available then new Builder will be created each time conveyor detects a new key. You can chose to create new instance of builder without any building parts, before they actually start arriving.
 
-You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier. 
+You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
 
 **7.2 - Commands**
 
@@ -434,7 +434,7 @@ mc.add(c3);
 mc.add(c4);
 ```
 
-Result of this code is Map<String,String>
+Result of this code is Map&lt;String,String&gt;
 
 ### Batches
 Interesting use case. Similar to Collection Conveyor, but it does not need a termination cart. Readiness algorithm returns true after collecting curtain number of values or on timeout.
