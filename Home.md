@@ -390,13 +390,37 @@ ScalarCart<String,String> c = new ScalarCart<String, String>("test", csv);
 sc.add(c);
 ```
 ### Collections
+Requires two types of labels. One for collection values. And one label for collection completion. Avoid using "magic values", including null. Remember that in Java null is a valid value for most common collections.
+
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder6.png" alt="Collection">
+
+```java
+CollectionConveyor<Integer,Integer> b = new CollectionConveyor<>();
+
+b.setBuilderSupplier( () -> new CollectionBuilder<>(100, TimeUnit.MILLISECONDS) );
+b.setScrapConsumer((obj)->{
+	System.out.println(obj);
+});
+b.setResultConsumer((list)->{
+	System.out.println(list);
+});
+b.setExpirationCollectionIdleInterval(100, TimeUnit.MILLISECONDS);
+for(int i = 0; i < 100; i++) {
+	b.add(new CollectionItemCart<Integer,Integer>(1,i));
+}
+b.add(new CollectionCompleteCart<Integer,Integer>(1));
+```
+
 ### Maps
 ### Batches
+
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder5.png" alt="Batch">
+
 ### Chaining conveyors
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 
-<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="70%" width="70%">
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
 ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
 ```java
