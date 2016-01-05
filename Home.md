@@ -366,7 +366,7 @@ If readiness evaluation algorithm always return true
 ```
 then the builder will produce results after processing first Cart with data. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier. Second use case - competitive algorithms or services. The faster win. 
 
-<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder4.png" alt="Scalar">
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder4.png" alt="Scalar" height="70%" width="70%">
 
 Example with a simple Comma Separated Value (CSV) line parser:
 ```java
