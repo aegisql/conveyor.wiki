@@ -412,6 +412,30 @@ b.add(new CollectionCompleteCart<Integer,Integer>(1));
 ```
 
 ### Maps
+Map Conveyor uses labels as keys to keep values. Useful when u have an open list of possible labels.
+
+```java
+MapConveyor<Integer, String, String> mc = new MapConveyor<>();
+		
+mc.setBuilderSupplier( ()-> new MapBuilder<>() );
+		
+mc.setResultConsumer(bin->{
+	System.out.println(bin);
+});
+		
+ShoppingCart<Integer, String, String> c1 = new ShoppingCart<Integer, String, String>(1, "FIRST", "ONE");
+ShoppingCart<Integer, String, String> c2 = new ShoppingCart<Integer, String, String>(1, "SECOND", "TWO");
+ShoppingCart<Integer, String, String> c3 = new ShoppingCart<Integer, String, String>(1, "THIRD", "THREE");
+ShoppingCart<Integer, String, String> c4 = new ShoppingCart<Integer, String, String>(1, null, null);
+
+mc.add(c1);
+mc.add(c2);
+mc.add(c3);
+mc.add(c4);
+```
+
+Result of this code is Map<String,String>
+
 ### Batches
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder5.png" alt="Batch">
