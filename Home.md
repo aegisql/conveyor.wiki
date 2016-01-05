@@ -18,9 +18,9 @@ Some reasons why developers can decide to use builders:
 * Building parts require non trivial processing
 * Avoid unnecessary dependencies in the Product
 * Create immutable objects
-* Object prototyping
+* Object [prototyping](https://en.wikipedia.org/wiki/Prototype_pattern)
 * Flexible and configurable defaults
-* Product Polymorphism
+* Product [Polymorphism](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
 
 
 ## What is Reactive Builder?
