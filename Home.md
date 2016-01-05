@@ -395,7 +395,7 @@ sc.add(c);
 ### Chaining conveyors
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
-
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="40%" width="40%">
 ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
 ```java
 ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
