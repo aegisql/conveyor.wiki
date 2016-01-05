@@ -360,30 +360,30 @@ There are three commands
 
 ## Some use cases
 ### Scalars
-If readiness evaluation algorithm always return false
+If readiness evaluation algorithm always return true
 ```java
-(state,builder)->false;
+(state,builder) -> true;
 ```
-then the builder can process exactly one Cart. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier.
+then the builder will produce results after processing first Cart with data. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier. Second use case - competitive algorithms or services. The faster win. 
 
-Example with a simple CSV line parser:
+Example with a simple Comma Separated Value (CSV) line parser:
 ```java
-static class StringToUserBuulder extends ScalarConvertingBuilder<String,User> {
+static class StringToUserBuulder extends ScalarConvertingBuilder<String, Person > {
 	@Override
-	public User get() {
+	public Person get() {
+                DateFormat df = new SimpleDateFormat ("yyyy-MM-dd");
 		String[] fields = scalar.split(",");
-		return new User(fields[0], fields[1], Integer.parseInt(fields[2]));
+		return new Person(fields[0], fields[1], df.parse(fields[2]));
 	}
 }
 ...
 ScalarConvertingConveyor<String, String, Person> sc = new ScalarConvertingConveyor<>();
 sc.setBuilderSupplier(StringToUserBuulder::new);
-AtomicReference< Person > usr = new AtomicReference<User>(null);
+AtomicReference<Person> usr = new AtomicReference<>(null);
 sc.setResultConsumer(u->{
-	System.out.println("RESULT: "+u);
 	usr.set(u.product);
 });
-String csv = "John,Dow,1990";
+String csv = "John,Dow,1990-06-21";
 ScalarCart<String,String> c = new ScalarCart<String, String>("test", csv);
 sc.add(c);
 ```
