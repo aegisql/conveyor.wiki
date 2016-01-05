@@ -2,8 +2,7 @@
 ### _Draft_
 
 ## What is Builder?
-Builder pattern is a popular object creation software design pattern. You can find more details on the Wikipedia page
-https://en.wikipedia.org/wiki/Builder_pattern with code examples, diagrams and use cases.
+[Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Singl Thread Builder">
