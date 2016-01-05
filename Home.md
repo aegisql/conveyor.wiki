@@ -437,10 +437,31 @@ mc.add(c4);
 Result of this code is Map<String,String>
 
 ### Batches
-
+Interesting use case. Similar to Collection Conveyor, but it does not need a termination cart. Readiness algorithm returns true after collecting curtain number of values or on timeout.
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder5.png" alt="Batch">
 
+```java
+BatchConveyor<Integer> b = new BatchConveyor<>();
+		
+b.setBuilderSupplier( () -> new BatchCollectingBuilder<>(10, 10, TimeUnit.MILLISECONDS) );
+b.setScrapConsumer((obj)->{
+	System.out.println(obj);
+});
+b.setResultConsumer((list)->{
+	System.out.println(list);
+});
+b.setExpirationCollectionIdleInterval(100, TimeUnit.MILLISECONDS);
+for(int i = 0; i < 102; i++) {
+	b.add(new BatchCart<Integer>(i));
+}
+```
+
+In this example, 10 batches of 10 values will be printed, and the last two elements will be also processed after timeout. So, no values will be lost. Use case: collect more data before writing them into a database or a file.
+
+
 ### Chaining conveyors
+Converts output of the first conveyor to a shopping cart of the second conveyor.
+
 ### ParallelConveyor
 Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
 
