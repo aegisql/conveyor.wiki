@@ -342,9 +342,9 @@ There are two special type of carts.
 
 **7.1 - Creating Cart**
 
-Above we described how you set the Builder Supplier. If Builder Supplier set then new Builder will be created each time conveyor detects a new key. You can chose to create new instance of builder without any building parts. Main reason for that is more precise control if expiration time base on TTL duration.
+Above we described how you set the Builder Supplier. If Builder Supplier is available then new Builder will be created each time conveyor detects a new key. You can chose to create new instance of builder without any building parts, before they actually start arriving.
 
-You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - value must be a Builder Supplier.  
+You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier. 
 
 **7.2 - Commands**
 
@@ -364,7 +364,7 @@ If readiness evaluation algorithm always return true
 ```java
 (state,builder) -> true;
 ```
-then the builder will produce results after processing first Cart with data. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier. Second use case - competitive algorithms or services. The faster win. 
+then the builder will produce results after processing first Cart with data. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier. Second use case - competitive algorithms or services. The faster win. For the second case you should use CreatingCart to initialize the builder and do not set the Builder Supplier in Conveyor. In this case, only first message will be processed, an the second will be sent to the Scrap consumer.
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder4.png" alt="Scalar" height="70%" width="70%">
 
