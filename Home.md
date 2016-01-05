@@ -412,7 +412,8 @@ b.add(new CollectionCompleteCart<Integer,Integer>(1));
 ```
 
 ### Maps
-Map Conveyor uses labels as keys to keep values. Useful when u have an open list of possible labels.
+Map Conveyor uses labels as keys to keep values in a map. Useful when you have an open list of possible labels.
+Label class should meet expectations of the Map implementation you use in the Builder. Default is HashMap, but you can specify any other Map implementation using appropriate MapBuilder constructor
 
 ```java
 MapConveyor<Integer, String, String> mc = new MapConveyor<>();
