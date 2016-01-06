@@ -483,8 +483,26 @@ public int getDelayedQueueSize(int idx)
 public boolean isRunning(int idx)
 ```
 
+### Caching
 
+Very interesting, and a little unexpected aspect - caching. 
+If readiness algorithm always return false
+```java
+(state,builder) -> false;
+``` 
+then, builder can be evicted only by timeout (or never, if timeout not set). AssemblingConveyor does not provide any access to the builder, so, we have to extend its functionality. [CachingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/caching/CachingConveyor.java) instead of providing access to builder, which can compromise data integrity, provides access to the Supplier of the Product.
+```java
+public Supplier<? extends OUT> getProductSupplier(K key)
+```
+This allows to solve several problems: 
+* Builder cannot be accessed directly and its data cannot be modified. You still need to use conveyor interfaces and carts to modify data
+* Supplier life span is the same as the life span of the builder. If builder expires  - supplier expires too. Instead of Product it will throw an exception
+* Unlike common caches, CachingConveyor allows to update building parts separately, using smart logic. 
+* Provides much more flexible and precise expiration policy, which can be, as you already know, controlled by input, conveyor defaults and builders.
+* Synchronization only when and where it is required. 
+* Naturally suggests using immutable Products.
 
+This is an interesting, previously unforeseen feature of the builder. Need more investigation.
 
 ## Interfaces
 
