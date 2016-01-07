@@ -104,7 +104,7 @@ Then you can tell your conveyor how to create new builder for every new build.
 ```java
 conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
-MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with a single OUT class. Your builders can produce OUT class and any class derived from it. Why Conveyor requires a Supplier, and not a Builder itself? Because in this case user has no access to the Builder object itself. It only deals with Building Parts and final Product.
+MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with a single OUT class. Your builders can produce OUT class and any class derived from it. Why Conveyor requires a Supplier, and not a Builder instance? Because in this case user has no access to the Builder object itself. It only deals with Building Parts and final Product.
 
 **2 - Tell the conveyor how to identify and use Building Parts**
 
