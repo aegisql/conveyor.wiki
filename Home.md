@@ -7,7 +7,7 @@
 Schema below shows a typical time line for the builder pattern in a single thread app.
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Singl Thread Builder">
 
-It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrived, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard.
+It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrived, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard. If you decide to re-use the builder, then its technically becomes a [Factory](https://en.wikipedia.org/wiki/Factory_(object-oriented_programming))
 
 Classic Builder schema is usually insensitive to order of its building parts. However, decision when exactly call building process is critically important to obtain correct and consistent results. Knowledge about that exact moment is implicitly present in code which is using the Builder and providing building parts to it.
 
@@ -17,7 +17,7 @@ Some reasons why developers can decide to use builders:
 * Building parts require complex validation
 * Building parts require non trivial processing
 * Avoid unnecessary dependencies in the Product
-* Create immutable objects
+* Create complex immutable objects
 * Object [prototyping](https://en.wikipedia.org/wiki/Prototype_pattern)
 * Flexible and configurable defaults
 * Product [Polymorphism](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
@@ -25,12 +25,23 @@ Some reasons why developers can decide to use builders:
 
 ## What is Reactive Builder?
 
-Now imagine that you have to build more than one Product object (usually, much more than one), and that different building parts arrive asynchronously, in parallel from independent sources and threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. You know which parts already arrived, but you cannot make any predictions about size, order and pace of other coming data. You need to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm oriented around data flows. Reactive Builder project, thus, is an attempt to create a framework that will take care about most of concerns developers face when trying to combine reactive non-blocking data flows and classic object creating pattern. For this project we use Java 8.
+Now imagine that you have to build more than one Product object (usually, much more than one), and that different building parts arrive asynchronously, from independent sources and parallel threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. Builder knows which parts have already arrived, but it cannot make any predictions about size, order and pace of other data. It has to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm oriented around data flows. Reactive Builder project, thus, is an attempt to create a framework that will take care about most of concerns developers face when trying to combine reactive non-blocking data flows and a classic object creating pattern. For this project we use Java 8. It is incompatible with previous versions.
+
+Very simple functional schema of the Reactive Builder Framework
+
+* Independent from any data transportation technology
+* Accepts building parts of any type in their natural order
+* Creates Builder when necessary
+* Waits for all building parts necessary to build the Product
+* Provides Thread safety
+* Flexible expiration control and timeout algorithms
+* Error handling
+* Easy to test
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.png height=100% width=100% alt="Reactive Builder">
 
 We can expect some features from the Reactive Builder that will make it useful and convenient.
-It is quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not affect other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. I.e. if builder has not received all necessary data in certain period of time, then the building process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for developer. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduced to absolute minimum.
+It is quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not affect other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. i.e. if builder has not received all necessary data in certain period of time, then the process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for the application. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduced to absolute minimum.
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
@@ -39,8 +50,8 @@ Main class of the Reactive Builder framework is [AssemblingConveyor](https://git
 
 First set of questions is about generic types required by the AssemblingConveyor constructor.
 
-* Class of a unique identifier for each build
-* Class of building part labels
+* Class of a unique Build ID
+* Class that will be used to label building parts
 * Class of the Product
 
 As soon as you know the answers you can create an instance of the conveyor.
@@ -57,15 +68,27 @@ With this in mind you can create an instance of the AssemblingConveyor:
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 
+The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
+```java
+//add command can throw IllegalStateException
+public boolean add(IN cart); 
+//offer command does not throw exceptions
+public boolean offer(IN cart); 
+//add management command bypassing main input queue
+//can throw IllegalStateException
+public boolean addCommand(Cart<K,?,Command> cart); 
+```
+Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly build their Products.
+
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
 Labels can be of any type. Since number of building parts is usually limited, it is convenient to use enum's 
 
-Assembling conveyor now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
+Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
 **1 - Tell the conveyor how to build the builder.**
 
-Builder is a class that should at some point create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns your target object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
+Builder is a class that should be able to create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns you a requires object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
 ```java
 public class MyProductBuilder implements Supplier<MyProduct> {
    public MyProductBuilder() {
@@ -81,11 +104,11 @@ Then you can tell your conveyor how to create new builder for every new build.
 ```java
 conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
-MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with one OUT class. Your builders can produce OUT class and any class derived from it.
+MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with a single OUT class. Your builders can produce OUT class and any class derived from it. Why Conveyor requires a Supplier, and not a Builder itself? Because in this case user has no access to the Builder object itself. It only deals with Building Parts and final Product.
 
 **2 - Tell the conveyor how to identify and use Building Parts**
 
-Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional setters are consumers because they take one value parameter and return nothing. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second generic parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields: First Name, last Name and Date of birth. 
+Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional POJO setters are consumers because they take one value parameter and return nothing. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second generic parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields: First Name, Last Name and Date of birth. 
 ```java
 public class Person {
    private final String firstName; // First building part
@@ -123,13 +146,16 @@ public class PersonBuilder implements Supplier<Person>{
 
    @Override
    public Person get() {
-      return new Person(firstName,lastName,dateOfBirth); //Create and return a new instance of the Person
+      //Create and return a new instance of the Person
+      return new Person(firstName,lastName,dateOfBirth); 
    }
 
 }
 ```
-Our builder has tree setters and for this example we assume that each of them is a separate building part.
-Now we can tell the conveyor how to find right destinations for building parts.
+PersonBuilder has tree setters and for this example we will assume that each of them is a separate building part.
+Imagine multiple users filling a GUI SignUp forms with three fields on a first page. Session starts as soon user put some data in any of those fields. And as soon as all three fields have data user can be sent to the next stage.
+
+Now we must tell the conveyor how to find right destinations for building parts.
 
 There are two methods for that. Both use Labels to bind data with corresponding Builders's API
 
@@ -157,7 +183,7 @@ conveyor.setDefaultCartConsumer((label, value, builder) -> {
 		});
 
 ```
-First method works well if you have small number of Building Parts or when number of different labels is unknown.
+First method works well if you have small number of Building Parts or when number of different labels is unknown and there are use cases for that. They will be discussed later.
 
 **Second method** - use Smart Labels.
 
@@ -195,7 +221,7 @@ public class PersonBuilder implements Supplier<Person>{
 
 }
 ```
-That's it. All setters became static, and since static methods have no _this_ reference, we provided one in a first methods parameter.
+That's it. All setters became static, and since static methods have no _this_ reference, we provided one in a first methods parameter. You can use this form of Builder with the first method too. So, just always use it. 
 
 Next step, lets create a SmartLabel
 
@@ -220,7 +246,7 @@ public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
 We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable.
 
 **3 - Tell the conveyor when the product is ready to be built.**
-Each time a portion of data arrives, the conveyor should decide if the Product ready to be built or it should continue to wait. We have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product and false that it should keep waiting.
+Each time a new portion of data arrives, the conveyor should decide if the Product ready to be built or the Builder should continue to wait. We have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product and false that it should keep waiting.
 
 **First Method** - Let conveyor hold the readiness algorithm for all Builders
 ```java
@@ -241,7 +267,7 @@ or
 implements ..., TestingState, ...
 ```
 The difference between 
-[Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to a [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces.
+[Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
 
 **4 - Tell the conveyor what to do with the result**
 Just provide a Consumer<OUT>
@@ -260,25 +286,37 @@ conveyor.setScrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
 });
 ```
-It is probably a good idea to at least log the rejected data. So, default Scrap Consumer log's bin into the conveyor's log
+It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log
 
 **6 - Control data expiration**
 
-Again, we provide several methods to provide full support for timing out and finalizing builds.
+Again, we provide several methods to provide full support for timing out and finalizing builds. There ate two common approaches to manage expiration time
+* You know exact time in the future, after which you no longer interested in data.
+* You know acceptable duration of the Build process, relative to the present time
+
+Obviously, both approaches can be used interchangeably and it is only a matter of convinience which one to use.
+
+You should also think about where you want to keep the TTL or expiration time. The options are:
+
+* Let framework apply reasonable TTL to all builds.
+* Let the builder decide when to expire
+* TTL or expiration time can be a part of Building Part context. Build duration can be set when building part created, not when it's actual processing started.
+
+Let's look close to all of them.
 
 **First method** - let conveyor control expiration time.
 ```java
 conveyor.setDefaultBuilderTimeout(1, TimeUnit.SECONDS);
 ```
 Easy. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer.
-Precision of this timer, however, is not guaranteed. You also should tell the conveyor how often it should check for builder expiration. 
+Precision of this timer, however, is not guaranteed. You also should tell the conveyor how often it should check for builder expiration when conveyor is idle (i.e. receiving very low traffic).
 ```java
 conveyor.setExpirationCollectionIdleInterval(500, TimeUnit.MILLISECONDS);
 ```
 If you care about clock precision the Expiration Collection Idle Interval should not exceed the Default Builder Timeout.
 If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds.
 
-There is also an option to give the Builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some Building Parts were not delivered. Delivering of product with missing or default parts can be better than delivering nothing.
+There is also an option to give the Builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some (or even all) Building Parts were not delivered in time. Delivering of product with missing or default parts can be better than delivering nothing.
 ```java
 conveyor.setOnTimeoutAction((builder)->{
         // We only care about mandatory parts
@@ -292,11 +330,13 @@ If readiness evaluator return "true" - then the conveyor will build the Product 
 
 **Second Method** - Implement the [Delayed](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Delayed.html) interface in the Builder class. If builder implements the Delayed interface this has higher priority than timeout parameters you pass to the conveyor. You can also implement the [TimeoutAction](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TimeoutAction.java) interface to make some last moment decisions. Usually in this case Builder should also implement the Test or TestState interface.
 
-There is one more way to control expiration. Building parts can be rejected if they just too old. Previously described methods set Time To Live relative to the moment when the builder was created. However, this could be too late. Data can be accumulated in some message queue for a long tome. When data acquisition is restored it can be too late for the data. It will be just wasting of CPU resources and memory to process them. Conveyor provides a method that allows to control expiration base on Building Part creation timestamp. 
+**Third Method** - Building parts can be rejected if they just too old. Previously described methods set Time To Live relative to the moment when the builder was created. However, this could be too late. Data can be accumulated in some message queue for a long tome. When data acquisition is restored it can be too late for the data. It will be just wasting CPU resources and memory to process them. Conveyor provides a method that allows to control expiration base on Building Part creation timestamp. 
 ```java
 conveyor.rejectUnexpireableCartsOlderThan(5,TimeUnit.SECONDS);
 ``` 
 In this examples, all Building Parts created more than 5 seconds ago will be quickly drained, using Scrap Consumer algorithm.
+
+**Fourth Method** - Keep expiration data with building parts - see next section for details.
 
 **7 - Start sending data to the conveyor**
 
@@ -305,11 +345,11 @@ So, to send data to the conveyor you need at least three things.
 * Label to identify building part
 * Building part object
 
-Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative TTL
+Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative duration (TTL)
 
 Conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
-We provide several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
+Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
 
 ```java
 //Creates unexpireable Cart
@@ -325,18 +365,6 @@ public <V1> ShoppingCart <K,V1,L1> nextCart(V1 newValue,L newLabel)
 //This can be useful when passing sequential data.
 public <V1> ShoppingCart <K,V1,L> nextCart(V1 newValue)
 ```
-The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
-```java
-//add command can throw IllegalStateException
-public boolean add(IN cart); 
-//offer command does not throw exceptions
-public boolean offer(IN cart); 
-//add management command bypassing main input queue
-//can throw IllegalStateException
-public boolean addCommand(Cart<K,?,Command> cart); 
-```
-Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly Products should be treated. 
-
 There are two special type of carts.
 
 **7.1 - Creating Cart**
