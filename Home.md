@@ -86,9 +86,9 @@ Labels can be of any type. Since number of building parts is usually limited, it
 
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
-**1 - Tell the conveyor how to build the builder.**
+**1 - Tell the conveyor how to build the Builder.**
 
-Builder is a class that should be able to create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns you a requires object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
+Builder is a class that should be able to create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns you a required object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
 ```java
 public class MyProductBuilder implements Supplier<MyProduct> {
    public MyProductBuilder() {
