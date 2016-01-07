@@ -108,7 +108,9 @@ MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construct
 
 **2 - Tell the conveyor how to identify and use Building Parts**
 
-Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional POJO setters are consumers because they take one value parameter and return nothing. Now, when you know how to put Building Parts into your builder you need to tell the Conveyor about that. The second generic parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields: First Name, Last Name and Date of birth. 
+Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional POJO setters are consumers because they take one value parameter and return nothing. When you know how to put Building Parts into your builder you need to tell the Conveyor about that. 
+
+The second generic parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields: First Name, Last Name and Date of birth. 
 ```java
 public class Person {
    private final String firstName; // First building part
@@ -120,6 +122,7 @@ public class Person {
       this.lastName = lastName;
       this.dateOfBirth = dateOfBirth;
    }
+   // more methods to access data. not shown
 }
 ```
 
@@ -152,8 +155,8 @@ public class PersonBuilder implements Supplier<Person>{
 
 }
 ```
-PersonBuilder has tree setters and for this example we will assume that each of them is a separate building part.
-Imagine multiple users filling a GUI SignUp forms with three fields on a first page. Session starts as soon user put some data in any of those fields. And as soon as all three fields have data user can be sent to the next stage.
+PersonBuilder has three setters and for this example we will assume that each of them is a separate building part.
+Imagine multiple users filling up GUI SignUp forms with three mandatory fields on a first page. Session starts as soon as user put some data in any of those fields in any order. And as soon as all three fields have data user can be sent to the next stage.
 
 Now we must tell the conveyor how to find right destinations for building parts.
 
