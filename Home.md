@@ -415,7 +415,7 @@ static class StringToUserBuilder extends ScalarConvertingBuilder<String, Person 
 }
 ...
 ScalarConvertingConveyor<String, String, Person> sc = new ScalarConvertingConveyor<>();
-sc.setBuilderSupplier(StringToUserBuulder::new);
+sc.setBuilderSupplier(StringToUserBuilder::new);
 AtomicReference<Person> usr = new AtomicReference<>(null);
 sc.setResultConsumer(u->{
 	usr.set(u.product);
@@ -459,10 +459,10 @@ mc.setResultConsumer(bin->{
 	System.out.println(bin);
 });
 		
-ShoppingCart<Integer, String, String> c1 = new ShoppingCart<Integer, String, String>(1, "FIRST", "ONE");
-ShoppingCart<Integer, String, String> c2 = new ShoppingCart<Integer, String, String>(1, "SECOND", "TWO");
-ShoppingCart<Integer, String, String> c3 = new ShoppingCart<Integer, String, String>(1, "THIRD", "THREE");
-ShoppingCart<Integer, String, String> c4 = new ShoppingCart<Integer, String, String>(1, null, null);
+ShoppingCart<Integer, String, String> c1 = new ShoppingCart<>(1, "FIRST", "ONE");
+ShoppingCart<Integer, String, String> c2 = new ShoppingCart<>(1, "SECOND", "TWO");
+ShoppingCart<Integer, String, String> c3 = new ShoppingCart<>(1, "THIRD", "THREE");
+ShoppingCart<Integer, String, String> c4 = new ShoppingCart<>(1, null, null);
 
 mc.add(c1);
 mc.add(c2);
