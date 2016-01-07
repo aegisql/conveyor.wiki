@@ -404,13 +404,14 @@ then the builder will produce results after processing first Cart with data. Thi
 
 Example with a simple Comma Separated Value (CSV) line parser:
 ```java
-static class StringToUserBuulder extends ScalarConvertingBuilder<String, Person > {
+static class StringToUserBuilder extends ScalarConvertingBuilder<String, Person > {
 	@Override
 	public Person get() {
-                DateFormat df = new SimpleDateFormat ("yyyy-MM-dd");
+		DateFormat df = new SimpleDateFormat ("yyyy-MM-dd");
 		String[] fields = scalar.split(",");
 		return new Person(fields[0], fields[1], df.parse(fields[2]));
 	}
+	...
 }
 ...
 ScalarConvertingConveyor<String, String, Person> sc = new ScalarConvertingConveyor<>();
@@ -420,7 +421,7 @@ sc.setResultConsumer(u->{
 	usr.set(u.product);
 });
 String csv = "John,Dow,1990-06-21";
-ScalarCart<String,String> c = new ScalarCart<String, String>("test", csv);
+ScalarCart<String,String> c = new ScalarCart<>("test", csv);
 sc.add(c);
 ```
 ### Collections
