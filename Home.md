@@ -534,13 +534,13 @@ Then, you can obtain the Product by calling Supplier's get() method. Though it i
 
 This allows to solve several problems: 
 * Builder cannot be accessed directly and its data cannot be modified. You still need to use conveyor interfaces and carts to modify data
-* Supplier life span is the same as the life span of the builder. If builder expires  - supplier expires too. Instead of Product it will throw an exception
-* Unlike common caches, CachingConveyor allows to update building parts separately, using smart logic. 
-* Provides much more flexible and precise expiration policy, which can be, as you already know, controlled by input, conveyor defaults and builders.
+* Supplier life span is the same as the life span of the builder. If builder expires  - supplier expires too. Instead of Product getProductSupplier() will throw an exception. In this can you can try to retrieve a new supplier.
+* Unlike common caches, CachingConveyor allows to update building parts separately, using additional logic, like data validation. 
+* Provides much more flexible and precise expiration policy, which can be, as you already know, controlled by input carts, conveyor defaults and builder itself.
 * Synchronization only when and where it is required. 
 * Naturally suggests using immutable Products.
 
-This is an interesting, previously unforeseen feature of the builder. Need more investigation.
+This is an interesting, previously unforeseen feature of the builder. Needs more investigation. Internals data collections of the Framework were not tested for VERY large numbers of stored objects. May require some optimization.
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
