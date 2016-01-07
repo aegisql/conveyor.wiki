@@ -506,5 +506,8 @@ This allows to solve several problems:
 
 This is an interesting, previously unforeseen feature of the builder. Need more investigation.
 
+_Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
+Author: Mikhail Teplitskiy
 
+This software is free. Use it at your own risk. Feel free to copy and distribute it. Just keep copyright and author information. 
