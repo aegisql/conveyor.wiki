@@ -358,6 +358,10 @@ public ShoppingCart(K k, V v, L label)
 public ShoppingCart(K k, V v, L label, long ttl, TimeUnit timeUnit)
 //Creates Cart that will expire at some known moment in the future. 
 public ShoppingCart(K k, V v, L label, long expiration) 
+//Java 8 Duration
+public ShoppingCart(K k, V v, L label, Duration duration)
+//Java 8 Instant
+public ShoppingCart(K k, V v, L label, Instant instant)
 
 //Create new Cart with new value and label keeping same expiration time
 public <V1> ShoppingCart <K,V1,L1> nextCart(V1 newValue,L newLabel) 
