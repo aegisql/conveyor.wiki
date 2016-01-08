@@ -541,6 +541,9 @@ This allows to solve several problems:
 * Naturally suggests using immutable Products.
 
 This is an interesting, previously unforeseen feature of the builder. Needs more investigation. Internals data collections of the Framework were not tested for VERY large numbers of stored objects. May require some optimization.
+## Demo
+[Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
+
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
