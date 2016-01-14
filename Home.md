@@ -55,6 +55,9 @@ If you use Maven - add this dependency:
 </dependency>
 ```
 
+check for the latest release in the [Maven Repository](http://search.maven.org/#search%7Cga%7C1%7Ccom.aegisql.conveyor)
+or check out code from GitHub for the latest snapshot.
+
 Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
 
 First set of questions is about generic types required by the AssemblingConveyor constructor.
