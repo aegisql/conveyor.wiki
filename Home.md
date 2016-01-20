@@ -555,6 +555,9 @@ This allows to solve several problems:
 * Naturally suggests using immutable Products.
 
 This is an interesting, previously unforeseen feature of the builder. Needs more investigation. Internals data collections of the Framework were not tested for VERY large numbers of stored objects. May require some optimization.
+
+Some notes: If you decide to use the Building Framework as a caching tool and keep hundreds of thousands or millions of records in it, you should pay more attention to the Key class. In addition to hashCode and equals it ought to implement the [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface - for better mapping. Java Strings and Integer types already implement the Comparable interface. If you use those classes as keys - you good. 
+
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
