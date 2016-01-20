@@ -305,31 +305,33 @@ It is probably a good idea to at least log the rejected data. So, default Scrap 
 
 **6 - Control data expiration**
 
-Again, we provide several methods to provide full support for timing out and finalizing builds. There ate two common approaches to manage expiration time
+Again, we provide several methods to provide full support for timing out and finalizing builds. There ate two common approaches to manage expiration time:
 * You know exact time in the future, after which you no longer interested in data.
 * You know acceptable duration of the Build process, relative to the present time
 
 Obviously, both approaches can be used interchangeably and it is only a matter of convinience which one to use.
 
-You should also think about where you want to keep the TTL or expiration time. The options are:
+Configuration of build expiration time happens only once, when the build is created. You should think about what should be a source of TTL or expiration time. The options are:
 
 * Let framework apply reasonable TTL to all builds.
-* Let the builder decide when to expire
-* TTL or expiration time can be a part of Building Part context. Build duration can be set when building part created, not when it's actual processing started.
+* Let the builder decide when to expire.
+* TTL or expiration time can be a part of the Building Part context. Build duration can be set when building part created, not when it's actual processing started.
 
-Let's look close to all of them.
+Precision of timer, however, is not guaranteed. Queue is checked for expired builders every time it processes next Building Part. You also should tell the conveyor how often it should check for builder expiration when conveyor is idle (i.e. receiving very low traffic with significant intervals between messages).
+```java
+conveyor.setExpirationCollectionIdleInterval(500, TimeUnit.MILLISECONDS);
+```
+If you care about clock precision the Expiration Collection Idle Interval should not exceed the Timeout interval for your data. If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds.
+
+With regular traffic and building processes not locking the conveyor for long, timer precision can be reasonably high and suitable for most practical use cases.
+
+Let's look close to those methods.
 
 **First method** - let conveyor control expiration time.
 ```java
 conveyor.setDefaultBuilderTimeout(1, TimeUnit.SECONDS);
 ```
-Easy. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer.
-Precision of this timer, however, is not guaranteed. You also should tell the conveyor how often it should check for builder expiration when conveyor is idle (i.e. receiving very low traffic).
-```java
-conveyor.setExpirationCollectionIdleInterval(500, TimeUnit.MILLISECONDS);
-```
-If you care about clock precision the Expiration Collection Idle Interval should not exceed the Default Builder Timeout.
-If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds.
+Easiest method. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer, or to the ProductConsumer if it is ready.
 
 There is also an option to give the Builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some (or even all) Building Parts were not delivered in time. Delivering of product with missing or default parts can be better than delivering nothing.
 ```java
