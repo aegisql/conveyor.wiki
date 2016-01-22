@@ -566,9 +566,11 @@ Set thread name.
 ```java
 conveyor.setName("Person Builder Conveyor");
 ```
-Clear thread name helps to read a thread dumps and it can be also included in the Log output. ParallelConveyor will also add actual thread number to the name to provided.
+Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided.
 
-Check conveyor health status
+Check conveyor health status and basic metrics
+```java
+```
 
 
 ## Demo
