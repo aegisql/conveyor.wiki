@@ -560,6 +560,17 @@ This is an interesting, previously unforeseen feature of the builder. Needs more
 
 Some notes: If you decide to use the Building Framework as a caching tool and keep hundreds of thousands or millions of records in it, you should pay more attention to the Key class. In addition to hashCode and equals it ought to implement the [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface - for better mapping. Java Strings and Integer types already implement the Comparable interface. If you use those classes as keys - you good. 
 
+## Other features.
+
+Set thread name.
+```java
+conveyor.setName("Person Builder Conveyor");
+```
+Clear thread name helps to read a thread dumps and it can be also included in the Log output. ParallelConveyor will also add actual thread number to the name to provided.
+
+Check conveyor health status
+
+
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
