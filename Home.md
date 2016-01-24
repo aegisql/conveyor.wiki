@@ -570,6 +570,20 @@ Clear thread name helps to read thread dumps and it can be included in the Log o
 
 Check conveyor health status and basic metrics
 ```java
+//Size of balancing input buffer. Should be reasonably low almost all the time
+//If it is growing faster than builder can process builds
+//consider using parallel builder
+int inputQueueSize = conveyor.getInputQueueSize();
+
+//collector size shows how many builders currently waiting for the build. 
+int collectorSize = conveyor.getCollectorSize();
+
+//delay queue size can be zero even when collector size is > 0, in case 
+//when none of the builds have expiration time
+//delay queue size shows how mane different expiration timestamps were found
+//collector size can have millions of builds in it, but delay queue still can be equal to 1
+//if all builders spire at the same time
+int delayedQueueSize = conveyor.getDelayedQueueSize();
 ```
 
 
