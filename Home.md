@@ -592,7 +592,14 @@ int collectorSize = conveyor.getCollectorSize();
 //if all builders spire at the same time
 int delayedQueueSize = conveyor.getDelayedQueueSize();
 ```
-
+### Synchronization 
+Access to the Product Supplier in CachingConveyor can be synchronized 
+```java
+if( ! conveyor.isSynchronizeBuilder() ) {
+   conveyor.setSynchronizedBuilder( true );
+}
+```
+This affects only new Builds.
 
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
