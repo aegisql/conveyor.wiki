@@ -601,6 +601,17 @@ if( ! conveyor.isSynchronizeBuilder() ) {
 ```
 This affects only new Builds.
 
+### Conveyor failure
+If Builder throws any Exception (Runtime or not), it will be removed from the conveyor and sent to the Scrap Consumer.
+
+However, if Builder throws an Error, the conveyor will stop! All remaining unfinished build will be sent to the Scrap Consumer. Method isRunning() will return false. <u>Conveyor cannot recover from this condition</u>. You will have to create a new instance of it.
+
+You can also call method stop() explicitly. 
+```java
+conveyor.stop();
+```
+When conveyor is stopped, it will throw the IllegalStateException on any attempt to add new Data to it and content of internal collections will be drained the the Scrap Consumer.
+
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
