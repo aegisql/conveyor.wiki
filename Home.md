@@ -562,14 +562,21 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 
 ## Other features.
 
-Set thread name.
+### Set thread name.
 ```java
 conveyor.setName("Person Builder Conveyor");
 ```
 Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided.
 
-Check conveyor health status and basic metrics
+### Check conveyor health status and basic metrics
 ```java
+//Method isRunning() returns false if conveyor stopped
+if( conveyor.isRunning() ) {
+   //do something
+} else {
+   throw new RuntimeException("Conveyor is not running");
+}
+
 //Size of balancing input buffer. Should be reasonably low almost all the time
 //If it is growing faster than builder can process builds
 //consider using parallel builder
