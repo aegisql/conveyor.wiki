@@ -51,7 +51,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -617,6 +617,9 @@ When conveyor is stopped, it will throw the IllegalStateException on any attempt
 
 ## History
 
+### 1.0.4
+* SmartLabel extends standard Supplier interface
+* Added option to keep all accepted carts on site and make them available at testing and scrap collection time
 ### 1.0.3
 * Added utility ResutQueue - Wrapper implementing Queue and ProductBin Consumer
 * Changes scope of slf4j library to provided
