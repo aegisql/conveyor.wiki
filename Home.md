@@ -204,7 +204,7 @@ First method works well if you have small number of Building Parts or when numbe
 
 Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
 ```java
-BiConsumer<B, Object> get(); //getSetter() before 1.0.4
+BiConsumer<B, Object> get();
 ```
 [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) getSetter expects two parameters - builder and any object that need to be passed to this builder.
 
