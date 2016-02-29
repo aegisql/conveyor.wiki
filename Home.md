@@ -51,7 +51,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.0.7</version>
+  <version>1.0.8</version>
 </dependency>
 ```
 
@@ -405,6 +405,7 @@ public boolean addCommand(Cart<K,?,Command> cart);
 
 There are three commands
 * [CancelCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CancelCommand.java) -Immediately remove existing builder and drain unfinished data.
+* [RescheduleCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/RescheduleCommand.java) - Changes expiration time for the key which is still in waiting state.
 * [TimeoutCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
 * [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
 
@@ -559,6 +560,9 @@ This allows to solve several problems:
 This is an interesting, previously unforeseen feature of the builder. Needs more investigation. Internals data collections of the Framework were not tested for VERY large numbers of stored objects. May require some optimization.
 
 Some notes: If you decide to use the Building Framework as a caching tool and keep hundreds of thousands or millions of records in it, you should pay more attention to the Key class. In addition to hashCode and equals it ought to implement the [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface - for better mapping. Java Strings and Integer types already implement the Comparable interface. If you use those classes as keys - you good. 
+
+### Delay Line
+[DelayLineConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/delay_line/DelayLineConveyor.java) Inserts programmable delay before result released. Can be useful for modeling data sources with different delay behavior. For example, allows to implement the [Sleep Sort](https://rosettacode.org/wiki/Sorting_algorithms/Sleep_sort) algorithm
 
 ## Other features.
 
