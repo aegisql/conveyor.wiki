@@ -410,6 +410,9 @@ There are three commands
 * [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
 
 ## Some use cases
+
+Utility classes can be used as is, or be a template for your own implementation. They created to demonstrate wide variety of possible applications.
+
 ### Scalars
 If readiness evaluation algorithm always return true
 ```java
@@ -564,6 +567,33 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 ### Delay Line
 [DelayLineConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/delay_line/DelayLineConveyor.java) Inserts programmable delay before result released. Can be useful for modeling data sources with different delay behavior. For example, allows to implement the [Sleep Sort](https://rosettacode.org/wiki/Sorting_algorithms/Sleep_sort) algorithm
 
+```java
+	List<Integer> res = new ArrayList<>();
+	
+	DelayLineConveyor<Integer, Integer> c = new DelayLineConveyor<>();
+	c.setResultConsumer(bin->{
+		System.out.println("++ "+bin);
+		res.add(bin.product);
+	});
+	c.setScrapConsumer(bin->{
+		System.out.println("-- "+bin);
+	});
+	c.setExpirationCollectionIdleInterval(50, TimeUnit.MILLISECONDS);
+	
+	DelayLineCart<Integer, Integer> c1 = new DelayLineCart<>(1, 1, 10+1, TimeUnit.MILLISECONDS);
+	DelayLineCart<Integer, Integer> c2 = new DelayLineCart<>(2, 2, 10+2, TimeUnit.MILLISECONDS);
+	DelayLineCart<Integer, Integer> c3 = new DelayLineCart<>(3, 3, 10+3, TimeUnit.MILLISECONDS);
+	DelayLineCart<Integer, Integer> c4 = new DelayLineCart<>(4, 4, 10+4, TimeUnit.MILLISECONDS);
+	DelayLineCart<Integer, Integer> c5 = new DelayLineCart<>(5, 5, 10+5, TimeUnit.MILLISECONDS);
+	
+	c.add(c1);
+	c.add(c4);
+	c.add(c2);
+	c.add(c3);
+	c.add(c5);
+```
+This example will order numbers incrementally in the result array list.
+
 ## Other features.
 
 ### Set thread name.
@@ -619,6 +649,9 @@ When conveyor is stopped, it will throw the IllegalStateException on any attempt
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
+## Best Practice
+
+Discuss Best Practices here
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
