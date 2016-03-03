@@ -82,7 +82,7 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor
 
 The Conveyor interface resembles a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
 ```java
-//add command can throw IllegalStateException
+//add method can throw Runtime exceptions
 	public <V> boolean add(Cart<K,V,L> cart);
 	public <V> boolean add(K key, V value, L label);
 	public <V> boolean add(K key, V value, L label, long expirationTime);
@@ -90,7 +90,7 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 	public <V> boolean add(K key, V value, L label, Duration duration);
 	public <V> boolean add(K key, V value, L label, Instant instant);
 
-//offer command does not throw exceptions
+//offer method does not throw exceptions
 	public <V> boolean offer(Cart<K,V,L> cart);
 	public <V> boolean offer(K key, V value, L label);
 	public <V> boolean offer(K key, V value, L label, long expirationTime);
@@ -99,7 +99,7 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 	public <V> boolean offer(K key, V value, L label, Instant instant);
 	
 //add management command bypassing main input queue
-//can throw IllegalStateException
+//can throw Runtime exceptions
 	public <V> boolean addCommand(AbstractCommand<K, V> command);
 	public <V> boolean addCommand(K key, V value, CommandLabel label);
 	public <V> boolean addCommand(K key, V value, CommandLabel label, long expirationTime);
