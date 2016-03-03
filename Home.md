@@ -80,15 +80,32 @@ With this in mind you can create an instance of the AssemblingConveyor:
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 
-The Conveyor interface copies a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
+The Conveyor interface resembles a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
 ```java
 //add command can throw IllegalStateException
-public boolean add(IN cart); 
+	public boolean add(Cart<K,?,L> cart);
+	public <V> boolean add(K key, V value, L label);
+	public <V> boolean add(K key, V value, L label, long expirationTime);
+	public <V> boolean add(K key, V value, L label, long ttl, TimeUnit unit);
+	public <V> boolean add(K key, V value, L label, Duration duration);
+	public <V> boolean add(K key, V value, L label, Instant instant);
+
 //offer command does not throw exceptions
-public boolean offer(IN cart); 
+	public boolean offer(Cart<K,?,L> cart);
+	public <V> boolean offer(K key, V value, L label);
+	public <V> boolean offer(K key, V value, L label, long expirationTime);
+	public <V> boolean offer(K key, V value, L label, long ttl, TimeUnit unit);
+	public <V> boolean offer(K key, V value, L label, Duration duration);
+	public <V> boolean offer(K key, V value, L label, Instant instant);
+	
 //add management command bypassing main input queue
 //can throw IllegalStateException
-public boolean addCommand(Cart<K,?,Command> cart); 
+	public boolean addCommand(AbstractCommand<K, ?> command);
+	public <V> boolean addCommand(K key, V value, CommandLabel label);
+	public <V> boolean addCommand(K key, V value, CommandLabel label, long expirationTime);
+	public <V> boolean addCommand(K key, V value, CommandLabel label, long ttl, TimeUnit unit);
+	public <V> boolean addCommand(K key, V value, CommandLabel label, Duration duration);
+	public <V> boolean addCommand(K key, V value, CommandLabel label, Instant instant);
 ```
 Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly build their Products.
 
