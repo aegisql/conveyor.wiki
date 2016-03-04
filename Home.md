@@ -51,7 +51,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.0.8</version>
+  <version>1.0.10</version>
 </dependency>
 ```
 
@@ -106,6 +106,21 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 	public <V> boolean addCommand(K key, V value, CommandLabel label, long ttl, TimeUnit unit);
 	public <V> boolean addCommand(K key, V value, CommandLabel label, Duration duration);
 	public <V> boolean addCommand(K key, V value, CommandLabel label, Instant instant);
+
+//createBuild interfaces create instances of builder, but do not apply any data to it.
+//Instead, it takes as a parameter a supplier for the builder. If this supplier is present
+//it will be used instead of default supplier.
+//This allows ultimately customize builder initialization at any moment.
+	public boolean createBuild(K key);
+	public boolean createBuild(K key, long expirationTime);
+	public boolean createBuild(K key, long ttl, TimeUnit unit);
+	public boolean createBuild(K key, Duration duration);
+	public boolean createBuild(K key, Instant instant);
+	public boolean createBuild(K key, BuilderSupplier<OUT> value);
+	public boolean createBuild(K key, BuilderSupplier<OUT> value, long expirationTime);
+	public boolean createBuild(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
+	public boolean createBuild(K key, BuilderSupplier<OUT> value, Duration duration);
+	public boolean createBuild(K key, BuilderSupplier<OUT> value, Instant instant);
 ```
 Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly build their Products.
 
