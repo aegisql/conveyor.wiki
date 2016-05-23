@@ -1,7 +1,7 @@
 ### Implement persistence for builders and building parts
 * File system persistence
 * DB persistence
-* Queue acknowledge persistence - use manual acknowledge, ack() when job is done.
+* Queue persistence (RabbitMQ, KAFKA, etc) - use manual acknowledge, ack() when job is done.
 
 ### Set limit on number of waiting elements
 Make call of add and offer blocking after reaching some capacity limit
