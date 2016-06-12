@@ -352,7 +352,7 @@ Configuration of build expiration time happens only once, when the build is crea
 
 Precision of timer, however, is not guaranteed. Queue is checked for expired builders every time it processes next Building Part. You also should tell the conveyor how often it should check for builder expiration when conveyor is idle (i.e. receiving very low traffic with significant intervals between messages).
 ```java
-conveyor.setExpirationCollectionIdleInterval(500, TimeUnit.MILLISECONDS);
+conveyor.setIdleHeartBeat(500, TimeUnit.MILLISECONDS);
 ```
 If you care about clock precision the Expiration Collection Idle Interval should not exceed the Timeout interval for your data. If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds.
 
@@ -492,7 +492,7 @@ b.setScrapConsumer((obj)->{
 b.setResultConsumer((list)->{
 	System.out.println(list);
 });
-b.setExpirationCollectionIdleInterval(100, TimeUnit.MILLISECONDS);
+b.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
 for(int i = 0; i < 100; i++) {
 	b.add(new CollectionItemCart<Integer,Integer>(1,i));
 }
@@ -539,7 +539,7 @@ b.setScrapConsumer((obj)->{
 b.setResultConsumer((list)->{
 	System.out.println(list);
 });
-b.setExpirationCollectionIdleInterval(100, TimeUnit.MILLISECONDS);
+b.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
 for(int i = 0; i < 102; i++) {
 	b.add(new BatchCart<Integer>(i));
 }
@@ -611,7 +611,7 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 	c.setScrapConsumer(bin->{
 		System.out.println("-- "+bin);
 	});
-	c.setExpirationCollectionIdleInterval(50, TimeUnit.MILLISECONDS);
+	c.setIdleHeartBeat(50, TimeUnit.MILLISECONDS);
 	
 	DelayLineCart<Integer, Integer> c1 = new DelayLineCart<>(1, 1, 10+1, TimeUnit.MILLISECONDS);
 	DelayLineCart<Integer, Integer> c2 = new DelayLineCart<>(2, 2, 10+2, TimeUnit.MILLISECONDS);
