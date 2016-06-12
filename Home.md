@@ -52,7 +52,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.0.12</version>
+  <version>1.0.13</version>
 </dependency>
 ```
 
@@ -123,7 +123,6 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 	public boolean createBuild(K key, BuilderSupplier<OUT> value, Duration duration);
 	public boolean createBuild(K key, BuilderSupplier<OUT> value, Instant instant);
 ```
-Conveyor does not implement full Queue interface. Instead it provides user freedom to chose how exactly build their Products.
 
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
@@ -552,7 +551,9 @@ In this example, 10 batches of 10 values will be printed, and the last two eleme
 Converts output of the first conveyor to a shopping cart of the second conveyor.
 
 ### ParallelConveyor
-Wrapper that launches several instances of the AssemblingConveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+ParallelConveyor launches several instances of the Conveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+
+There are two methods that can be used to scale performance. Scaling by key and scaling by label. 
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
@@ -571,6 +572,8 @@ public int getInputQueueSize(int idx)
 public int getDelayedQueueSize(int idx) 
 public boolean isRunning(int idx)
 ```
+
+*** Label driven performance scaling. TBA
 
 ### Caching
 
