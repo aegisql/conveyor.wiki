@@ -550,31 +550,6 @@ In this example, 10 batches of 10 values will be printed, and the last two eleme
 ### Chaining conveyors
 Converts output of the first conveyor to a shopping cart of the second conveyor.
 
-### ParallelConveyor
-ParallelConveyor launches several instances of the Conveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
-
-There are two methods that can be used to scale performance. Scaling by key and scaling by label. 
-
-<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
-
-ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
-```java
-ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
-```
-Second - with a supplier method to create instances of AssemblingConveyor. In case you have to run in parallel a child of the AssemblingConveyor, like discussed here utility conveyors.
-
-Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
-
-```java
-public int getNumberOfConveyors() 
-public int getCollectorSize(int idx)
-public int getInputQueueSize(int idx)
-public int getDelayedQueueSize(int idx) 
-public boolean isRunning(int idx)
-```
-
-*** Label driven performance scaling. TBA
-
 ### Caching
 
 Very interesting, and a little unexpected aspect - caching. 
@@ -629,6 +604,33 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 	c.add(c5);
 ```
 This example will order numbers incrementally in the result array list.
+
+### Scaling performance: ParallelConveyor
+ParallelConveyor launches several instances of the Conveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+
+There are two methods that can be used to scale performance. Scaling by key and scaling by label. 
+
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
+
+ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
+```java
+ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
+```
+Second - with a supplier method to create instances of AssemblingConveyor. In case you have to run in parallel a child of the AssemblingConveyor, like discussed here utility conveyors.
+
+Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
+
+```java
+public int getNumberOfConveyors() 
+public int getCollectorSize(int idx)
+public int getInputQueueSize(int idx)
+public int getDelayedQueueSize(int idx) 
+public boolean isRunning(int idx)
+```
+
+*** Label driven performance scaling. TBA
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder7.png" alt="Parallel Conveyor" height="90%" width="90%">
+
 
 ## Other features.
 
