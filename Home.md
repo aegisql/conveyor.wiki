@@ -629,7 +629,7 @@ public boolean isRunning(int idx)
 ```
 
 *** Label driven performance scaling. TBA
-<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder7.png" alt="Parallel Conveyor" height="90%" width="90%">
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder7.png" alt="Parallel Conveyor" height="100%" width="100%">
 
 
 ## Other features.
