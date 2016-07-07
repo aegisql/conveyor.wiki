@@ -606,9 +606,11 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 This example will order numbers incrementally in the result array list.
 
 ### Scaling performance: ParallelConveyor
-ParallelConveyor launches several instances of the Conveyor. Each with its own thread. This allows to scale building on multi-processor computers in case when building takes significant time.
+ParallelConveyor launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-processor computers in case when building takes significant time and causes significant growth of the input queue.
 
-There are two methods that can be used to scale performance. Scaling by key and scaling by label. 
+There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
+
+
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
