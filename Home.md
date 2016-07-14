@@ -659,14 +659,14 @@ Consider the following scenario. Some external process initiates many events of 
 How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. Then, we should change readiness algorithm for both of them. If original readiness algorithm returned true when both A and B events were processed, then readiness algorithm of the First should return true when A is ready, ignoring B, and readines algorithm of the Second should check B and ignore A
 ```java
 ///Before
-() -> {a!=null && b!=bull}
+builder -> {builder.a!=null && builder.b!=null}
 
 //After
 //First
-() -> {a!=null}
+builder -> {builder.a!=null}
 
 //Second
-() -> {b!=bull}
+builder -> {builder.b!=null}
 ```
 
 As a result, two new conveyors will start producing incomplete Product. With missing corresponding parts
