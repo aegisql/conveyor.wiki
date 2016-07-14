@@ -605,20 +605,24 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 ```
 This example will order numbers incrementally in the result array list.
 
-### Scaling performance: ParallelConveyor
-ParallelConveyor launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-processor computers in case when building takes significant time and causes significant growth of the input queue.
-
-There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
-
-<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
+## Scaling performance
+[ParallelConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
 ParallelConveyor has three constructors. One with a single parameter - number of internal Assembling Conveyors
 ```java
 ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
 ```
-Second - with a supplier method to create instances of AssemblingConveyor. In case you have to run in parallel a child of the AssemblingConveyor, like discussed here utility conveyors.
+Second - with a supplier method to create instances of any class extending the Conveyor interface. In case you have to run in parallel a child of the AssemblingConveyor, like above discussed utility conveyors.
+```java
+public ParallelConveyor( Supplier<? extends Conveyor<K, L, OUT>> cs, int pf )
+```
 
-Other methods are practically identical of those for the AssemblingConveyor, except for few methods providing access to properties of individual conveyors.
+Third - accepts an array of Conveyors. You can create certain number of conveyors manually and configure them the way you want. 
+```java
+public ParallelConveyor(Conveyor<K, L, OUT>... conveyors)
+```
+ParallelConveyor implements the Conveyor interface, as the AssemblingConveyor does.
+There are few additional methods providing access to properties of individual conveyors.
 
 ```java
 public int getNumberOfConveyors() 
@@ -628,7 +632,35 @@ public int getDelayedQueueSize(int idx)
 public boolean isRunning(int idx)
 ```
 
+There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
+
+### Scaling by key
+
+This is a simple method. ParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function. Default value for that function is:
+```java
+cart -> { 
+   int index = cart.getKey().hashCode() % pf;
+   return this.conveyors.subList(index, index+1);
+}
+```
+But you can define your own balancing algorithm and set it using these methods:
+```java
+public void setBalancingCommandAlgorithm(Function<AbstractCommand<K, ?>, List<? extends Conveyor<K, L, OUT>>> balancingCommand) 
+public void setBalancingCartAlgorithm(Function<Cart<K, ?, L>, List<? extends Conveyor<K, L, OUT>>> balancingCart)
+```
+There is only one requirement for the algorithm. Same keys should always chose same conveyors.
+
+<img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
+
 *** Label driven performance scaling. TBA
+
+### Label driven performance scaling
+
+Consider the following scenario. Some external process initiates a lot of events of curtain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. 
+
+How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. 
+
+
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder7.png" alt="Parallel Conveyor" height="100%" width="100%">
 
 
