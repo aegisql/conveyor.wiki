@@ -679,6 +679,112 @@ It's builder should be able to merge two partial products into one final product
 
 ParallelConveyor has an API to simplify this task. But it still requires some planning and thinking ahead.
 
+It is easier to start with creating a single Conveyor with all necessary configurations, and then start creating more conveyors, using the first one as a prototype.
+
+What you need to do:
+* Decide how exactly labels should be split among conveyors. Write those labels down. 
+* Check that your builder can build the Product with incomplete data.
+* Check that Product's interfaces have access to it's internal parts or allow merging several partial products in one complete Product.  
+* Create new labels that will be used to hold your partial results. One new label per conveyor sounds like sufficient. Give them clear names, describing what exactly they for.
+* Specify readiness evaluation algorithm for each of the new conveyors.
+* Write Builder code that will merge partial Products.
+* Think which instance of conveyors will be a destination point for partial Products. It can be a separate conveyor designated to this only task, or you can reuse a less loaded conveyor.
+
+Note that in some cases labels can be Overlapped. In this case same cart will be delivered to all designated conveyors. Obvious use case for that is "creating cart". Its only job is to create a new instance of the Builder and it should be created in all Conveyors.
+
+Now some examples. Familiar classes UserBuilder which builds User
+Lets split conveyor in three parallel tasks: 
+1. Conveyor to process labels UserBuilderEvents.SET_FIRST and UserBuilderEvents.SET_LAST
+2. Conveyor to process label UserBuilderEvents.SET_YEAR
+3. Conveyor to merge both
+4. Create labels and merging code UserBuilderEvents.MERGE_A and UserBuilderEvents.MERGE_B
+
+```java
+// Smart Labels
+...
+MERGE_A(UserBuilder::mergeChannelA),
+MERGE_B(UserBuilder::mergeChannelB),
+...
+```
+```java
+// Code in the UserBuilder class
+	public static void mergeChannelA(UserBuilder builder, User user) {
+		builder.first = user.getFirst();
+		builder.last  = user.getLast();
+	}
+
+	public static void mergeChannelB(UserBuilder builder, User user) {
+		builder.yearOfBirth = user.getYearOfBirth();
+}
+```
+
+We start with already familiar Assembling Conveyor configuration
+```java
+		AtomicReference<User> user = new AtomicReference<User>(null);
+		AssemblingConveyor<Integer, UserBuilderEvents, User> ac = new AssemblingConveyor<>();
+		ac.setName("main");
+		ac.setBuilderSupplier(UserBuilder::new);
+		ac.setDefaultBuilderTimeout(50, TimeUnit.MILLISECONDS);
+		ac.setScrapConsumer(bin->{
+			System.out.println("rejected: "+bin);
+		});
+		ac.setResultConsumer(bin->{
+			System.out.println("AC result: "+bin);
+			user.set(bin.product);
+		});
+		ac.setReadinessEvaluator(b->{
+			UserBuilder ub = (UserBuilder)b;
+			return ub.first != null && ub.last != null && ub.yearOfBirth != null;
+		});
+
+```
+
+Now, we have to create a new instances of Conveyor, using the first one as a prototype.
+Of course, we can do it individually, as we just did above, but cloning from a prototype 
+will create a copy which already has all configurations we just did (and yes, you still can change any of them in a copy)
+
+```java
+AssemblingConveyor<Integer, UserBuilderEvents, User> ch1 = ac.detach();
+ch1.forwardPartialResultTo(UserBuilderEvents.MERGE_A, ac);
+ch1.setReadinessEvaluator(b->{
+	UserBuilder ub = (UserBuilder)b;
+	return ub.first != null && ub.last != null;
+});
+ch1.setName("CH1");
+
+AssemblingConveyor<Integer, UserBuilderEvents, User> ch2 = ac.detach();
+ch2.forwardPartialResultTo(UserBuilderEvents.MERGE_B, ac);
+ch2.setReadinessEvaluator(b->{
+	UserBuilder ub = (UserBuilder)b;
+	return ub.yearOfBirth != null;
+});
+ch2.setName("CH2");
+
+```
+Tell each conveyor which labels it should accept
+
+```java
+ac.acceptLabels(UserBuilderEvents.MERGE_A,UserBuilderEvents.MERGE_B);
+ch1.acceptLabels(UserBuilderEvents.SET_FIRST,UserBuilderEvents.SET_LAST);
+ch2.acceptLabels(UserBuilderEvents.SET_YEAR);
+```
+After this step any attempt to send UserBuilderEvents.SET_FIRST to ch2 or to ac will fail!!!
+
+Finally, lets create a ParallelConveyor and use it, as usual
+
+```java
+Conveyor<Integer, UserBuilderEvents, User> pc = new ParallelConveyor<>(ac,ch1,ch2);
+
+ShoppingCart<Integer, String, UserBuilderEvents> cartA1 = new ShoppingCart<>(1,"John", UserBuilderEvents.SET_FIRST,100,TimeUnit.MILLISECONDS);
+ShoppingCart<Integer, String, UserBuilderEvents> cartA2 = new ShoppingCart<>(1,"Silver", UserBuilderEvents.SET_LAST,100,TimeUnit.MILLISECONDS);
+ShoppingCart<Integer, Integer, UserBuilderEvents> cartB1 = new ShoppingCart<>(1,1695, UserBuilderEvents.SET_YEAR,100,TimeUnit.MILLISECONDS);
+
+pc.add(cartA1);
+pc.add(cartA2);
+pc.add(cartB1);
+...
+```
+
 ## Other features.
 
 ### Set thread name.
