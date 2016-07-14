@@ -610,11 +610,9 @@ ParallelConveyor launches several instances of the Conveyor. Each in its own thr
 
 There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
 
-
-
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
-ParallelConveyor has two constructors. One with a single parameter - number of internal Assembling Conveyors
+ParallelConveyor has three constructors. One with a single parameter - number of internal Assembling Conveyors
 ```java
 ParallelConveyor<K, L, Cart<K, ?, L>, OUT> conv = new ParallelConveyor<>(4);
 ```
