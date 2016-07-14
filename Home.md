@@ -652,17 +652,32 @@ There is only one requirement for the algorithm. Same keys should always chose s
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
-*** Label driven performance scaling. TBA
+### Scaling by Label
 
-### Label driven performance scaling
+Consider the following scenario. Some external process initiates many events of curtain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. This problem can be only partially solved by simple increasing of number of conveyors, as described above.
 
-Consider the following scenario. Some external process initiates a lot of events of curtain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. 
+How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. Then, we should change readiness algorithm for both of them. If original readiness algorithm returned true when both A and B events were processed, then readiness algorithm of the First should return true when A is ready, ignoring B, and readines algorithm of the Second should check B and ignore A
+```java
+///Before
+() -> {a!=null && b!=bull}
 
-How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. 
+//After
+//First
+() -> {a!=null}
 
+//Second
+() -> {b!=bull}
+```
+
+As a result, two new conveyors will start producing incomplete Product. With missing corresponding parts
+(assuming your builder allows this. If not, it should be fixed first)
+
+Next, we can wrap partial results in new carts with labels A-PARTIAL and B-PARTIAL and send both to a third conveyor.
+It's builder should be able to merge two partial products into one final product.
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder7.png" alt="Parallel Conveyor" height="100%" width="100%">
 
+ParallelConveyor has an API to simplify this task. But it still requires some planning and thinking ahead.
 
 ## Other features.
 
