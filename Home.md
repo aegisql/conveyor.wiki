@@ -693,7 +693,8 @@ What you need to do:
 Note that in some cases labels can be Overlapped. In this case same cart will be delivered to all designated conveyors. Obvious use case for that is "creating cart". Its only job is to create a new instance of the Builder and it should be created in all Conveyors.
 
 Now some examples. Familiar classes UserBuilder which builds User
-Lets split conveyor in three parallel tasks: 
+Lets split conveyor in three parallel tasks:
+
 1. Conveyor to process labels UserBuilderEvents.SET_FIRST and UserBuilderEvents.SET_LAST
 2. Conveyor to process label UserBuilderEvents.SET_YEAR
 3. Conveyor to merge both
@@ -708,35 +709,33 @@ MERGE_B(UserBuilder::mergeChannelB),
 ```
 ```java
 // Code in the UserBuilder class
-	public static void mergeChannelA(UserBuilder builder, User user) {
-		builder.first = user.getFirst();
-		builder.last  = user.getLast();
-	}
-
-	public static void mergeChannelB(UserBuilder builder, User user) {
-		builder.yearOfBirth = user.getYearOfBirth();
+public static void mergeChannelA(UserBuilder builder, User user) {
+	builder.first = user.getFirst();
+	builder.last  = user.getLast();
+}
+public static void mergeChannelB(UserBuilder builder, User user) {
+	builder.yearOfBirth = user.getYearOfBirth();
 }
 ```
 
 We start with already familiar Assembling Conveyor configuration
 ```java
-		AtomicReference<User> user = new AtomicReference<User>(null);
-		AssemblingConveyor<Integer, UserBuilderEvents, User> ac = new AssemblingConveyor<>();
-		ac.setName("main");
-		ac.setBuilderSupplier(UserBuilder::new);
-		ac.setDefaultBuilderTimeout(50, TimeUnit.MILLISECONDS);
-		ac.setScrapConsumer(bin->{
-			System.out.println("rejected: "+bin);
-		});
-		ac.setResultConsumer(bin->{
-			System.out.println("AC result: "+bin);
-			user.set(bin.product);
-		});
-		ac.setReadinessEvaluator(b->{
-			UserBuilder ub = (UserBuilder)b;
-			return ub.first != null && ub.last != null && ub.yearOfBirth != null;
-		});
-
+AtomicReference<User> user = new AtomicReference<User>(null);
+AssemblingConveyor<Integer, UserBuilderEvents, User> ac = new AssemblingConveyor<>();
+ac.setName("main");
+ac.setBuilderSupplier(UserBuilder::new);
+ac.setDefaultBuilderTimeout(50, TimeUnit.MILLISECONDS);
+ac.setScrapConsumer(bin->{
+	System.out.println("rejected: "+bin);
+});
+ac.setResultConsumer(bin->{
+	System.out.println("AC result: "+bin);
+	user.set(bin.product);
+});
+ac.setReadinessEvaluator(b->{
+	UserBuilder ub = (UserBuilder)b;
+	return ub.first != null && ub.last != null && ub.yearOfBirth != null;
+});
 ```
 
 Now, we have to create a new instances of Conveyor, using the first one as a prototype.
@@ -784,6 +783,21 @@ pc.add(cartA2);
 pc.add(cartB1);
 ...
 ```
+
+Method
+```java
+public void acceptLabels(L... labels) 
+```
+plays an important role. If you should know some details of how it works.
+
+* Conveyor sets internal filter, rejecting all other labels.
+* method isLBalanced() returns true.
+
+When you create new ParallelConveyor it checks this flag for all internal it's internal conveyors.
+TBC
+
+You can call acceptLabels several times, if you need. Once added labels cannot be deleted.
+
 
 ## Other features.
 
