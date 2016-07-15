@@ -701,14 +701,14 @@ Lets split conveyor in three parallel tasks:
 4. Create labels and merging code UserBuilderEvents.MERGE_A and UserBuilderEvents.MERGE_B
 
 ```java
-// Smart Labels
+// Add two new Smart Labels to support partial results
 ...
 MERGE_A(UserBuilder::mergeChannelA),
 MERGE_B(UserBuilder::mergeChannelB),
 ...
 ```
 ```java
-// Code in the UserBuilder class
+// Code in the UserBuilder class applying partial results
 public static void mergeChannelA(UserBuilder builder, User user) {
 	builder.first = user.getFirst();
 	builder.last  = user.getLast();
@@ -732,6 +732,8 @@ ac.setResultConsumer(bin->{
 	System.out.println("AC result: "+bin);
 	user.set(bin.product);
 });
+//This is a full readiness evaluator
+//Requires that all three parts were available
 ac.setReadinessEvaluator(b->{
 	UserBuilder ub = (UserBuilder)b;
 	return ub.first != null && ub.last != null && ub.yearOfBirth != null;
@@ -743,24 +745,33 @@ Of course, we can do it individually, as we just did above, but cloning from a p
 will create a copy which already has all configurations we just did (and yes, you still can change any of them in a copy)
 
 ```java
+//1. Clone original conveyor using the detach() method
 AssemblingConveyor<Integer, UserBuilderEvents, User> ch1 = ac.detach();
+//2. Tell new conveyor how to label partial result and where to send it
 ch1.forwardPartialResultTo(UserBuilderEvents.MERGE_A, ac);
+//3. Readiness evaluator requires that only 
+//first and last name must present
 ch1.setReadinessEvaluator(b->{
 	UserBuilder ub = (UserBuilder)b;
 	return ub.first != null && ub.last != null;
 });
+//4. Give conveyor a distinctive name that will help to trace events
 ch1.setName("CH1");
 
+//1. Clone original conveyor using the detach() method
 AssemblingConveyor<Integer, UserBuilderEvents, User> ch2 = ac.detach();
+//2. Tell new conveyor how to label partial result and where to send it
 ch2.forwardPartialResultTo(UserBuilderEvents.MERGE_B, ac);
+//3. Readiness evaluator requires that only yearOfBirth must present
 ch2.setReadinessEvaluator(b->{
 	UserBuilder ub = (UserBuilder)b;
 	return ub.yearOfBirth != null;
 });
+//4. Give conveyor a distinctive name that will help to trace events
 ch2.setName("CH2");
 
 ```
-Tell each conveyor which labels it should accept
+Tell each conveyor which labels it can accept. Labels can overlap, if you want to deliver some values to all conveyors.
 
 ```java
 ac.acceptLabels(UserBuilderEvents.MERGE_A,UserBuilderEvents.MERGE_B);
