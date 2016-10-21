@@ -389,13 +389,15 @@ In this examples, all Building Parts created more than 5 seconds ago will be qui
 
 **Fourth Method** - Keep expiration data with building parts - see next section for details.
 
-By default, conveyor will configure the expiration time only once, when the Builder is created. However, you can activate mode in which conveyor can postpone its expiration time after processing each message. Call:
+**Extend TTL** By default, conveyor will configure expiration time only once, when the Builder is created. However, you can activate mode in which conveyor can postpone its expiration time after processing of a message. To enable Expiration postpone mode call:
 
 ```java
 conveyor.enablePostponeExpiration(true);
 ``` 
 
-And again, yo have three options, from lower to higher priority:
+Special mode created for better performance, when change of TTL is not required. 
+
+And again, yoo have three options, from lower to higher priority:
 
 Apply default TTL increment
 ```java
