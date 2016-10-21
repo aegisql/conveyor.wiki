@@ -343,7 +343,7 @@ Again, we provide several methods to provide full support for timing out and fin
 
 Obviously, both approaches can be used interchangeably and it is only a matter of convinience which one to use.
 
-Configuration of build expiration time happens only once, when the build is created. You should think about what should be a source of TTL or expiration time. The options are:
+You should think about what should be a source of TTL or expiration time. The options are:
 
 * Let framework apply reasonable TTL to all builds.
 * Let the builder decide when to expire.
@@ -363,7 +363,7 @@ Let's look close to those methods.
 ```java
 conveyor.setDefaultBuilderTimeout(1, TimeUnit.SECONDS);
 ```
-Easiest method. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer, or to the ProductConsumer if it is ready.
+The Easiest method. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer, or to the ProductConsumer if it is ready.
 
 There is also an option to give the Builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some (or even all) Building Parts were not delivered in time. Delivering of product with missing or default parts can be better than delivering nothing.
 ```java
@@ -388,6 +388,24 @@ conveyor.rejectUnexpireableCartsOlderThan(5,TimeUnit.SECONDS);
 In this examples, all Building Parts created more than 5 seconds ago will be quickly drained, using Scrap Consumer algorithm.
 
 **Fourth Method** - Keep expiration data with building parts - see next section for details.
+
+By default, conveyor will configure the expiration time only once, when the Builder is created. However, you can activate mode in which conveyor can postpone its expiration time after processing each message. Call:
+
+```java
+conveyor.enablePostponeExpiration(true);
+``` 
+
+And again, yo have three options, from lower to higher priority:
+
+Apply default TTL increment
+```java
+conveyor.setExpirationPostponeTime(100, TimeUnit.MILLISECONDS);
+```
+Take new expiration time from each cart, if available
+
+When Builder implements the Expireable interface. In this case, developer should implement logic of expiration time changes himself. Based on requirements of the project.
+
+
 
 **7 - Start sending data to the conveyor**
 
