@@ -337,11 +337,11 @@ It is probably a good idea to at least log the rejected data. So, default Scrap 
 
 **6 - Control data expiration**
 
-Again, we provide several methods to provide full support for timing out and finalizing builds. There ate two common approaches to manage expiration time:
-* You know exact time in the future, after which you no longer interested in data.
-* You know acceptable duration of the Build process, relative to the present time
+Framework provides several methods for full support of timing out and finalizing builds. There ate two common approaches to manage expiration time:
+* You know exact time in the future, after which you no longer interested in data or need some default action.
+* You know acceptable duration of the Build process, relative to the present time.
 
-Obviously, both approaches can be used interchangeably and it is only a matter of convinience which one to use.
+Obviously, both approaches can be used interchangeably and it is only a matter of convenience which one to use.
 
 You should think about what should be a source of TTL or expiration time. The options are:
 
@@ -389,25 +389,24 @@ In this examples, all Building Parts created more than 5 seconds ago will be qui
 
 **Fourth Method** - Keep expiration data with building parts - see next section for details.
 
-**Extend TTL** By default, conveyor will configure expiration time only once, when the Builder is created. However, you can activate mode in which conveyor can postpone its expiration time after processing of a message. To enable Expiration postpone mode call:
+**Prolonging TTL** By default, conveyor will configure expiration time only once, when the Builder is created. However, you can activate mode in which conveyor can postpone its expiration time after processing of a message. To enable Expiration postpone mode call:
 
 ```java
 conveyor.enablePostponeExpiration(true);
 ``` 
 
-Special mode created for better performance, when change of TTL is not required. 
+Special mode required for better performance, when change of TTL is not necessary. 
 
-And again, yoo have three options, from lower to higher priority:
+And again, you have three ways to prolong TTL of your builds, from lower to higher priority:
 
-Apply default TTL increment
+* Use default TTL increment:
 ```java
 conveyor.setExpirationPostponeTime(100, TimeUnit.MILLISECONDS);
 ```
-Take new expiration time from each cart, if available
+* Take new expiration time from a cart, if available. Cart must be created explicitly with TTL or Expiration Time. Conveyor will use the longest TTL.
+* When Builder implements the Expireable interface. In this case, developer should implement logic of expiration time changes himself. Based on requirements of the project.
 
-When Builder implements the Expireable interface. In this case, developer should implement logic of expiration time changes himself. Based on requirements of the project.
-
-
+Possible use cases for expandable TTL: Cache, where inactive factories removed, while active factories stay in the cache. Auction, add some time, so that other participant can make their own bids.
 
 **7 - Start sending data to the conveyor**
 
