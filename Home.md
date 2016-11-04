@@ -1,6 +1,6 @@
 # Reactive Builder Framework
 ### _Draft_
-_NOTE: This doc requires update since 1.0.13 release. There are some significant changes not yet reflected in this doc. Will update as soon as I can_
+_NOTE: New version is coming! Head of the repository contains code not fully compatible with this manual! Future is almost here!_
 ## What is Builder?
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
