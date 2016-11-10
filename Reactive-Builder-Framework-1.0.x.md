@@ -1,6 +1,6 @@
 # Reactive Builder Framework 1.0.x
 
-_NOTE: This doc covers features and interfaces of version 1.0.x Current version is 1.1.x_
+_NOTE: This doc covers features and interfaces of version 1.0.x Current version is 1.1.x Last stable version 1.0.16 _
 ## What is Builder?
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
@@ -52,7 +52,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.0.15</version>
+  <version>1.0.16</version>
 </dependency>
 ```
 
