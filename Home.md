@@ -1,6 +1,6 @@
 # Reactive Builder Framework
 ### _Draft_
-_NOTE: New version preview release is available. 1.1.0 This doc does not yet reflect all changes that have been made._
+_NOTE: New version preview release is available. 1.1.1 This doc does not yet reflect all changes that have been made._
 ## What is Builder?
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
@@ -84,44 +84,44 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor
 The Conveyor interface resembles a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
 ```java
 //add method can throw Runtime exceptions
-	public <V> boolean add(Cart<K,V,L> cart);
-	public <V> boolean add(K key, V value, L label);
-	public <V> boolean add(K key, V value, L label, long expirationTime);
-	public <V> boolean add(K key, V value, L label, long ttl, TimeUnit unit);
-	public <V> boolean add(K key, V value, L label, Duration duration);
-	public <V> boolean add(K key, V value, L label, Instant instant);
+	public <V> CompletableFuture<Boolean> add(Cart<K,V,L> cart);
+	public <V> CompletableFuture<Boolean> add(K key, V value, L label);
+	public <V> CompletableFuture<Boolean> add(K key, V value, L label, long expirationTime);
+	public <V> CompletableFuture<Boolean> add(K key, V value, L label, long ttl, TimeUnit unit);
+	public <V> CompletableFuture<Boolean> add(K key, V value, L label, Duration duration);
+	public <V> CompletableFuture<Boolean> add(K key, V value, L label, Instant instant);
 
 //offer method does not throw exceptions
-	public <V> boolean offer(Cart<K,V,L> cart);
-	public <V> boolean offer(K key, V value, L label);
+	public <V> CompletableFuture<Boolean> offer(Cart<K,V,L> cart);
+	public <V> CompletableFuture<Boolean> offer(K key, V value, L label);
 	public <V> boolean offer(K key, V value, L label, long expirationTime);
-	public <V> boolean offer(K key, V value, L label, long ttl, TimeUnit unit);
-	public <V> boolean offer(K key, V value, L label, Duration duration);
-	public <V> boolean offer(K key, V value, L label, Instant instant);
+	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, long ttl, TimeUnit unit);
+	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Duration duration);
+	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Instant instant);
 	
 //add management command bypassing main input queue
 //can throw Runtime exceptions
-	public <V> boolean addCommand(AbstractCommand<K, V> command);
-	public <V> boolean addCommand(K key, V value, CommandLabel label);
-	public <V> boolean addCommand(K key, V value, CommandLabel label, long expirationTime);
-	public <V> boolean addCommand(K key, V value, CommandLabel label, long ttl, TimeUnit unit);
-	public <V> boolean addCommand(K key, V value, CommandLabel label, Duration duration);
-	public <V> boolean addCommand(K key, V value, CommandLabel label, Instant instant);
+	public <V> CompletableFuture<Boolean> addCommand(AbstractCommand<K, V> command);
+	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label);
+	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, long expirationTime);
+	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, long ttl, TimeUnit unit);
+	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, Duration duration);
+	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, Instant instant);
 
 //createBuild interfaces create instances of builder, but do not apply any data to it.
 //Instead, it takes as a parameter a supplier for the builder. If this supplier is present
 //it will be used instead of default supplier.
 //This allows ultimately customize builder initialization at any moment.
-	public boolean createBuild(K key);
-	public boolean createBuild(K key, long expirationTime);
-	public boolean createBuild(K key, long ttl, TimeUnit unit);
-	public boolean createBuild(K key, Duration duration);
-	public boolean createBuild(K key, Instant instant);
-	public boolean createBuild(K key, BuilderSupplier<OUT> value);
-	public boolean createBuild(K key, BuilderSupplier<OUT> value, long expirationTime);
-	public boolean createBuild(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
-	public boolean createBuild(K key, BuilderSupplier<OUT> value, Duration duration);
-	public boolean createBuild(K key, BuilderSupplier<OUT> value, Instant instant);
+	public CompletableFuture<Boolean> createBuild(K key);
+	public CompletableFuture<Boolean> createBuild(K key, long expirationTime);
+	public CompletableFuture<Boolean> createBuild(K key, long ttl, TimeUnit unit);
+	public CompletableFuture<Boolean> createBuild(K key, Duration duration);
+	public CompletableFuture<Boolean> createBuild(K key, Instant instant);
+	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value);
+	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, long expirationTime);
+	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
+	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, Duration duration);
+	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, Instant instant);
 ```
 
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
