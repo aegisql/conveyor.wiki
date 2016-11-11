@@ -81,7 +81,7 @@ With this in mind you can create an instance of the AssemblingConveyor:
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 
-The Conveyor interface resembles a front part of the Java's [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) interface
+The Conveyor interface
 ```java
 //add method can throw Runtime exceptions
 	public <V> CompletableFuture<Boolean> add(Cart<K,V,L> cart);
@@ -94,7 +94,7 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 //offer method does not throw exceptions
 	public <V> CompletableFuture<Boolean> offer(Cart<K,V,L> cart);
 	public <V> CompletableFuture<Boolean> offer(K key, V value, L label);
-	public <V> boolean offer(K key, V value, L label, long expirationTime);
+	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, long expirationTime);
 	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, long ttl, TimeUnit unit);
 	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Duration duration);
 	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Instant instant);
@@ -127,6 +127,10 @@ The Conveyor interface resembles a front part of the Java's [Queue](https://docs
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
 Labels can be of any type. Since number of building parts is usually limited, it is convenient to use enum's 
+
+[CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html)
+
+Note return type of the add/offer methods.
 
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
