@@ -132,6 +132,36 @@ Labels can be of any type. Since number of building parts is usually limited, it
 
 Note return type of the add/offer methods.
 
+```java
+/**
+ * Creates a CompletableFuture for the OUT product and sends to the Conveyor using standard Cart message
+ * When processed, Building site will register the Future in its future collection.
+ *
+ */
+public <V> CompletableFuture<OUT> getFuture(Cart<K,V,L> cart);
+public CompletableFuture<OUT> getFuture(K key);
+public CompletableFuture<OUT> getFuture(K key, long expirationTime);
+public CompletableFuture<OUT> getFuture(K key, long ttl, TimeUnit unit);
+public CompletableFuture<OUT> getFuture(K key, Duration duration);
+public CompletableFuture<OUT> getFuture(K key, Instant instant);
+
+/**
+ * Creates the build and a CompletableFuture associated with the build.
+ *
+ */
+public CompletableFuture<OUT> createBuildFuture(CreatingCart<K, OUT, L> cart);
+public CompletableFuture<OUT> createBuildFuture(K key);
+public CompletableFuture<OUT> createBuildFuture(K key, long expirationTime);
+public CompletableFuture<OUT> createBuildFuture(K key, long ttl, TimeUnit unit);
+public CompletableFuture<OUT> createBuildFuture(K key, Duration duration);
+public CompletableFuture<OUT> createBuildFuture(K key, Instant instant);
+public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value);
+public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, long expirationTime);
+public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
+public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Duration duration);
+public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Instant instant);
+```
+
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
 **1 - Tell the conveyor how to build the Builder.**
