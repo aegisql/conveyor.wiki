@@ -1,6 +1,13 @@
 # Reactive Builder Framework 1.0.x
 
-_NOTE: This doc covers features and interfaces of version 1.0.x Current version is 1.1.x Last stable version 1.0.16 _
+_NOTE: This doc covers features and interfaces of version 1.0.x Current version is 1.1.x Last stable version 1.0.16_
+_NOTE: Default cart and command balancing function for K-balanced parallel conveyors has a bug. It still can be used with Integer keys, or replaced by a manual balancing function._
+```java
+cart -> { 
+	int index = (cart.getKey().hashCode() & 0x0fffffff) % pf;
+	return this.conveyors.subList(index, index+1);
+}
+```
 ## What is Builder?
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
