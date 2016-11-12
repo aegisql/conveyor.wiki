@@ -1,6 +1,7 @@
 # Reactive Builder Framework 1.0.x
 
 _NOTE: This doc covers features and interfaces of version 1.0.x Current version is 1.1.x Last stable version 1.0.16_
+
 _NOTE: Default cart and command balancing function for K-balanced parallel conveyors has a bug. It still can be used with Integer keys, or replaced by a manual balancing function._
 ```java
 cart -> { 
