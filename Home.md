@@ -128,15 +128,17 @@ For the keys you can use any type you find appropriate. It can be a numeric type
 
 Labels can be of any type. Since number of building parts is usually limited, it is convenient to use enum's 
 
-[CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html)
+Note return type of the add/offer methods [CompletableFuture<Boolean>](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) -  different from simple boolean in 1.0.x version. CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
+Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
 
-Note return type of the add/offer methods.
+New family of Conveyor API:
 
 ```java
 /**
  * Creates a CompletableFuture for the OUT product and sends to the Conveyor using standard Cart message
  * When processed, Building site will register the Future in its future collection.
- *
+ * getFuture can be called multiple times from different threads. Each time new future will be created
+ * but at the end all won them will get their completion or other appropriate status.
  */
 public <V> CompletableFuture<OUT> getFuture(Cart<K,V,L> cart);
 public CompletableFuture<OUT> getFuture(K key);
@@ -161,6 +163,9 @@ public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> valu
 public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Duration duration);
 public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Instant instant);
 ```
+
+CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
+
 
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
