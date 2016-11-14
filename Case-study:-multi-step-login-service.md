@@ -49,5 +49,10 @@ interface SessionSource {
 interface AmazonSource {
    boolean validateAmazonUser(String username);
 }
-
 ```
+We not providing implementation for those interfaces, but we can assume that:
+* All external calls are blocking
+* Complex things, like socket timeouts, connections, pooling, all hidden behind simple interface and we do not care here about such things.
+* External API has no side effects, either return proper value or fail with exception depending on its nature.
+
+ 
