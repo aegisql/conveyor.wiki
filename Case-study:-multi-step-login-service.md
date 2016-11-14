@@ -1,5 +1,5 @@
 # Case study: multi-step login service
-
+This is a simplified version of a real life login service
 ### Input.
 User sends to the service three pieces of information
 * username
@@ -67,3 +67,18 @@ We not providing implementation for those interfaces, but we can assume that:
 * External APIs have no side effects, meaning they either return proper value or fail with exception depending on their nature.
 
 ### Getting started 
+Key is a unique session ID, which is a String
+Product class is UserInfo
+Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. So, our conveyor will look like:
+
+```java
+
+LdapSource ldapSource;
+TokenValidation tokenValidator;
+NoSQLSource noSqlSource;
+SessionSource sessionSource;
+AmazonSource amazonSource;
+
+Conveyor<String,LoginStep,UserInfo> conveyor = new AssemblingConveyor<>();
+```
+
