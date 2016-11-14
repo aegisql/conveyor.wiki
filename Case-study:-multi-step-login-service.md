@@ -56,10 +56,16 @@ interface SessionSource {
    void saveUserInfo(String token, UserInfo userInfo);
 }
 
+interface Cache {
+   UserInfo getUserInfo(String token);
+   void saveUserInfo(String token, UserInfo userInfo);
+}
+
 // Ask Amazon that username also exists and has active profile
 interface AmazonSource {
    boolean validateAmazonUser(String username);
 }
+
 ```
 We not providing implementation for those interfaces, but we can assume that:
 * All external calls are blocking
@@ -72,13 +78,33 @@ Product class is UserInfo
 Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. So, our conveyor will look like:
 
 ```java
-
+// The following data sources initialize when server starts
 LdapSource ldapSource;
 TokenValidation tokenValidator;
 NoSQLSource noSqlSource;
 SessionSource sessionSource;
+Cache cache;
 AmazonSource amazonSource;
 
+// Also available standard Java thread pool
+ExecutorService threadpool = Executors.newFixedThreadPool(THREAD_POOL_SIZE)
+
+// Creating instance of the assembling conveyor
 Conveyor<String,LoginStep,UserInfo> conveyor = new AssemblingConveyor<>();
+
+// Configuration
+conveyor.setIdleHeartBeat(1, TimeUnit.SECONDS);
+conveyor.setDefaultBuilderTimeout(10,TimeUnit.SECONDS);
+conveyor.setResultConsumer(res->{
+    LOG.debug("UserInfo Build Success: {}",res);
+    // Synch save in memory 
+    cache.saveUserInfo(res.key, res.product);
+    // Asynch save in DB. Non critical if fails. 
+    threadpool.submit(()->{ sessionSource.saveUserInfo(res.product); });
+});
+conveyor.setScrapConsumer(bin->{
+     LOG.error("UserInfo Build Failed: {}",bin);
+});
+
 ```
 
