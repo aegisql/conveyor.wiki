@@ -1,10 +1,12 @@
 # Case study: multi-step login service
 
+### Input.
 User sends to the service three pieces of information
 * username
 * password
 * one-time password token
 
+### User Authentication Steps
 To fully authenticate the user service must:
 * Authenticate user in LDAP with provided username and password
 * Retrieve user group settings from LDAP
@@ -13,12 +15,14 @@ To fully authenticate the user service must:
 * Load Amazon's User profile from the Amazon cloud 
 * Build user profile based on all collected information about the user
 
+### Output
 If all previous steps finished successfully, server must:
 * save User's profile in memory, so that if user were inactive for certain period of time, opened session should expire and profile should be deleted. 
 * return to the client a unique session ID
 * Asynchronously save Session in a NoSQL database for persistence.
 * There is a limited time window for all authentication steps.
 
+### API
 Building conveyor is a perfect tool for this kind of tasks. In order keep this study short and clear lets assume that code that provides actual data access is available via following interfaces. 
 
 ```java
@@ -62,4 +66,4 @@ We not providing implementation for those interfaces, but we can assume that:
 * Complex things, like socket timeouts, connections, pooling, all hidden behind simple interfaces and out of scope of this example.
 * External APIs have no side effects, meaning they either return proper value or fail with exception depending on their nature.
 
- 
+### Getting started 
