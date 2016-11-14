@@ -79,10 +79,8 @@ Product class is UserInfo
 
 Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. 
 
-So, our conveyor will look like:
-
 ```java
-// The following data sources initialize when server starts
+//Globally available resources
 LdapSource ldapSource;
 TokenValidation tokenValidator;
 NoSQLSource noSqlSource;
@@ -93,6 +91,11 @@ AmazonSource amazonSource;
 // Also available standard Java thread pool
 ExecutorService threadpool = Executors.newFixedThreadPool(THREAD_POOL_SIZE)
 
+```
+
+Conveyor will look like:
+
+```java
 // Creating instance of the assembling conveyor
 Conveyor<String,LoginStep,UserInfo> conveyor = new AssemblingConveyor<>();
 
