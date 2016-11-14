@@ -19,3 +19,35 @@ If all previous steps finished successfully, server must:
 * Asynchronously save Session in a NoSQL database for persistence.
 * There is a limited time window for all authentication steps.
 
+Building conveyor is a perfect tool for this kind of tasks. In order keep this study short and clear lets assume that code that provides actual data access is available via following interfaces. 
+
+```java
+// This is the class where we keep User's Profile data
+// Trivial POJO class with fields, like username, firstName, lastName, role, etc
+public class UserInfo {
+...
+}
+
+interface LdapSource {
+   void ldapLogin(String username, String password);
+   UserInfo getUserInfo(String username);
+}
+
+interface TokenValidation {
+   boolean validateToken(String token);
+}
+
+interface NoSQLSource {
+   UserInfo getUserMethadata(String username);
+}
+
+interface SessionSource {
+   UserInfo getUserInfo(String token);
+   void saveUserInfo(String token, UserInfo userInfo);
+}
+
+interface AmazonSource {
+   boolean validateAmazonUser(String username);
+}
+
+```
