@@ -28,31 +28,38 @@ public class UserInfo {
 ...
 }
 
+// Loging user in LDAP and load his LDAP profile and group info.
 interface LdapSource {
    void ldapLogin(String username, String password);
    UserInfo getUserInfo(String username);
 }
 
+// Validate one time password token
 interface TokenValidation {
    boolean validateToken(String token);
 }
 
+// Load service seetings for given user.
+// This information can be empty, in this case default settings should be applied.
 interface NoSQLSource {
    UserInfo getUserMethadata(String username);
 }
 
+// Retrieve and save UserInfo profile in the session database
+// using unique session ID as a database primary key.
 interface SessionSource {
    UserInfo getUserInfo(String token);
    void saveUserInfo(String token, UserInfo userInfo);
 }
 
+// Ask Amazon that username also exists and has active profile
 interface AmazonSource {
    boolean validateAmazonUser(String username);
 }
 ```
 We not providing implementation for those interfaces, but we can assume that:
 * All external calls are blocking
-* Complex things, like socket timeouts, connections, pooling, all hidden behind simple interface and we do not care here about such things.
-* External API has no side effects, either return proper value or fail with exception depending on its nature.
+* Complex things, like socket timeouts, connections, pooling, all hidden behind simple interfaces and out of scope of this example.
+* External APIs have no side effects, meaning they either return proper value or fail with exception depending on their nature.
 
  
