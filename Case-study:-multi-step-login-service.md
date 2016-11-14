@@ -17,4 +17,5 @@ If all previous steps finished successfully, server must:
 * save User's profile in memory, so that if user were inactive for certain period of time, opened session should expire and profile should be deleted. 
 * return to the client a unique session ID
 * Asynchronously save Session in a NoSQL database for persistence.
+* There is a limited time window for all authentication steps.
 
