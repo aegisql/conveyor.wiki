@@ -74,8 +74,12 @@ We not providing implementation for those interfaces, but we can assume that:
 
 ### Getting started 
 Key is a unique session ID, which is a String
+
 Product class is UserInfo
-Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. So, our conveyor will look like:
+
+Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. 
+
+So, our conveyor will look like:
 
 ```java
 // The following data sources initialize when server starts
