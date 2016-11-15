@@ -164,14 +164,14 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 	String remoteIp     = request.getRemoteAddr();
 
 	String sessionToken = UUID.randomUUID().toString();
-	CompletableFuture<UserInfo> uiFuture = loginConveyor.startUserInfoBuild(token,username);
-	loginConveyor.add(token,remoteIp, LoginStep.REMOTE_IP);
+	CompletableFuture<UserInfo> uiFuture = loginConveyor.startUserInfoBuild(sessionToken,username);
+	loginConveyor.add(sessionToken,remoteIp, LoginStep.REMOTE_IP);
 	//Try to login
 	threadpool.submit(()->{
 		try {
 			ldapSource.ldapLogin(username,password);
 		} catch (Exception e) {
-			loginConveyor.addCommand(new CancelCommand<String>(token));
+			loginConveyor.addCommand(new CancelCommand<String>(sessionToken ));
 		}
 	});
 	//Try to validate token
@@ -179,25 +179,25 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 		try {
 			tokenValidator.validateToken(accessToken);
 		} catch (Exception e) {
-			loginConveyor.addCommand(new CancelCommand<String>(token));
+			loginConveyor.addCommand(new CancelCommand<String>(sessionToken));
 		}
 	});
 	//Retrieve User Info from LDAP
 	threadpool.submit(()->{
 		try {
 			UserInfo rolesUserInfo = ldapSource.getUserInfo(username));
-			loginConveyor.add(token,rolesUserInfo,LoginStep.LDAP_USER_INFO);
+			loginConveyor.add(sessionToken,rolesUserInfo,LoginStep.LDAP_USER_INFO);
 		} catch (Exception e) {
-			loginConveyor.cancel(token);
+			loginConveyor.cancel(sessionToken);
 		}
 	});
 	//Retrieve User Settings from DB
 	threadpool.submit(()->{
 		try {
 			UserInfo rolesUserInfo = noSqlSource.getUserMethadata(username));
-			loginConveyor.add(token,rolesUserInfo,LoginStep.USER_SETTINGS);
+			loginConveyor.add(sessionToken,rolesUserInfo,LoginStep.USER_SETTINGS);
 		} catch (Exception e) {
-			loginConveyor.cancel(token);
+			loginConveyor.cancel(sessionToken);
 		}
 	});
 	//Check AWS account
@@ -205,20 +205,22 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 		try {
 			Boolean awsUser = amazonSource.validateAmazonUser(username);
 			if (awsUser != null) {
-				loginConveyor.add(token, awsUser, LoginStep.AWS_USER);
+				loginConveyor.add(sessionToken, awsUser, LoginStep.AWS_USER);
 			} else {
-				loginConveyor.add(token, false, LoginStep.AWS_USER);
+				loginConveyor.add(sessionToken, false, LoginStep.AWS_USER);
 			}
 		} catch (Exception e) {
-			loginConveyor.cancel(token);
+			loginConveyor.cancel(sessionToken);
 		}
 	});
+
+        // Now we need to synchronize all threads we activated above with a single product future
 	try {
 		UserInfo userInfo = uiFuture.get(10,TimeUnit.SECONDS);
 	} catch (Exception e) {
 		return Response.status(Response.Status.UNAUTHORIZED).build();
 	}
-	return Response.ok(token).build();
+	return Response.ok(sessionToken).build();
 }
 ```
 
