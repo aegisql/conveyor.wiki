@@ -163,7 +163,7 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 	String accessToken  = credentials.getAccessToken();
 	String remoteIp     = request.getRemoteAddr();
 
-	String sessionToken = getRandomToken();
+	String sessionToken = UUID.randomUUID().toString();
 	CompletableFuture<UserInfo> uiFuture = loginConveyor.startUserInfoBuild(token,username);
 	loginConveyor.add(token,remoteIp, LoginStep.REMOTE_IP);
 	//Try to login
