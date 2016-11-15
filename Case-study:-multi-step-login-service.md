@@ -86,7 +86,7 @@ We not providing implementation for those interfaces, but we can assume that:
 * External APIs have no side effects, meaning they either return proper value or fail with exception depending on their nature.
 
 ### Getting started 
-Key is a unique session ID, which is a String
+Key is a unique session UU ID, which is a String
 
 Product class is UserInfo
 
