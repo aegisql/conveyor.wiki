@@ -155,7 +155,7 @@ conveyor.setScrapConsumer(bin->{
 });
 
 ```
-And finally, we can implement our service. Method login
+And finally, we can implement our service. Method login. Note asynchronous execution of all data sources.
 ```java
 public Response login(UserCredentials credentials, @Context HttpServletRequest request) {
 	String username     = credentials.getUsername();
@@ -219,5 +219,56 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 		return Response.status(Response.Status.UNAUTHORIZED).build();
 	}
 	return Response.ok(token).build();
+}
+```
+
+Now lets take a look at the LoginCache implementation. As we know, it also can be implemented with the help of Caching conveyor!
+
+We will reuse same UserInfoBuilder and LoginStep.
+
+```java
+public class LoginCache extends CachingConveyor<String,LoginStep,UserInfo> implements Cache {
+
+    private final static LoginCache INSTANCE = new LoginCache();
+
+    public static LoginCache getInstance() {
+        return INSTANCE;
+    }
+
+    private LoginCache() {
+        super();
+        this.setName("UserInfoCache");
+        this.setIdleHeartBeat(1, TimeUnit.SECONDS);
+        this.setDefaultBuilderTimeout(60, TimeUnit.MINUTES);
+        this.enablePostponeExpiration(true);
+        this.setExpirationPostponeTime(60,TimeUnit.MINUTES);
+        this.setBuilderSupplier(UserInfoBuilder::new);
+        this.acceptLabels(LoginStep.USER_INFO);
+    }
+
+    public void removeUserInfo(String token) {
+        this.addCommand(new CancelCommand<String>(token));
+    }
+
+    public UserInfo getUserInfo(String token) {
+        Supplier<? extends UserInfo> s = this.getProductSupplier(token);
+        if( s == null ) {
+            return null;
+        } else {
+            return s.get();
+        }
+    }
+
+    public void saveUserInfo(UserInfo userInfo) {
+        CompletableFuture<Boolean> cacheFuture = LoginCache.getInstance().offer(userInfo.getAccessToken(),userInfo,LoginStep.USER_INFO);
+        try {
+            if(! cacheFuture.get() ) {
+                throw new Exception("Offer future returned 'false' for "+userInfo);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("User Info cache offer failure for "+userInfo,e);
+        }
+    }
+
 }
 ```
