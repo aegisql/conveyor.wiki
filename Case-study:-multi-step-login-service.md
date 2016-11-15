@@ -169,40 +169,51 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 	//Try to login
 	threadpool.submit(()->{
 		try {
-			ldapUserDAO.getUserInfo(username,password);
-			log.debug("User Authenticated: {}",username);
+			ldapSource.ldapLogin(username,password);
+		} catch (Exception e) {
+			loginConveyor.addCommand(new CancelCommand<String>(token));
+		}
+	});
+	//Try to validate token
+	threadpool.submit(()->{
+		try {
+			tokenValidator.validateToken(accessToken);
+		} catch (Exception e) {
+			loginConveyor.addCommand(new CancelCommand<String>(token));
+		}
+	});
+	//Retrieve User Info from LDAP
+	threadpool.submit(()->{
+		try {
+			UserInfo rolesUserInfo = ldapSource.getUserInfo(username));
+			loginConveyor.add(token,rolesUserInfo,LoginStep.LDAP_USER_INFO);
 		} catch (Exception e) {
 			loginConveyor.cancel(token);
 		}
 	});
-	//Extract User Info from LDAP
+	//Retrieve User Settings from DB
 	threadpool.submit(()->{
 		try {
-			UserInfo rolesUserInfo = ldapUserDAO.enrichUserInfo(new UserInfo(username, token));
-			loginConveyor.add(token,rolesUserInfo,LoginStep.LDAP_USER_INFO);
+			UserInfo rolesUserInfo = noSqlSource.getUserMethadata(username));
+			loginConveyor.add(token,rolesUserInfo,LoginStep.USER_SETTINGS);
 		} catch (Exception e) {
 			loginConveyor.cancel(token);
 		}
 	});
 	//Check AWS account
 	threadpool.submit(()->{
-		if(config.isAwsUserIdentificationEnabled()) {
-			try {
-				User awsUser = awsUserDAO.getAwsUser(username);
-				if (awsUser != null) {
-					loginConveyor.add(token, true, LoginStep.AWS_USER);
-				} else {
-					loginConveyor.add(token, false, LoginStep.AWS_USER);
-					log.warn("AWS User '{}' was not found. ", username);
-				}
-			} catch (Exception e) {
-				loginConveyor.cancel(token);
+		try {
+			Boolean awsUser = amazonSource.validateAmazonUser(username);
+			if (awsUser != null) {
+				loginConveyor.add(token, awsUser, LoginStep.AWS_USER);
+			} else {
+				loginConveyor.add(token, false, LoginStep.AWS_USER);
 			}
-		} else {
-			loginConveyor.add(token,false,LoginStep.AWS_USER);
+		} catch (Exception e) {
+			loginConveyor.cancel(token);
 		}
 	});
-		try {
+	try {
 		UserInfo userInfo = uiFuture.get(10,TimeUnit.SECONDS);
 	} catch (Exception e) {
 		return Response.status(Response.Status.UNAUTHORIZED).build();
