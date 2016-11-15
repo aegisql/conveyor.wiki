@@ -139,6 +139,8 @@ Conveyor will look like:
 Conveyor<String,LoginStep,UserInfo> conveyor = new AssemblingConveyor<>();
 
 // Configuration
+conveyor.setName("Login Conveyor");
+conveyor.setBuilderSupplier(UserInfoBuilder::new);
 conveyor.setIdleHeartBeat(1, TimeUnit.SECONDS);
 conveyor.setDefaultBuilderTimeout(10,TimeUnit.SECONDS);
 conveyor.setResultConsumer(res->{
@@ -153,4 +155,58 @@ conveyor.setScrapConsumer(bin->{
 });
 
 ```
+And finally, we can implement our service. Method login
+```java
+public Response login(UserCredentials credentials, @Context HttpServletRequest request) {
+	String username     = credentials.getUsername();
+	String password     = credentials.getPassword();
+	String accessToken  = credentials.getAccessToken();
+	String remoteIp     = request.getRemoteAddr();
 
+	String sessionToken = getRandomToken();
+	CompletableFuture<UserInfo> uiFuture = loginConveyor.startUserInfoBuild(token,username);
+	loginConveyor.add(token,remoteIp, LoginStep.REMOTE_IP);
+	//Try to login
+	threadpool.submit(()->{
+		try {
+			ldapUserDAO.getUserInfo(username,password);
+			log.debug("User Authenticated: {}",username);
+		} catch (Exception e) {
+			loginConveyor.cancel(token);
+		}
+	});
+	//Extract User Info from LDAP
+	threadpool.submit(()->{
+		try {
+			UserInfo rolesUserInfo = ldapUserDAO.enrichUserInfo(new UserInfo(username, token));
+			loginConveyor.add(token,rolesUserInfo,LoginStep.LDAP_USER_INFO);
+		} catch (Exception e) {
+			loginConveyor.cancel(token);
+		}
+	});
+	//Check AWS account
+	threadpool.submit(()->{
+		if(config.isAwsUserIdentificationEnabled()) {
+			try {
+				User awsUser = awsUserDAO.getAwsUser(username);
+				if (awsUser != null) {
+					loginConveyor.add(token, true, LoginStep.AWS_USER);
+				} else {
+					loginConveyor.add(token, false, LoginStep.AWS_USER);
+					log.warn("AWS User '{}' was not found. ", username);
+				}
+			} catch (Exception e) {
+				loginConveyor.cancel(token);
+			}
+		} else {
+			loginConveyor.add(token,false,LoginStep.AWS_USER);
+		}
+	});
+		try {
+		UserInfo userInfo = uiFuture.get(10,TimeUnit.SECONDS);
+	} catch (Exception e) {
+		return Response.status(Response.Status.UNAUTHORIZED).build();
+	}
+	return Response.ok(token).build();
+}
+```
