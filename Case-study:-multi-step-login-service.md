@@ -71,7 +71,7 @@ interface SessionSource {
 
 interface Cache {
    UserInfo getUserInfo(String token);
-   void saveUserInfo(String token, UserInfo userInfo);
+   void saveUserInfo(UserInfo userInfo);
 }
 
 // Ask Amazon that username also exists and has active profile
@@ -145,8 +145,8 @@ conveyor.setIdleHeartBeat(1, TimeUnit.SECONDS);
 conveyor.setDefaultBuilderTimeout(10,TimeUnit.SECONDS);
 conveyor.setResultConsumer(res->{
     LOG.debug("UserInfo Build Success: {}",res);
-    // Synch save in memory 
-    cache.saveUserInfo(res.key, res.product);
+    // Synch save in Caching Conveyor 
+    cache.saveUserInfo(res.product);
     // Asynch save in DB. Non critical if fails. 
     threadpool.submit(()->{ sessionSource.saveUserInfo(res.product); });
 });
