@@ -264,6 +264,7 @@ public class LoginCache extends CachingConveyor<String,LoginStep,UserInfo> imple
     public void saveUserInfo(UserInfo userInfo) {
         CompletableFuture<Boolean> cacheFuture = LoginCache.getInstance().offer(userInfo.getAccessToken(),userInfo,LoginStep.USER_INFO);
         try {
+            // Method get will return true when message fully processed and accepted or fail
             if(! cacheFuture.get() ) {
                 throw new Exception("Offer future returned 'false' for "+userInfo);
             }
