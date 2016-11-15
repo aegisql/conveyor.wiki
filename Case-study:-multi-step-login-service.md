@@ -1,5 +1,11 @@
 # Case study: multi-step login service
 This is a simplified version of a real life login service
+
+### Goal
+* Authenticate user
+* collect user profile data
+* create session and return client access token
+
 ### Input.
 User sends to the service three pieces of information
 * username
