@@ -19,6 +19,7 @@ To fully authenticate the user service must:
 * Validate one time password token by sending a request to a special service
 * Load user's settings from a NoSQL database
 * Load Amazon's User profile from the Amazon cloud 
+* Save user's IP address
 * Build user profile based on all collected information about the user
 
 ### Output
@@ -90,6 +91,32 @@ Key is a unique session ID, which is a String
 Product class is UserInfo
 
 Labels. We have limited number of well defined initialization steps. Enum smart label will be perfect choice. Lets call it LoginStep. 
+
+```java
+public enum LoginStep implements SmartLabel<UserInfoBuilder> {
+    LDAP_USER_INFO(UserInfoBuilder::ldapUserInfo),
+    AWS_USER_INFO(UserInfoBuilder::awsUserInfo),
+    USER_SETTINGS(UserInfoBuilder::userSettings),
+    REMOTE_IP(UserInfoBuilder::remoteIp),
+    USER_INFO(UserInfoBuilder::userInfo),
+    ;
+    BiConsumer<UserInfoBuilder, Object> setter;
+    <T> LoginStep (BiConsumer<UserInfoBuilder,T> setter) {
+        this.setter = (BiConsumer<UserInfoBuilder, Object>) setter;
+    }
+    @Override
+    public BiConsumer<UserInfoBuilder, Object> get() {
+        return setter;
+    }
+}
+```
+Thus, UserInfoBuilder should implement number of static methods with two parameters. First parameter is UserInfoBuilder, second of any type. Example:
+```java
+public static void remoteIp(UserInfoBuilder b, String remoteIp) {
+    b.userInfo.setRemoteIp(remoteIp);
+}
+```
+This method will serve all messages labeled by LoginStep.REMOTE_IP
 
 ```java
 //Globally available resources
