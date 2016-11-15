@@ -224,7 +224,7 @@ public Response login(UserCredentials credentials, @Context HttpServletRequest r
 
 Now lets take a look at the LoginCache implementation. As we know, it also can be implemented with the help of Caching conveyor!
 
-We will reuse same UserInfoBuilder and LoginStep.
+In this example we will reuse same UserInfoBuilder and LoginStep. Cached values will expire after 60 minutes of inactivity. Each time the getUserInfo method is called, timeout will be extended for another 60 minutes. 
 
 ```java
 public class LoginCache extends CachingConveyor<String,LoginStep,UserInfo> implements Cache {
