@@ -921,7 +921,8 @@ conveyor.stop();
 When conveyor is stopped, it will throw the IllegalStateException on any attempt to add new Data to it and content of internal collections will be drained the the Scrap Consumer. Which can be more appropriate solution than just garbage collecting internal data.
 
 ## JMX
-Conveyors create JMX MBeans under com.aegisql.conveyor domain.
+Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
+
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc1mbean.png width=70% height=70% />
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc2mbean.png width=90% height=90% />
