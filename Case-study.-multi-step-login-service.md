@@ -1,4 +1,4 @@
-# Case study: multi-step login service
+# Case study. multi-step login service
 This is a simplified version of a real life login service
 
 ### Goal
