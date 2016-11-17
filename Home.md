@@ -922,8 +922,9 @@ When conveyor is stopped, it will throw the IllegalStateException on any attempt
 
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain.
-![Parallel Conveyor example](https://github.com/aegisql/conveyor/blob/master/doc/img/pc1mbean.png)
-![Assembling Conveyor example](https://github.com/aegisql/conveyor/blob/master/doc/img/pc2mbean.png)
+<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc1mbean.png width=734px height=618px />
+
+<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc2mbean.png />
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
