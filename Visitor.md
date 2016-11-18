@@ -176,7 +176,7 @@ User user1 = lowerCaseFuture .get();
 User user2 = upperCaseFuture .get();
 
 System.out.println(user1);
-System.out.println(user1);
+System.out.println(user2);
 
 ```
 
