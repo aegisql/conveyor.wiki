@@ -142,3 +142,36 @@ public class LastFirstUser extends User {
 	}
 }
 ```
+
+5. Create conveyor without default builder supplier
+```java
+AssemblingConveyor<Integer, BuilderEvents, User> conveyor = new AssemblingConveyor<>();
+conveyor.setResultConsumer(res -> {
+	System.out.println(res.product);
+});
+conveyor.setReadinessEvaluator((state, builder) -> {
+	return state.previouslyAccepted == 3;
+});
+conveyor.setName("Visiting Assembler");
+conveyor.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
+conveyor.setDefaultBuilderTimeout(100, TimeUnit.MILLISECONDS);
+```
+
+6. Use Create build family methods with explicit builder supplier
+```java
+CompletableFuture<User> lowerCaseFuture = conveyor.createBuildFuture(1,LowerCaseUserBuilder::new);
+CompletableFuture<User> upperCaseFuture = conveyor.createBuildFuture(2,UpperCaseUserBuilder::new);
+
+then, as usually, send data
+
+conveyor.offer(1, "John", BuilderEvents.SET_FIRST);
+conveyor.offer(1, "Doe", BuilderEvents.SET_LAST);
+conveyor.offer(1, 1999, BuilderEvents.SET_YEAR);
+
+conveyor.offer(2, "John", BuilderEvents.SET_FIRST);
+conveyor.offer(2, "Doe", BuilderEvents.SET_LAST);
+conveyor.offer(2, 1999, BuilderEvents.SET_YEAR);
+
+User user1 = lowerCaseFuture .get();
+User user2 = upperCaseFuture .get();
+```
