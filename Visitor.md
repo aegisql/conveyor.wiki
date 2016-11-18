@@ -52,3 +52,31 @@ public abstract class AbstractSmartUserBuilder implements Supplier<User> {
 	}
 }
 ```
+
+2. Creating smart labels working with this abstract class methods
+```java
+/* 
+ * COPYRIGHT (C) AEGIS DATA SOLUTIONS, LLC, 2015
+ */
+package com.aegisql.conveyor.user;
+
+import java.util.function.BiConsumer;
+import com.aegisql.conveyor.SmartLabel;
+
+public enum BuilderEvents implements SmartLabel<AbstractSmartUserBuilder> {
+	
+	SET_FIRST(AbstractSmartUserBuilder::setFirst),
+	SET_LAST(AbstractSmartUserBuilder::setLast),
+	SET_YEAR(AbstractSmartUserBuilder::setYearOfBirth)
+	;
+	BiConsumer<AbstractSmartUserBuilder, Object> setter;
+	<T> AbstractBuilderEvents(BiConsumer<AbstractSmartUserBuilder,T> setter) {
+		this.setter = (BiConsumer<AbstractSmartUserBuilder, Object>) setter;
+	}
+	@Override
+	public BiConsumer<AbstractSmartUserBuilder, Object> get() {
+		return setter;
+	}
+}
+
+```
