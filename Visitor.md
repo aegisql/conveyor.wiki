@@ -115,3 +115,30 @@ public class UpperCaseUserBuilder extends AbstractSmartUserBuilder {
 	}
 }
 ```
+
+4. Create concrete implementations for User class
+```java
+public class FirstLastUser extends User {
+	public FirstLastUser (String first, String last, int yob) {
+		super(first, last, yob);
+	}
+
+	@Override
+	public String toString() {
+		return first + " " + last;
+	}
+}
+``` 
+
+```java
+public class LastFirstUser extends User {
+	public LastFirstUser (String first, String last, int yob) {
+		super(first, last, yob);
+	}
+
+	@Override
+	public String toString() {
+		return last + " " + first;
+	}
+}
+```
