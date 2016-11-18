@@ -26,9 +26,8 @@ public abstract class AbstractSmartUserBuilder implements Supplier<User> {
 	public Integer getYearOfBirth() {
 		return yearOfBirth;
 	}
-	public abstract void acceptYearOfBirth(Integer yob);
 	public static void setYearOfBirth(AbstractSmartUserBuilder builder, Integer yob) {
-		builder.acceptYearOfBirth(yob);
+		builder.yearOfBirth = yob;
 	}
 	public String getFirst() {
 		return first;
@@ -78,5 +77,41 @@ public enum BuilderEvents implements SmartLabel<AbstractSmartUserBuilder> {
 		return setter;
 	}
 }
+```
 
+3. Create concrete implementations for two different builders.
+```java
+package com.aegisql.conveyor.user;
+
+public class LowerCaseUserBuilder extends AbstractSmartUserBuilder {
+	@Override
+	public User get() {
+		return new FirstLastUser(first, last, yearOfBirth);
+	}
+	@Override
+	public void acceptFirst(String first) {
+		this.first = first.toLowerCase();
+	}
+	@Override
+	public void acceptLast(String last) {
+		this.last = last.toLowerCase();
+	}
+}
+```
+
+```java
+public class UpperCaseUserBuilder extends AbstractSmartUserBuilder {
+	@Override
+	public User get() {
+		return new LastFirstUser(first, last, yearOfBirth);
+	}
+	@Override
+	public void acceptFirst(String first) {
+		this.first = first.toUpperCase();
+	}
+	@Override
+	public void acceptLast(String last) {
+		this.last = last.toUpperCase();
+	}
+}
 ```
