@@ -174,4 +174,10 @@ conveyor.offer(2, 1999, BuilderEvents.SET_YEAR);
 
 User user1 = lowerCaseFuture .get();
 User user2 = upperCaseFuture .get();
+
+System.out.println(user1);
+System.out.println(user1);
+
 ```
+
+As expected, output for user1 and user2 will be different, because their fields were processed differently, and they also belong to different classes.
