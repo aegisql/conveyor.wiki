@@ -181,3 +181,7 @@ System.out.println(user2);
 ```
 
 As expected, output for user1 and user2 will be different, because their fields were processed differently, and they also belong to different classes.
+```
+john doe
+DOE JOHN
+```
