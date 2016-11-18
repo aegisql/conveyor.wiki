@@ -162,7 +162,7 @@ conveyor.setDefaultBuilderTimeout(100, TimeUnit.MILLISECONDS);
 CompletableFuture<User> lowerCaseFuture = conveyor.createBuildFuture(1,LowerCaseUserBuilder::new);
 CompletableFuture<User> upperCaseFuture = conveyor.createBuildFuture(2,UpperCaseUserBuilder::new);
 
-then, as usually, send data
+//then, as usually, send data
 
 conveyor.offer(1, "John", BuilderEvents.SET_FIRST);
 conveyor.offer(1, "Doe", BuilderEvents.SET_LAST);
@@ -172,8 +172,8 @@ conveyor.offer(2, "John", BuilderEvents.SET_FIRST);
 conveyor.offer(2, "Doe", BuilderEvents.SET_LAST);
 conveyor.offer(2, 1999, BuilderEvents.SET_YEAR);
 
-User user1 = lowerCaseFuture .get();
-User user2 = upperCaseFuture .get();
+User user1 = lowerCaseFuture.get();
+User user2 = upperCaseFuture.get();
 
 System.out.println(user1);
 System.out.println(user2);
