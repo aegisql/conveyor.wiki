@@ -1,4 +1,6 @@
-## Table Of Content
+## Table Of Contents
+
+***
 
 * [Visitor](#visitor)
 * [Creating abstract builder](#creating-abstract-builder)
