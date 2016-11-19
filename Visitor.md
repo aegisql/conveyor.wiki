@@ -1,13 +1,14 @@
-# Visitor
-
 ## Table Of Content
 
+* [Visitor](#visitor)
 * [Creating abstract builder](#creating-abstract-builder)
 * [Creating smart labels working with this abstract class methods](#creating-smart-labels-working-with-this-abstract-class-methods)
 * [Create concrete implementations for two different builders.](#create-concrete-implementations-for-two-different-builders)
 * [Creating concrete implementations for User class](#creating-concrete-implementations-for-user-class)
 * [Create conveyor without default builder supplier](#create-conveyor-without-default-builder-supplier)
 * [Use Create build family methods with explicit builder supplier](#use-create-build-family-methods-with-explicit-builder-supplier)
+
+## Visitor
 
 Primary goal of the Reactive Builder project was to provide, well, Asynchronous Builder for some complex data structures. In this article we'll show that Reactive builder is actually closely related to the Visitor pattern.
 
