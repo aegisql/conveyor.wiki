@@ -8,7 +8,7 @@ Let's extend already familiar User and UserBuilder, and show how we can dynamica
 
 Imagine that we have two services that need the same User information. However, first server needs First name first, and Last name second, all in lower case, while the second one needs Last name first, and all in upper case. Our datasources keep user info as is.
 
-1. Lets create abstract builder
+## creating abstract builder
 ```java
 /* 
  * COPYRIGHT (C) AEGIS DATA SOLUTIONS, LLC, 2015
@@ -52,7 +52,7 @@ public abstract class AbstractSmartUserBuilder implements Supplier<User> {
 }
 ```
 
-2. Creating smart labels working with this abstract class methods
+## Creating smart labels working with this abstract class methods
 ```java
 /* 
  * COPYRIGHT (C) AEGIS DATA SOLUTIONS, LLC, 2015
@@ -79,7 +79,7 @@ public enum BuilderEvents implements SmartLabel<AbstractSmartUserBuilder> {
 }
 ```
 
-3. Create concrete implementations for two different builders.
+## Create concrete implementations for two different builders.
 ```java
 package com.aegisql.conveyor.user;
 
@@ -116,7 +116,7 @@ public class UpperCaseUserBuilder extends AbstractSmartUserBuilder {
 }
 ```
 
-4. Create concrete implementations for User class
+## Creating concrete implementations for User class
 ```java
 public class FirstLastUser extends User {
 	public FirstLastUser (String first, String last, int yob) {
@@ -143,7 +143,7 @@ public class LastFirstUser extends User {
 }
 ```
 
-5. Create conveyor without default builder supplier
+## Create conveyor without default builder supplier
 ```java
 AssemblingConveyor<Integer, BuilderEvents, User> conveyor = new AssemblingConveyor<>();
 conveyor.setResultConsumer(res -> {
@@ -157,7 +157,7 @@ conveyor.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
 conveyor.setDefaultBuilderTimeout(100, TimeUnit.MILLISECONDS);
 ```
 
-6. Use Create build family methods with explicit builder supplier
+## Use Create build family methods with explicit builder supplier
 ```java
 CompletableFuture<User> lowerCaseFuture = conveyor.createBuildFuture(1,LowerCaseUserBuilder::new);
 CompletableFuture<User> upperCaseFuture = conveyor.createBuildFuture(2,UpperCaseUserBuilder::new);
