@@ -1,5 +1,5 @@
 # Reactive Builder Framework
-## Table Of Content
+## Table Of Contents
 
 * [What is Builder?](#what-is-builder)
 * [What is Reactive Builder?](#what-is-reactive-builder)
