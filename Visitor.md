@@ -1,7 +1,5 @@
 ## Table Of Contents
 
-***
-
 * [Visitor](#visitor)
 * [Creating abstract builder](#creating-abstract-builder)
 * [Creating smart labels working with this abstract class methods](#creating-smart-labels-working-with-this-abstract-class-methods)
