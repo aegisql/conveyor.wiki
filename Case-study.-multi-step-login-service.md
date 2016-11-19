@@ -1,5 +1,14 @@
+# Table Of Content
+* [Case study. multi-step login service](#case-study-multi-step-login-service)
+      * [Goal](#goal)
+      * [Input.](#input)
+      * [User Authentication Steps](#user-authentication-steps)
+      * [Output](#output)
+      * [API](#api)
+      * [Getting started](#getting-started)
+
 # Case study. multi-step login service
-This is a simplified version of a real life login service
+This is a simplified version of a real life login service with complex multi-step user authentication and profile enrichment 
 
 ### Goal
 * Authenticate user
