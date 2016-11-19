@@ -1,7 +1,5 @@
 # Reactive Builder Framework
-
-   * [Reactive Builder Framework](#reactive-builder-framework)
-         * [<em>Draft</em>](#draft)
+## Table Of Content
       * [What is Builder?](#what-is-builder)
       * [What is Reactive Builder?](#what-is-reactive-builder)
       * [Let's start](#lets-start)
