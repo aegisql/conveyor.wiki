@@ -2,7 +2,7 @@
 
 ## Table Of Content
 
-* [creating abstract builder](#creating-abstract-builder)
+* [Creating abstract builder](#creating-abstract-builder)
 * [Creating smart labels working with this abstract class methods](#creating-smart-labels-working-with-this-abstract-class-methods)
 * [Create concrete implementations for two different builders.](#create-concrete-implementations-for-two-different-builders)
 * [Creating concrete implementations for User class](#creating-concrete-implementations-for-user-class)
@@ -17,7 +17,7 @@ Let's extend already familiar User and UserBuilder, and show how we can dynamica
 
 Imagine that we have two services that need the same User information. However, first server needs First name first, and Last name second, all in lower case, while the second one needs Last name first, and all in upper case. Our datasources keep user info as is.
 
-## creating abstract builder
+## Creating abstract builder
 ```java
 /* 
  * COPYRIGHT (C) AEGIS DATA SOLUTIONS, LLC, 2015
