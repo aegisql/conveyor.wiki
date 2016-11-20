@@ -706,7 +706,7 @@ public boolean isRunning(int idx)
 There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
 
 ### Scaling by key
-KBalancedParallelConveyor
+[KBalancedParallelConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/parallel/KBalancedParallelConveyor.java)
 This is a simple method. KBalancedParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function. Default value for that function is:
 ```java
 cart -> { 
@@ -721,10 +721,12 @@ public void setBalancingCartAlgorithm(Function<Cart<K, ?, L>, List<? extends Con
 ```
 There is only one requirement for the algorithm. Same keys should always chose same conveyors.
 
+KBalancedParallelConveyor has two constructor. One with number of parallel AssemblingConveyors to be launched, the second with additional conveyor supplier, in case you need to run in parallel any different implementation of the Conveyor interface.
+
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
 ### Scaling by Label
-LBalancedParallelConveyor. 
+[LBalancedParallelConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/utils/parallel/LBalancedParallelConveyor.java)
 Consider the following scenario. Some external process initiates many events of certain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. This problem can be only partially solved by simple increasing of number of conveyors, as described above.
 
 How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. Then, we should change readiness algorithm for both of them. If original readiness algorithm returned true when both A and B events were processed, then readiness algorithm of the First should return true when A is ready, ignoring B, and readines algorithm of the Second should check B and ignore A
@@ -851,7 +853,7 @@ ch2.acceptLabels(UserBuilderEvents.SET_YEAR);
 ```
 After this step any attempt to send UserBuilderEvents.SET_FIRST to ch2 or to ac will fail!!!
 
-Finally, lets create a ParallelConveyor and use it, as usual
+Finally, lets create a LBalancedParallelConveyor and use it, as usual
 
 ```java
 Conveyor<Integer, UserBuilderEvents, User> pc = new LBalancedParallelConveyor<>(ac,ch1,ch2);
@@ -875,11 +877,12 @@ plays an important role. If you should know some details of how it works.
 * Conveyor sets internal filter, rejecting all other labels.
 * method isLBalanced() returns true.
 
-When you create new ParallelConveyor it checks this flag for all internal it's internal conveyors.
+When you create new LBalancedParallelConveyor it checks this flag for all internal it's internal conveyors.
 TBC
 
 You can call acceptLabels several times, if you need. Once added labels cannot be deleted.
 
+You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
 
 ## Other features.
 
