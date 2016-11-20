@@ -15,6 +15,7 @@
 * [Scaling performance](#scaling-performance)
     * [Scaling by key](#scaling-by-key)
     * [Scaling by Label](#scaling-by-label)
+    * [Even more scaling](#even-more-scaling)
 * [Other features.](#other-features)
     * [Set thread name.](#set-thread-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
@@ -882,6 +883,7 @@ TBC
 
 You can call acceptLabels several times, if you need. Once added labels cannot be deleted.
 
+### Even more scaling
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
 
 ## Other features.
