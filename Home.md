@@ -23,7 +23,9 @@
     * [Conveyor failure](#conveyor-failure)
     * [JMX](#jmx)
 * [Demo](#demo)
-* [Best Practice](#best-practice)
+* [Best Practice](#best-practices-and-implementation-ideas)
+    * [Exception Handling.](#exception-handling)
+    * [Smart Labels.](#smart-labels)
 
 ### _Draft_
 _NOTE: 1.1.x version API is different from previous version [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x)._
@@ -947,9 +949,14 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
 
-## Best Practice
+## Best Practice and Implementation ideas
 
-Discuss Best Practices here
+### Exception handling
+Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. 
+
+### Smart Labels
+
+We already discussed several approaches to implement Smart Lables. 
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
