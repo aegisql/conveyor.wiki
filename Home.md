@@ -969,11 +969,11 @@ try {
    conveyor.add(requestKey, ex, BuilderLabel.FAILURE);
 }
 ```
-Please remember, that if there are more threads still pending for results, and Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
+Please remember, that if there are more threads still pending for results - they know nothing about issues in other threads. If Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future!!!). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
 
 ### Smart Labels
 
-We already discussed several approaches to implement Labels.  
+We already discussed several approaches to implement Labels. Best way is to implement the SmartLable interface. Most pf examples in this tutorial use Java enum. Enums have a lot of benefits. They are immutable highly efficient type of constants in Java. But Enums are obviously not the only possible way to implement the SmartLabel interface.
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
