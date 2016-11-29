@@ -952,7 +952,7 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 ## Best Practice and Implementation ideas
 
 ### Exception handling
-Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder, but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient.
+Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder, but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient. Corresponding Futures will be terminated exceptionally.
 ```java
 public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
@@ -969,6 +969,7 @@ try {
    conveyor.add(requestKey, ex, BuilderLabel.FAILURE);
 }
 ```
+Please remember, that if there are more threads still pending for results, and Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future). If there is no timeout set, default or by cart, it can result I'm memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
 
 ### Smart Labels
 
