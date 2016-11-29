@@ -952,7 +952,24 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 ## Best Practice and Implementation ideas
 
 ### Exception handling
-Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. 
+Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder, but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient.
+```java
+public enum  BuilderLabel implements SmartLabel<PersonBuilder> {
+...
+    FAILURE( (MyBuilder builder, RuntimeException ex) -> { throw ex; }  ),
+...
+}
+```
+```java
+try {
+...
+   ResultSet rs = stmt.executeQuery("SELECT * FROM my_schema.my_table WHERE NAME='John'");
+...
+} catch(SQLException ex){
+   conveyor.add(requestKey, ex, BuilderLabel.FAILURE);
+}
+```
+
 
 ### Smart Labels
 
@@ -966,4 +983,3 @@ Author: Mikhail Teplitskiy
 
 This software is free. Use it at your own risk. Feel free to copy and distribute it. Just keep copyright and author information. 
 [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt)
-
