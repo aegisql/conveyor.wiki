@@ -969,7 +969,7 @@ try {
    conveyor.add(requestKey, ex, BuilderLabel.FAILURE);
 }
 ```
-Please remember, that if there are more threads still pending for results, and Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future). If there is no timeout set, default or by cart, it can result I'm memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
+Please remember, that if there are more threads still pending for results, and Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
 
 ### Smart Labels
 
