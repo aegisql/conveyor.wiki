@@ -9,6 +9,7 @@ Make call of add and offer blocking after reaching some capacity limit
 
 ### Lambda architecture
 &lt;FS&gt; - field separator
+
 &lt;RS&gt; - record separator
 
 timestamp&lt;FS&gt;key&lt;FS&gt;label&lt;FS&gt;value&lt;RS&gt;
