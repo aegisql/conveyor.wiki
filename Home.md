@@ -28,6 +28,7 @@
     * [Exception Handling.](#exception-handling)
     * [Smart Labels.](#smart-labels)
     * [Inheritance or composition](#inheritance-or-composition)
+    * [Singleton](#singleton)
 
 ### _Draft_
 _NOTE: 1.1.x version API is different from previous version [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x)._
@@ -984,7 +985,9 @@ Please remember, that if there are more threads still pending for results - they
 We already discussed several approaches to implement Labels. Best way is to implement the SmartLable interface. Most pf examples in this tutorial use Java enum. Enums have a lot of benefits. They are immutable highly efficient type of constants in Java. But Enums are obviously not the only possible way to implement the SmartLabel interface.
 
 ### Inheritance or composition
-
+TBA
+### Singleton
+Should you implement conveyor as a singleton?
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
