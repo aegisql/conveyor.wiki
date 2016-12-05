@@ -108,18 +108,18 @@ Don't be afraid. "Short" list is pretty long, but most of the answers you alread
 
 | **Step** | **Comment** |
 | --- | --- |
-| **What exactly we going to build?** | Define class of the Product. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder |
-| **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are immutable, implement equals, hashCode and naturally comparable. Strings or Integers make good keys. |
-| **Create list of steps** | in which you can build the product - If your list of steps is limited, you most likely can create constant labels. |
-| **Create list of required building parts and their types** | think if they require some non-trivial resource consuming processing. |
-| Is there any **default values** that can be used if some parts unavailable? | Where these defaults coming from? |
-| How you **know that your builder is ready** to build the product? | In many cases you know that you can build the product when you have all building parts on your hands. |
-| **What is the time span for the build?** | Define some default timeout and idle heartbeat is a good idea to prevent memory leak in 24x7 applications. |
-| **What to do if when error happened?** | What really? This can be a tough question, with as many answers as many different errors may happen. |
+| **What exactly we going to build?** | Define class of the **Product**. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder. |
+| **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings or Integers make good keys. |
+| **Create list of build steps** | Create list of steps in which you can build the product. If your list of steps has limited number of named steps, you most likely can create constant labels from it. |
+| **Create list of required building parts and their types** | This will tell you basic interface for the Builder implementation. Think if they require some non-trivial resource consuming processing. List of parts and List of steps can be often combined |
+| **Does my Build has default values?** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
+| Define readiness algorithm | How you know that your builder is ready to build the right product? In many cases you know that you can build the product when you have all building parts on your hands. |
+| **What is the time span for the build?** | Define some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
+| **What to do when errors happen?** | What really? This can be a tough question, with as many answers as many different errors may happen. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
-| **What to do with the result?** | Do you need synchronous or asynchronous access to the result? Use Future<Product> for synchronous and ResultConsumer for asynchronous result access. |
-| **Can I use any of provided Utility implementations?** | Most of utility conveyors are nothing but pre-configured AssemblingConveyor and you can achieve the same result using your own configuration, but it probably can save you some time. |
-| **How do I scale the performance?** | Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
+| **What to do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture<Product> for synchronous and ResultConsumer for asynchronous result access. |
+| **Can I use any of provided Utility implementations?** | Most of utility conveyors are nothing but pre-configured AssemblingConveyor, and you can achieve the same result using your own configuration, but it probably can save you some time if you use one of the utility conveyors. |
+| **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 
 ## Conveyor Configuration
 ### Instantiating the AssemblingConveyor
