@@ -548,7 +548,7 @@ public <V1> ShoppingCart <K,V1,L1> nextCart(V1 newValue,L newLabel)
 //This can be useful when passing sequential data.
 public <V1> ShoppingCart <K,V1,L> nextCart(V1 newValue)
 ```
-There are two special type of carts.
+There are two special types of cart.
 
 **7.1 - Creating Cart**
 
