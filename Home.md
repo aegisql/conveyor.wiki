@@ -7,8 +7,7 @@
 * [Short Check list](#short-check-list)
 * [Conveyor Configuration](#conveyor-configuration)
     * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
-
-* [The Conveyor interface](#the-conveyor-interface)
+    * [The Conveyor interface](#the-conveyor-interface)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -142,7 +141,7 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor =
 ```
 Example above creates a conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default is ConcurrentLinkedQueue.  
 
-## The Conveyor interface
+### The Conveyor interface
 ```java
 //add method can throw Runtime exceptions
 	public <V> CompletableFuture<Boolean> add(Cart<K,V,L> cart);
