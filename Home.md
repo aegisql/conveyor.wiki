@@ -8,6 +8,8 @@
 * [Conveyor Configuration](#conveyor-configuration)
     * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
     * [The Conveyor interface](#the-conveyor-interface)
+    * [Builder Supplier](#builder-supplier)
+    * [Labels](#labels)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -229,6 +231,7 @@ CompletableFuture<OUT>, as expected, provides synchronized access to the final p
 
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
+### Builder Supplier
 **1 - Tell the conveyor how to build the Builder.**
 
 Builder is a class that should be able to create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns you a required object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
@@ -249,6 +252,7 @@ conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
 MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with a single OUT class. Your builders can produce OUT class and any class derived from it. Why Conveyor requires a Supplier, and not a Builder instance? Because in this case user has no access to the Builder object itself. It only deals with Building Parts and final Product.
 
+### Labels
 **2 - Tell the conveyor how to identify and use Building Parts**
 
 Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional POJO setters are consumers because they take one value parameter and return nothing. When you know how to put Building Parts into your builder you need to tell the Conveyor about that. 
