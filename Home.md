@@ -4,7 +4,7 @@
 * [What is Builder?](#what-is-builder)
 * [What is Reactive Builder?](#what-is-reactive-builder)
 * [Let's start](#lets-start)
-* [Short Check list](#short-check-list)
+* [Check List](#check-list)
 * [Conveyor Configuration](#conveyor-configuration)
     * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
     * [The Conveyor interface](#the-conveyor-interface)
@@ -102,23 +102,23 @@ or check out code from GitHub for the latest snapshot.
 
 Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions. 
 
-## Short Check list
+## Check list
 
-Don't be afraid. "Short" list is pretty long, but most of the answers you already know, or thought about. Each step will be discussed in details in next sections, here is just a summary.
+Don't be afraid. The list is pretty long, but most of the answers you already know, or thought about. Each step will be discussed in details in next sections, here is just a summary.
 
 | **Step** | **Comment** |
 | --- | --- |
 | **What exactly we going to build?** | Define class of the **Product**. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder. |
 | **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings or Integers make good keys. |
-| **Create list of build steps** | Create list of steps in which you can build the product. If your list of steps has limited number of named steps, you most likely can create constant labels from it. |
-| **Create list of required building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
-| **Does my Build has default values?** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
+| **Build steps** | Create list of steps in which you can build the product. If your list of steps has limited number of named steps, you most likely can create constant labels from it. |
+| **Building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
+| **Mandatory and optional Building parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
 | **Define readiness algorithm** | How you know that your builder is ready to build the right product? In many cases you know that you can build the product when you have all building parts on your hands. |
-| **What is the time span for the build?** | Define some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
-| **What to do when errors happen?** | What really? This can be a tough question, with as many answers as many different errors may happen. |
+| **What is the time span of the build?** | This framework provides reach timing configuration. But even if you think you do not need it, defining some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
+| **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
-| **What to do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
-| **Can I use any of provided Utility implementations?** | Most of utility conveyors are nothing but pre-configured AssemblingConveyor, and you can achieve the same result using your own configuration, but it probably can save you some time if you use one of the utility conveyors. |
+| **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
+| **Do I re-invent the bicycle?** | Can I use any of provided Utility implementations? Most of utility conveyors are nothing but pre-configured AssemblingConveyor, and you can achieve the same result using your own configuration, but it probably can save you some time if you use one of the utility conveyors. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 
 ## Conveyor Configuration
