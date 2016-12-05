@@ -118,7 +118,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
 | **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
-| **Do I re-invent the bicycle?** | Can I use any of provided Utility implementations? Most of utility conveyors are nothing but pre-configured AssemblingConveyor, and you can achieve the same result using your own configuration, but it probably can save you some time if you use one of the utility conveyors. |
+| **Do I re-invent the bicycle?** | Take a look at the provided Utility conveyor implementations. Most of utility conveyors are nothing but pre-configured AssemblingConveyors, and you can achieve the same result using your own configuration, but they probably can save you some time. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 
 ## Conveyor Configuration
@@ -143,12 +143,12 @@ With this in mind you can create an instance of the AssemblingConveyor:
 ```java
 AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
-Or, as alternative, you can pass to the constructor a Supplier for alternative inner Queue implementation.
+You also can pass to the constructor a Supplier for alternative inner Queue implementation.
 ```java
 AssemblingConveyor<Integer, String, MyProduct> conveyor = 
    new AssemblingConveyor<>( () -> new ArrayBlockingQueue(100) );
 ```
-Example above creates a conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default is ConcurrentLinkedQueue.  
+Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.  
 
 ### The Conveyor interface
 ```java
