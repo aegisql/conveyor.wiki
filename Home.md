@@ -105,8 +105,9 @@ Main class of the Reactive Builder framework is [AssemblingConveyor](https://git
 ## Short Check list
 
 Don't be afraid. "Short" list is pretty long, but most of the answers you already know, or thought about. Each step will be discussed in details in next sections, here is just a summary.
+
 | **Step** | **Comment** |
-| - | - |
+| --- | --- |
 | a | b |
 
 * **What exactly we going to build?** Define class of the Product. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder
