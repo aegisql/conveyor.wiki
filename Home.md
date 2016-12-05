@@ -97,7 +97,7 @@ Main class of the Reactive Builder framework is [AssemblingConveyor](https://git
 
 Each step will be discussed in details in next sections.
 
-* What exactly we going to build? Define class of the Product. As soon as you know it, you know that your Builder must implement the Supplier<Product> interface. Then tell the conveyor how exactly it should create and initialize the Builder
+* What exactly we going to build? Define class of the Product. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder
 * How we identify each build? Decide which class to use for the unique build IDs. Good keys are immutable, implement equals, hashCode and naturally comparable. Strings or Integers make good keys.
 * Create a list of steps in which you can build the product - If your list of steps is limited, you most likely can create constant labels.
 * Create a list of required building parts and their types; think if they require sime non-trivial resource consuming processing.
