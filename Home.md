@@ -14,6 +14,7 @@
     * [Result Consumer](#result-consumer)
     * [Scrap Consumer](#scrap-consumer)
     * [Time control](#time-control)
+    * [Sending Data](#sending-data)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -515,6 +516,7 @@ conveyor.setExpirationPostponeTime(100, TimeUnit.MILLISECONDS);
 
 Possible use cases for expandable TTL: Cache, where inactive factories removed, while active factories stay in the cache. Auction, add some time, so that other participant can make their own bids.
 
+### Sending Data
 **7 - Start sending data to the conveyor**
 
 So, to send data to the conveyor you need at least three things. 
@@ -524,7 +526,7 @@ So, to send data to the conveyor you need at least three things.
 
 Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative duration (TTL)
 
-Conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
+You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) methods, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
 Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
 
