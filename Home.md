@@ -6,7 +6,7 @@
 * [Let's start](#lets-start)
 * [Short Check list](#short-check-list)
 * [Conveyor Configuration](#conveyor-configuration)
-    * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingConveyor)
+    * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
 
 * [The Conveyor interface](#the-conveyor-interface)
 * [Some use cases](#some-use-cases)
