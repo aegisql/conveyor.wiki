@@ -4,6 +4,7 @@
 * [What is Builder?](#what-is-builder)
 * [What is Reactive Builder?](#what-is-reactive-builder)
 * [Let's start](#lets-start)
+* [Short Check list](#short-check-list)
 * [The Conveyor interface](#the-conveyor-interface)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
@@ -90,7 +91,25 @@ If you use Maven - add this dependency:
 check for the latest release in the [Maven Repository](http://search.maven.org/#search%7Cga%7C1%7Ccom.aegisql.conveyor)
 or check out code from GitHub for the latest snapshot.
 
-Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
+Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions. 
+
+## Short Check list
+
+Each step will be discussed in details in next sections.
+
+* What exactly we going to build? Define class of the Product. As soon as you know it, you know that your Builder must implement the Supplier<Product> interface. Then tell the conveyor how exactly it should create and initialize the Builder
+* How we identify each build? Decide which class to use for the unique build IDs. Good keys are immutable, implement equals, hashCode and naturally comparable. Strings or Integers make good keys.
+* Create a list of steps in which you can build the product - If your list of steps is limited, you most likely can create constant labels.
+* Create a list of required building parts and their types; think if they require sime non-trivial resource consuming processing.
+* Is there any default values that can be used if some parts unavailable? Where these defaults coming from?
+* How you know that your builder is ready to build the product? In many cases you know that you can build the product when you have all building parts on your hands.
+* What is the time span for the build? Define some default timeout and idle heartbeat is a good idea to prevent memory leak in 24x7 applications.
+* What to do if some error happened? What really? This can be a tough question, with as many answers as many different errors may happen.
+* What to do if timeout happened? This is your last chance to prepare the build, using reasonable defaults, or fail.
+* What to do with the result? Do you need synchronous or asynchronous access to the result?
+* Can I use any of provided Utility implementations? Most of utility conveyors are nothing but pre-configured AssemblingConveyor and you can achieve the same result using your own configuration, but it probably can save you some time.
+* How do I scale the performance? Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale.
+
 
 First set of questions is about generic types required by the AssemblingConveyor constructor.
 
