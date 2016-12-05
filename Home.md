@@ -117,7 +117,7 @@ Don't be afraid. "Short" list is pretty long, but most of the answers you alread
 | **What is the time span for the build?** | Define some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
 | **What to do when errors happen?** | What really? This can be a tough question, with as many answers as many different errors may happen. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
-| **What to do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture<Product> for synchronous and ResultConsumer for asynchronous result access. |
+| **What to do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
 | **Can I use any of provided Utility implementations?** | Most of utility conveyors are nothing but pre-configured AssemblingConveyor, and you can achieve the same result using your own configuration, but it probably can save you some time if you use one of the utility conveyors. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 
