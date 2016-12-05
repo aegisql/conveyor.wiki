@@ -11,6 +11,8 @@
     * [Builder Supplier](#builder-supplier)
     * [Labels](#labels)
     * [Readiness Evaluation](#readiness-evaluation)
+    * [Result Consumer](#result-consumer)
+    * [Scrap Consumer](#scrap-consumer)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -419,7 +421,7 @@ implements ..., TestingState, ...
 ```
 The difference between 
 [Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
-
+### Result Consumer
 **4 - Tell the conveyor what to do with the result**
 Just provide a Consumer<OUT>
 ```java
@@ -428,7 +430,7 @@ conveyor.setResultConsumer(result->{
 });
 ```
 result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination. Note that if Result Consumer takes a lot of time to process the Product, it will hold all other builds in the queue. If this happens, try to keep the Product consumer simple. Just put the Product in some balancing output queue and process data in some other place, using several parallel threads or services.
-
+### Scrap Consumer
 **5 - Tell the conveyor what to do if something go's wrong**
 
 If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with those unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with context explanation, and then a Scrap Consumer code will be called.
