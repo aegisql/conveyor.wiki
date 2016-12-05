@@ -556,6 +556,8 @@ Above we described how you set the Builder Supplier. If Builder Supplier is avai
 
 You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
 
+CreatingCart is wrapped into the createBuild and createBuildFuture methods
+
 **7.2 - Commands**
 
 In some cases you can decide to bypass the main input queue. Conveyor interface provides a method
