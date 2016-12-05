@@ -13,6 +13,7 @@
     * [Readiness Evaluation](#readiness-evaluation)
     * [Result Consumer](#result-consumer)
     * [Scrap Consumer](#scrap-consumer)
+    * [Time control](#time-control)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -440,7 +441,7 @@ conveyor.setScrapConsumer((scrapBin)->{
 });
 ```
 It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log
-
+### Time control
 **6 - Control data expiration**
 
 Framework provides several methods for full support of timing out and finalizing builds. There ate two common approaches to manage expiration time:
