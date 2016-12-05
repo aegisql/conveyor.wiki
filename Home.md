@@ -111,9 +111,9 @@ Don't be afraid. "Short" list is pretty long, but most of the answers you alread
 | **What exactly we going to build?** | Define class of the **Product**. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder. |
 | **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings or Integers make good keys. |
 | **Create list of build steps** | Create list of steps in which you can build the product. If your list of steps has limited number of named steps, you most likely can create constant labels from it. |
-| **Create list of required building parts and their types** | This will tell you basic interface for the Builder implementation. Think if they require some non-trivial resource consuming processing. List of parts and List of steps can be often combined |
+| **Create list of required building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
 | **Does my Build has default values?** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
-| Define readiness algorithm | How you know that your builder is ready to build the right product? In many cases you know that you can build the product when you have all building parts on your hands. |
+| **Define readiness algorithm** | How you know that your builder is ready to build the right product? In many cases you know that you can build the product when you have all building parts on your hands. |
 | **What is the time span for the build?** | Define some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
 | **What to do when errors happen?** | What really? This can be a tough question, with as many answers as many different errors may happen. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
