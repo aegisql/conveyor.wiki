@@ -202,7 +202,7 @@ Labels can be of any type. Since number of building parts is usually limited, it
 Note return type of the add/offer methods [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) -  different from simple boolean in 1.0.x version. CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
 Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
 
-New family of Conveyor API:
+1.1.x Conveyor API:
 
 ```java
 /**
