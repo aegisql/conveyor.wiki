@@ -1024,7 +1024,7 @@ Other option, process each each data source error individually.
 public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
     SQL_QUERY( MyBuilder::processSqlData  ),
-    SQL_QUERY_FAILURE( (MyBuilder builder, SqlException ex) -> { MyBuilder::processSqlError }  ),
+    SQL_QUERY_FAILURE( MyBuilder::processSqlError ),
 ...
 }
 ```
