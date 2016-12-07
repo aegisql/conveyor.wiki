@@ -1019,7 +1019,7 @@ try {
 ```
 Please remember, that if there are more threads still pending for results - they know nothing about issues in other threads. If Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future!!!). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
 
-Other option, process each each data source error individually.
+Other option, process each data source error individually.
 ```java
 public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
@@ -1033,7 +1033,7 @@ try {
 ...
    ResultSet rs = stmt.executeQuery("SELECT * FROM my_schema.my_table WHERE NAME='John'");
 ...
-      conveyor.add(requestKey, mySqlData , BuilderLabel.SQL_QUERY);
+   conveyor.add(requestKey, mySqlData , BuilderLabel.SQL_QUERY);
 } catch(SQLException ex){
    conveyor.add(requestKey, ex, BuilderLabel.SQL_QUERY_FAILURE);
 }
