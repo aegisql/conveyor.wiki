@@ -505,6 +505,10 @@ In this examples, all Building Parts created more than 5 seconds ago will be qui
 
 ```java
 conveyor.enablePostponeExpiration(true);
+//In some cases, you may decide to make a decision to cancel timeout right in the OnTimeout method
+//You must be careful when enable this feature
+//And know why you doing that.
+conveyor.enablePostponeExpirationOnTimeout(true);
 ``` 
 
 Special mode required for better performance, when change of TTL is not necessary. 
