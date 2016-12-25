@@ -123,3 +123,5 @@ pool.shutdown();
 100     Person [firstName=John, lastName=Silver, dateOfBirth=null]
 1000    Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 ```
+### Next
+[Demo 3](https://github.com/aegisql/conveyor/wiki/Demo-3.-Example-of-a-simple-Conveyor)
