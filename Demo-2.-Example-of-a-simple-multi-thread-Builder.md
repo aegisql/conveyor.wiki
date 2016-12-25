@@ -7,8 +7,8 @@ Take [Demo 1](https://github.com/aegisql/conveyor/wiki/Demo-1.-Example-of-a-simp
 ### Demo code
 ### Output
 ```
-0	Person [firstName=null, lastName=null, dateOfBirth=null]
-10	Person [firstName=John, lastName=null, dateOfBirth=null]
-100	Person [firstName=John, lastName=Silver, dateOfBirth=null]
-1000	Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
+0       Person [firstName=null, lastName=null, dateOfBirth=null]
+10      Person [firstName=John, lastName=null, dateOfBirth=null]
+100     Person [firstName=John, lastName=Silver, dateOfBirth=null]
+1000    Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 ```
