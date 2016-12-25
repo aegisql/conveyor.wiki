@@ -77,44 +77,42 @@ public class PersonBuilder implements Supplier<Person> {
 ```
 ### Demo code
 ```java
-		ThreadPool pool         = new ThreadPool();
-		SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
-		PersonBuilder builder   = new PersonBuilder();
-		// << Builder is created, but it is empty. 
-		//    Needs three pieces of data to build the person
-		//    Adding building parts asynchronously in three separate threads
-		Future<?> f1 = pool.runAsynchWithDelay(10,()->{
-			builder.setFirstName("John");
-			}
-		);
-		Future<?> f2 = pool.runAsynchWithDelay(100,()->{
-			builder.setLastName("Silver");
-			}
-		);
-		Future<?> f3 = pool.runAsynchWithDelay(1000,()->{
-			try {
-				builder.setDateOfBirth( format.parse("1695-11-10") );
-			} catch (Exception e) {}
-			}
-		);
-		// Most likely not ready
-		Person person = builder.get();
-		System.out.println( "0\t"+ person );
-		f1.get();
-		// not ready
-		person = builder.get();
-		System.out.println( "10\t"+ person );
-		f2.get();
-		// still not ready
-		person = builder.get();
-		System.out.println( "100\t"+ person );
-		f3.get();
-		// Hopefully ready now
-		person = builder.get();
-		System.out.println( "1000\t"+ person );
-		
-		pool.shutdown();
-
+ThreadPool pool         = new ThreadPool();
+SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+PersonBuilder builder   = new PersonBuilder();
+// << Builder is created, but it is empty. 
+//    Needs three pieces of data to build the person
+//    Adding building parts asynchronously in three separate threads
+Future<?> f1 = pool.runAsynchWithDelay(10,()->{
+	builder.setFirstName("John");
+	}
+);
+Future<?> f2 = pool.runAsynchWithDelay(100,()->{
+	builder.setLastName("Silver");
+	}
+);
+Future<?> f3 = pool.runAsynchWithDelay(1000,()->{
+	try {
+		builder.setDateOfBirth( format.parse("1695-11-10") );
+	} catch (Exception e) {}
+	}
+);
+// Most likely not ready
+Person person = builder.get();
+System.out.println( "0\t"+ person );
+f1.get();
+// not ready
+person = builder.get();
+System.out.println( "10\t"+ person );
+f2.get();
+// still not ready
+person = builder.get();
+System.out.println( "100\t"+ person );
+f3.get();
+// Hopefully ready now
+person = builder.get();
+System.out.println( "1000\t"+ person );
+pool.shutdown();
 ```
 ### Output
 ```
