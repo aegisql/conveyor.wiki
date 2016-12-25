@@ -93,3 +93,5 @@ System.out.println( person );
 ```
 Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 ```
+### Next
+[Demo 2](https://github.com/aegisql/conveyor/wiki/Demo-2.-Example-of-a-simple-multi-thread-Builder)
