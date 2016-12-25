@@ -144,7 +144,7 @@ System.out.println( "Person synchronized: "+person );
 pool.shutdown();
 conveyor.stop();
 ```
-Output
+### Output
 ```
 Person from asynchronous source: Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 Person synchronized: Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
