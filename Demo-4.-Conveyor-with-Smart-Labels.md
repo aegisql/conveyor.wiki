@@ -3,7 +3,8 @@
 
 [ThreadPool](https://github.com/aegisql/conveyor/blob/master/src/test/java/com/aegisql/conveyor/demo/ThreadPool.java) - Helping multi-thread executor
 ## Goal
-Modify [Demo 3](https://github.com/aegisql/conveyor/wiki/Demo-2.-Example-of-a-simple-multi-thread-Builder) example to use the Assembling Conveyor code
+Modify [Demo 3](https://github.com/aegisql/conveyor/wiki/Demo-3.-Example-of-a-simple-Conveyor) example to use Smart Labels instead of the Default Consumer.
+
 ### Product class
 ```java
 /* 
@@ -84,69 +85,48 @@ ThreadPool pool                   = new ThreadPool();
 SimpleDateFormat format           = new SimpleDateFormat("yyyy-MM-dd");
 AtomicReference<Person> personRef = new AtomicReference<>();
 		
-// I - Create conveyor
-// Generic types:
-// Integer - type of the unique build ID
-// String  - type of the message labels
-// Person  - type of the Product
-Conveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
+// I - Create labels describing building steps
+final SmartLabel<PersonBuilder> FIRST_NAME    = SmartLabel.of(PersonBuilder::setFirstName);
+final SmartLabel<PersonBuilder> LAST_NAME     = SmartLabel.of(PersonBuilder::setLastName);
+final SmartLabel<PersonBuilder> DATE_OF_BIRTH = SmartLabel.of(PersonBuilder::setDateOfBirth);
 		
-// II - Tell conveyor how to create the Builder
+// II - Create conveyor
+Conveyor<Integer, SmartLabel<PersonBuilder>, Person> conveyor = new AssemblingConveyor<>();
+
+// III - Tell it how to create the Builder
 conveyor.setBuilderSupplier(PersonBuilder::new);
 
-// III - Explain conveyor how to process Building Parts
-conveyor.setDefaultCartConsumer(Conveyor.getConsumerFor(conveyor)
-		.when("FirstName", (builder,value)->{
-			((PersonBuilder) builder).setFirstName((String)value);
-		})
-		.when("LastName", (builder,value)->{
-			((PersonBuilder) builder).setLastName((String)value);
-		})
-		//note how we tell the filter to ignore label case
-		.filter((l)->"dateofbirth".equalsIgnoreCase(l), (builder,value)->{
-			((PersonBuilder) builder).setDateOfBirth((Date) value);
-		})
-	);
-		
-// IV - Build is ready when builder accepted three different pieces of data
-conveyor.setReadinessEvaluator(Conveyor.getTesterFor(conveyor).accepted(3));
-
-// V - Tell conveyor where to put created Person object
-//     Product receiver should not block the thread 
+// IV - Tell it where to put the Product (asynchronously)
 conveyor.setResultConsumer( bin-> personRef.set(bin.product) );
 
-// VI - Optionally: retrieve completable future of the build
-CompletableFuture<Person> future = conveyor.createBuildFuture(1);
-
-// VII - Send data to conveyor asynchronously
+// IV - Add data to conveyor queue 
 pool.runAsynchWithDelay(10,()->{
-	conveyor.add(1, "John", "FirstName");
+	conveyor.add(1, "John", FIRST_NAME);
 	}
 );
-pool.runAsynchWithDelay(10,()->{
-	conveyor.add(1, "Silver", "LastName");
+pool.runAsynchWithDelay(20,()->{
+	conveyor.add(1, "Silver", LAST_NAME);
 	}
 );
-pool.runAsynchWithDelay(10,()->{
+pool.runAsynchWithDelay(50,()->{
 	try {
-		conveyor.add(1, format.parse("1695-11-10"), "DateOfBirth");
+		conveyor.add(1, format.parse("1695-11-10"), DATE_OF_BIRTH);
 	} catch (Exception e) {}
 	}
 );
-// No guess work. Method get() of the future
-// Will return result as soon as its built
-// and sent to the consumer
+
+// V - Optionally - get future of existing build
+CompletableFuture<Person> future = conveyor.getFuture(1);
+
 Person person = future.get();
 
-System.out.println( "Person from asynchronous source: "+personRef.get() );
-System.out.println( "Person synchronized: "+person );
-		
+System.out.println( person );
+
 pool.shutdown();
 conveyor.stop();
 ```
 ### Output
 ```
-Person from asynchronous source: Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
-Person synchronized: Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
+Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 INFO:417 [AssemblingConveyor 11] - Leaving AssemblingConveyor 11
 ```
