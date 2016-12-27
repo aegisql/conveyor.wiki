@@ -150,3 +150,5 @@ Person from asynchronous source: Person [firstName=John, lastName=Silver, dateOf
 Person synchronized: Person [firstName=John, lastName=Silver, dateOfBirth=Thu Nov 10 00:00:00 EST 1695]
 INFO:417 [AssemblingConveyor 11] - Leaving AssemblingConveyor 11
 ```
+### Next
+[Demo 4.](https://github.com/aegisql/conveyor/wiki/Demo-4.-Conveyor-with-Smart-Labels)
