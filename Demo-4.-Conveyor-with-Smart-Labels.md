@@ -99,7 +99,7 @@ conveyor.setBuilderSupplier(PersonBuilder::new);
 // IV - Tell it where to put the Product (asynchronously)
 conveyor.setResultConsumer( bin-> personRef.set(bin.product) );
 
-// IV - Add data to conveyor queue 
+// V - Add data to conveyor queue 
 pool.runAsynchWithDelay(10,()->{
 	conveyor.add(1, "John", FIRST_NAME);
 	}
@@ -115,7 +115,7 @@ pool.runAsynchWithDelay(50,()->{
 	}
 );
 
-// V - Optionally - get future of existing build
+// VI - Optionally - get future of existing build
 CompletableFuture<Person> future = conveyor.getFuture(1);
 
 Person person = future.get();
