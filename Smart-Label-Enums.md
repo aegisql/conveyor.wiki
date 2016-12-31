@@ -15,3 +15,7 @@ public enum UserBuilderStep implements SmartLabel<UserBuilder> {
 	}
 }
 ```
+and then use
+```java
+conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
+```
