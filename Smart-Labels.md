@@ -1,0 +1,33 @@
+In most cases you will have a limited number of distinct messages, so you can make your label constants.
+
+This is how you can do it using static fields
+```java
+public class UserBuilderStep {
+   public final static SmartLabel<UserBuilder> SET_FIRST = SmartLabel.of("SET_FIRST",UserBuilder::setFirst);
+   public final static SmartLabel<UserBuilder> SET_LAST = SmartLabel.of("SET_LAST",UserBuilder::setLast);
+   public final static SmartLabel<UserBuilder> SET_YEAR = SmartLabel.of("SET_YEAR",UserBuilder:: setYearOfBirth);
+}
+```
+This is how you can use Java enums to store static immutable SmartLabels - better way to implement the multileton pattern in Java;
+```java
+public enum UserBuilderStep implements SmartLabel<UserBuilder> {
+	SET_FIRST(SmartLabel.of(UserBuilder::setFirst)),
+	SET_LAST(SmartLabel.of(UserBuilder::setLast)),
+	SET_YEAR(SmartLabel.of(UserBuilder::setYearOfBirth))
+	;
+	private final SmartLabel<UserBuilder> inner;
+	<T> UserBuilderStep(SmartLabel<UserBuilder> inner) {
+		this.inner = inner;
+	}
+	@Override
+	public BiConsumer<UserBuilder, Object> get() {
+		return inner.get();
+	}
+}
+```
+and then use
+```java
+conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
+```
+
+Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
