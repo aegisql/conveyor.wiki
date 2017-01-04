@@ -263,6 +263,8 @@ conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
 MyProductBuilder::new is itself a Supplier of MyProductBuilder. So, if construction of your builder requires some complex initialization then you can provide any Supplier&lt;Supplier&lt;? extends OUT&gt;&gt; you need to create and activate your builder. &lt;? extends OUT&gt; means that you are not limited with a single OUT class. Your builders can produce OUT class and any class derived from it. Why Conveyor requires a Supplier, and not a Builder instance? Because in this case user has no access to the Builder object itself. It only deals with Building Parts and final Product.
 
+BuilderSupplier is a functional interface with some additional features. You can find more details here: https://github.com/aegisql/conveyor/wiki/Builder-Supplier
+
 ### Labels
 **2 - Tell the conveyor how to identify and use Building Parts**
 
