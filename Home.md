@@ -1050,7 +1050,7 @@ try {
 Third option. Use SmartLabel interception  mechanism and use one label to manage several object classes.
 
 ```java
-SmartLabel<UserBuilderSmart> SET_FIRST = SmartLabel.of(UserBuilderSmart::setFirst);
+SmartLabel<UserBuilder> SET_FIRST = SmartLabel.of(UserBuilder::setFirst);
 SET_FIRST = SET_FIRST.intercept(Exception.class, (builder,error)->{
 	LOG.error("Intercepted Error: "+error.getMessage());			
 });
