@@ -1055,6 +1055,9 @@ SET_FIRST = SET_FIRST.intercept(Exception.class, (builder,error)->{
 	LOG.error("Intercepted Error: "+error.getMessage());			
 });
 ```
+Then, you can use the same label SET_FIRST to handle two different classes of messages,
+Strings for user first name and Exeption, if something went wrong.
+
 
 ### Smart Labels
 
