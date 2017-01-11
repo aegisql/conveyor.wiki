@@ -55,7 +55,7 @@ package com.aegisql.conveyor.demo.simple_conveyor;
 import java.util.Date;
 import java.util.function.Supplier;
 
-public class PersonBuilder implements Supplier<Person> {
+public class PersonBuilder implements Supplier<Person>, Testing {
 	
 	private String firstName;
 	private String lastName;
@@ -64,19 +64,20 @@ public class PersonBuilder implements Supplier<Person> {
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
-
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
 	}
-
 	public void setDateOfBirth(Date dateOfBirth) {
 		this.dateOfBirth = dateOfBirth;
 	}
-
 	@Override
 	public Person get() {
 		return new Person(firstName,lastName,dateOfBirth);
-	}	
+	}
+	@Override
+	public boolean test() {
+		return firstName!=null && lastName != null && dateOfBirth != null;
+	}
 }
 ```
 ### Demo code
