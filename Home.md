@@ -45,7 +45,7 @@
 _NOTE: 1.1.x version API is different from previous version [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x)._
 
 ## About Conveyor
-Conveyor is an asynchronous data creation framework. It brings re-activeness to well know Object Oriented creation design patterns, such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused on data support, more than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java multi-threading, messaging or actors. It is compact and has no dependencies.
+Conveyor is an asynchronous data creation framework. It brings re-activeness to well know Object Oriented creation design patterns, such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused on data support and timing, more than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java multi-threading, messaging or actors. It is compact and has no dependencies.
 
 ## What is Builder?
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
