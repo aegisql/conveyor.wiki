@@ -76,16 +76,20 @@ Now imagine that you have to build more than one Product object (usually, much m
 
 Reactive Builder project, thus, is an attempt to create a framework that will take care about most of concerns developers face when trying to combine reactive non-blocking data flows and a classic object creating pattern. For this project we use Java 8. It is incompatible with previous versions.
 
-Very simple functional schema of the Reactive Builder Framework
+Here is an incomplete wish list for the Reactive Builder Framework
 
 * Independent from any data transportation technology
 * Accepts building parts of any type in their natural order
-* Creates Builder when necessary
+* Life circle of the Builder is data driven
 * Waits for all building parts necessary to build the Product
 * Provides Thread safety
-* Flexible expiration control and timeout algorithms
+* Provide, if necessary, synchronization mechanisms for building parts and entire Product
+* Do not create unnecessary synchronization or blocking
+* Flexible build expiration and timeout algorithms
 * Error handling
 * Easy to test
+* Scalability
+* Integration in existing monitoring infrastructure.
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.png height=100% width=100% alt="Reactive Builder">
 
