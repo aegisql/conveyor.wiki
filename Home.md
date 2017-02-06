@@ -43,7 +43,7 @@
 
 ### _Draft_
 _NOTE: 
-HEAD of git points to version 1.2.0-SNAPSHOT which is very different from the last 1.1.9.
+HEAD of git points to version 1.2.0-SNAPSHOT which is incompatible with 1.1.x
 1.1.x version API is different from the previous version [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x)._
 
 ## About Conveyor
