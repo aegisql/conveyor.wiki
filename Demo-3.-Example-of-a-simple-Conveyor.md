@@ -120,16 +120,30 @@ CompletableFuture<Person> future = conveyor.createBuildFuture(1);
 
 // VII - Send data to conveyor asynchronously
 pool.runAsynchWithDelay(10,()->{
-	conveyor.add(1, "John", "FirstName");
-	}
+	conveyor;
+		.part()
+		.value("John")
+		.id(1)
+		.label("FirstName")
+		.place();	}
 );
 pool.runAsynchWithDelay(10,()->{
-	conveyor.add(1, "Silver", "LastName");
+	conveyor
+		.part()
+		.value("Silver")
+		.id(1)
+		.label("LastName")
+		.place();
 	}
 );
 pool.runAsynchWithDelay(10,()->{
 	try {
-		conveyor.add(1, format.parse("1695-11-10"), "DateOfBirth");
+		conveyor
+			.part()
+			.id(1)
+			.value(format.parse("1695-11-10"))
+			.label("DateOfBirth")
+			.place();
 	} catch (Exception e) {}
 	}
 );
