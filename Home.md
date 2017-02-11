@@ -585,6 +585,8 @@ sc.setResultConsumer(u->{
 });
 String csv = "John,Dow,1990-06-21";
 sc.part().id("test").value(csv).place();
+//Note that Scalar part loader is pre-labeled for you!
+//You do not have to define any label
 ```
 ### Collections
 Requires two types of labels. One for collection values. And one label for collection completion. Avoid using "magic values", including null. Remember that in Java null is a valid value for most common collections.
