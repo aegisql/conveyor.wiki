@@ -42,14 +42,14 @@
     * [Singleton](#singleton)
 
 ### _Draft_
-_NOTE: 
-HEAD of git points to version 1.2.x-SNAPSHOT
+_NOTE:_
+_HEAD of git points to version 1.2.x-SNAPSHOT_
 
-Documentation for previous versions
+_Documentation for previous versions_
 
 [1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
 
-[1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x)._
+[1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
 ## About Conveyor
 Conveyor is an asynchronous data creation framework. It brings re-activeness to well know Object Oriented creation design patterns, such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused on data support and timing, more than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java multi-threading, messaging or actors. It is compact and has no dependencies.
