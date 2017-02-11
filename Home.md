@@ -170,18 +170,18 @@ Example above creates conveyor with a Queue which capacity is limited by only 10
 
 	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 	public <X> PartLoader<K, L, X, OUT, Boolean> part();
-        public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
+	public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
 
 //add management command bypassing main input queue
 	public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
-        public CommandLoader<K, OUT> command();
-        public MultiKeyCommandLoader<K, OUT> multiKeyCommand();
+	public CommandLoader<K, OUT> command();
+	public MultiKeyCommandLoader<K, OUT> multiKeyCommand();
 
 //createBuild interfaces create instances of builder, but do not apply any data to it.
 //Instead, it takes as a parameter a supplier for the builder. If this supplier is present
 //it will be used instead of default supplier.
 //This allows ultimately customize builder initialization at any moment.
-        public BuilderLoader<K, OUT, Boolean> build();
+	public BuilderLoader<K, OUT, Boolean> build();
 ```
 
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
@@ -198,8 +198,7 @@ Returning true means cart has been accepted, false or exception - rejected. Chec
  * getFuture can be called multiple times from different threads. Each time new future will be created
  * but at the end all won them will get their completion or other appropriate status.
  */
-        public FutureLoader<K, OUT> future();
-
+	public FutureLoader<K, OUT> future();
 ```
 
 CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
