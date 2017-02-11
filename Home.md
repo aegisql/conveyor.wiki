@@ -584,8 +584,7 @@ sc.setResultConsumer(u->{
 	usr.set(u.product);
 });
 String csv = "John,Dow,1990-06-21";
-ScalarCart<String,String> c = new ScalarCart<>("test", csv);
-sc.add(c);
+sc.part().id("test").value(csv).place();
 ```
 ### Collections
 Requires two types of labels. One for collection values. And one label for collection completion. Avoid using "magic values", including null. Remember that in Java null is a valid value for most common collections.
