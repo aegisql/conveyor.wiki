@@ -167,45 +167,21 @@ Example above creates conveyor with a Queue which capacity is limited by only 10
 
 ### The Conveyor interface
 ```java
-//add method can throw Runtime exceptions
-	public <V> CompletableFuture<Boolean> add(Cart<K,V,L> cart);
-	public <V> CompletableFuture<Boolean> add(K key, V value, L label);
-	public <V> CompletableFuture<Boolean> add(K key, V value, L label, long expirationTime);
-	public <V> CompletableFuture<Boolean> add(K key, V value, L label, long ttl, TimeUnit unit);
-	public <V> CompletableFuture<Boolean> add(K key, V value, L label, Duration duration);
-	public <V> CompletableFuture<Boolean> add(K key, V value, L label, Instant instant);
 
-//offer method does not throw exceptions
-	public <V> CompletableFuture<Boolean> offer(Cart<K,V,L> cart);
-	public <V> CompletableFuture<Boolean> offer(K key, V value, L label);
-	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, long expirationTime);
-	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, long ttl, TimeUnit unit);
-	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Duration duration);
-	public <V> CompletableFuture<Boolean> offer(K key, V value, L label, Instant instant);
-	
+	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
+	public <X> PartLoader<K, L, X, OUT, Boolean> part();
+        public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
+
 //add management command bypassing main input queue
-//can throw Runtime exceptions
-	public <V> CompletableFuture<Boolean> addCommand(AbstractCommand<K, V> command);
-	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label);
-	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, long expirationTime);
-	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, long ttl, TimeUnit unit);
-	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, Duration duration);
-	public <V> CompletableFuture<Boolean> addCommand(K key, V value, CommandLabel label, Instant instant);
+	public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
+        public CommandLoader<K, OUT> command();
+        public MultiKeyCommandLoader<K, OUT> multiKeyCommand();
 
 //createBuild interfaces create instances of builder, but do not apply any data to it.
 //Instead, it takes as a parameter a supplier for the builder. If this supplier is present
 //it will be used instead of default supplier.
 //This allows ultimately customize builder initialization at any moment.
-	public CompletableFuture<Boolean> createBuild(K key);
-	public CompletableFuture<Boolean> createBuild(K key, long expirationTime);
-	public CompletableFuture<Boolean> createBuild(K key, long ttl, TimeUnit unit);
-	public CompletableFuture<Boolean> createBuild(K key, Duration duration);
-	public CompletableFuture<Boolean> createBuild(K key, Instant instant);
-	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value);
-	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, long expirationTime);
-	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
-	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, Duration duration);
-	public CompletableFuture<Boolean> createBuild(K key, BuilderSupplier<OUT> value, Instant instant);
+        public BuilderLoader<K, OUT, Boolean> build();
 ```
 
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
@@ -215,8 +191,6 @@ Labels can be of any type. Since number of building parts is usually limited, it
 Note return type of the add/offer methods [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) -  different from simple boolean in 1.0.x version. CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
 Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
 
-1.1.x Conveyor API:
-
 ```java
 /**
  * Creates a CompletableFuture for the OUT product and sends to the Conveyor using standard Cart message
@@ -224,28 +198,8 @@ Returning true means cart has been accepted, false or exception - rejected. Chec
  * getFuture can be called multiple times from different threads. Each time new future will be created
  * but at the end all won them will get their completion or other appropriate status.
  */
-public <V> CompletableFuture<OUT> getFuture(Cart<K,V,L> cart);
-public CompletableFuture<OUT> getFuture(K key);
-public CompletableFuture<OUT> getFuture(K key, long expirationTime);
-public CompletableFuture<OUT> getFuture(K key, long ttl, TimeUnit unit);
-public CompletableFuture<OUT> getFuture(K key, Duration duration);
-public CompletableFuture<OUT> getFuture(K key, Instant instant);
+        public FutureLoader<K, OUT> future();
 
-/**
- * Creates the build and a CompletableFuture associated with the build.
- *
- */
-public CompletableFuture<OUT> createBuildFuture(CreatingCart<K, OUT, L> cart);
-public CompletableFuture<OUT> createBuildFuture(K key);
-public CompletableFuture<OUT> createBuildFuture(K key, long expirationTime);
-public CompletableFuture<OUT> createBuildFuture(K key, long ttl, TimeUnit unit);
-public CompletableFuture<OUT> createBuildFuture(K key, Duration duration);
-public CompletableFuture<OUT> createBuildFuture(K key, Instant instant);
-public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value);
-public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, long expirationTime);
-public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, long ttl, TimeUnit unit);
-public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Duration duration);
-public CompletableFuture<OUT> createBuildFuture(K key, BuilderSupplier<OUT> value, Instant instant);
 ```
 
 CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
