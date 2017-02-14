@@ -623,15 +623,12 @@ mc.setResultConsumer(bin->{
 	System.out.println(bin);
 });
 		
-ShoppingCart<Integer, String, String> c1 = new ShoppingCart<>(1, "FIRST", "ONE");
-ShoppingCart<Integer, String, String> c2 = new ShoppingCart<>(1, "SECOND", "TWO");
-ShoppingCart<Integer, String, String> c3 = new ShoppingCart<>(1, "THIRD", "THREE");
-ShoppingCart<Integer, String, String> c4 = new ShoppingCart<>(1, null, null);
-
-mc.add(c1);
-mc.add(c2);
-mc.add(c3);
-mc.add(c4);
+PartLoader<Integer, String,?,?,?> pl = mc.part().id(1);
+pl.label("FIRST").value("ONE").place();
+pl.label("SECOND").value("TWO").place();
+pl.label("THIRD").value("THREE").place();
+CompletableFuture<Boolean> last = (CompletableFuture<Boolean>) pl.label(null).value(null).place();
+last.get();
 ```
 
 Result of this code is Map&lt;String,String&gt;
