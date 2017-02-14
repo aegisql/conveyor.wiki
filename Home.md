@@ -700,17 +700,11 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 	});
 	c.setIdleHeartBeat(50, TimeUnit.MILLISECONDS);
 	
-	DelayLineCart<Integer, Integer> c1 = new DelayLineCart<>(1, 1, 10+1, TimeUnit.MILLISECONDS);
-	DelayLineCart<Integer, Integer> c2 = new DelayLineCart<>(2, 2, 10+2, TimeUnit.MILLISECONDS);
-	DelayLineCart<Integer, Integer> c3 = new DelayLineCart<>(3, 3, 10+3, TimeUnit.MILLISECONDS);
-	DelayLineCart<Integer, Integer> c4 = new DelayLineCart<>(4, 4, 10+4, TimeUnit.MILLISECONDS);
-	DelayLineCart<Integer, Integer> c5 = new DelayLineCart<>(5, 5, 10+5, TimeUnit.MILLISECONDS);
-	
-	c.add(c1);
-	c.add(c4);
-	c.add(c2);
-	c.add(c3);
-	c.add(c5);
+	c.part().id(1).value(1).ttl(Duration.ofMillis(11)).place();
+	c.part().id(4).value(4).ttl(Duration.ofMillis(14)).place();
+	c.part().id(2).value(2).ttl(Duration.ofMillis(12)).place();
+	c.part().id(3).value(3).ttl(Duration.ofMillis(13)).place();
+	c.part().id(5).value(5).ttl(Duration.ofMillis(15)).place();
 ```
 This example will order numbers incrementally in the result array list.
 
