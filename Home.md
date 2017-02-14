@@ -605,9 +605,9 @@ b.setResultConsumer((list)->{
 });
 b.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
 for(int i = 0; i < 100; i++) {
-	b.add(new CollectionItemCart<Integer,Integer>(1,i));
+	b.part().id(1).value(i).place();
 }
-b.add(new CollectionCompleteCart<Integer,Integer>(1));
+b.part().id(1).label(b.COMPLETE).place();
 ```
 
 ### Maps
