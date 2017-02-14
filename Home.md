@@ -45,7 +45,7 @@
 _NOTE:_
 _HEAD of git points to version 1.2.x-SNAPSHOT_
 
-_Documentation for previous versions_
+_Previous versions_
 
 [1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
 
