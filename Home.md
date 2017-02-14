@@ -649,7 +649,7 @@ b.setResultConsumer((list)->{
 });
 b.setIdleHeartBeat(100, TimeUnit.MILLISECONDS);
 for(int i = 0; i < 102; i++) {
-	b.add(new BatchCart<Integer>(i));
+	b.part().value(i).place();
 }
 ```
 
