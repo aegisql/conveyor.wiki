@@ -43,7 +43,9 @@
 
 ### _Draft_
 _NOTE:_
+
 _Current version is 1.2.x-SNAPSHOT_
+
 _Previous versions_
 
 [1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
