@@ -878,7 +878,8 @@ Finally, lets create a LBalancedParallelConveyor and use it, as usual
 ```java
 Conveyor<Integer, UserBuilderEvents, User> pc = new LBalancedParallelConveyor<>(ac,ch1,ch2);
 
-PartLoader<Integer,UserBuilderEvents,?,?,?> loader = pc.part().id(1).ttl(100,TimeUnit.MILLISECONDS);
+PartLoader<Integer,UserBuilderEvents,?,?,?> loader = 
+   pc.part().id(1).ttl(100,TimeUnit.MILLISECONDS);
 
 loader.label(UserBuilderEvents.SET_FIRST).value("John").place();
 loader.label(UserBuilderEvents.SET_LAST).value("Silver").place();
