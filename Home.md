@@ -521,7 +521,7 @@ PartLoader loader3 = loader.ttl(1000, TimeUnit.MILLISECONDS);
 PartLoader loader4 = loader.ttl(Duration.ofMillis(1000));
 ```
 
-You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) methods, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
+You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) interface, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
 Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java) It is used when you call the place() method of the Part and MultiPart loaders
 
