@@ -878,13 +878,12 @@ Finally, lets create a LBalancedParallelConveyor and use it, as usual
 ```java
 Conveyor<Integer, UserBuilderEvents, User> pc = new LBalancedParallelConveyor<>(ac,ch1,ch2);
 
-ShoppingCart<Integer, String, UserBuilderEvents> cartA1 = new ShoppingCart<>(1,"John", UserBuilderEvents.SET_FIRST,100,TimeUnit.MILLISECONDS);
-ShoppingCart<Integer, String, UserBuilderEvents> cartA2 = new ShoppingCart<>(1,"Silver", UserBuilderEvents.SET_LAST,100,TimeUnit.MILLISECONDS);
-ShoppingCart<Integer, Integer, UserBuilderEvents> cartB1 = new ShoppingCart<>(1,1695, UserBuilderEvents.SET_YEAR,100,TimeUnit.MILLISECONDS);
+PartLoader<Integer,UserBuilderEvents,?,?,?> loader = pc.part().id(1).ttl(100,TimeUnit.MILLISECONDS);
 
-pc.add(cartA1);
-pc.add(cartA2);
-pc.add(cartB1);
+loader.label(UserBuilderEvents.SET_FIRST).value("John").place();
+loader.label(UserBuilderEvents.SET_LAST).value("Silver").place();
+loader.label(UserBuilderEvents.SET_YEAR).value(1695).place();
+
 ...
 ```
 
