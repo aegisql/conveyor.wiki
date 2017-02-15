@@ -505,7 +505,21 @@ So, to send data to the conveyor you need at least three things.
 * Label to identify building part
 * Building part object
 
-Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative duration (TTL)
+Optional, but important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future. Since calculating such timestamp is not always convenient, conveyor supports additional API that allows to define expiration time in more appropriate to the task units. [Instant](https://docs.oracle.com/javase/8/docs/api/java/time/Instant.html), [TimeUnit](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeUnit.html)or [Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html). 
+
+The following examples set the same expiration time:
+
+```java
+PartLoader loader = conveyor.part();
+long current = System.currentTimeMillis();
+PartLoader loader1 = loader.expirationTime(current + 1000);
+PartLoader loader2 = loader.expirationTime(Instant.ofEpochMilli(current+1000));
+
+//The next two loaders will have same expiration time
+//because the inherit creation time from their parent! 
+PartLoader loader3 = loader.ttl(1000, TimeUnit.MILLISECONDS);
+PartLoader loader4 = loader.pl3.ttl(Duration.ofMillis(1000));
+```
 
 You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) methods, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
