@@ -5,3 +5,15 @@ Loaders is a collection of [immutable](https://en.wikipedia.org/wiki/Immutable_o
 [Loaders Code](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/loaders)
 
 Although Loaders have public constructors, in most cases you will not use them directly. Instead, Conveyor provides a family of convenient accessors.
+```java
+public interface Conveyor<K, L, OUT> {
+	...
+	public <X> PartLoader<K, L, X, OUT, Boolean> part();
+	public BuilderLoader<K, OUT, Boolean> build();
+	public FutureLoader<K, OUT> future();
+	public CommandLoader<K, OUT> command();
+	public MultiKeyCommandLoader<K, OUT> multiKeyCommand();
+	public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
+	...
+}
+```
