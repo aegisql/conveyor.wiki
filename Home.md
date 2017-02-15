@@ -523,7 +523,9 @@ PartLoader loader4 = loader.ttl(Duration.ofMillis(1000));
 
 You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) interface, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
-Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java) It is used when you call the place() method of the Part and MultiPart loaders
+You can instantiate Cart directly and use the place(Cart<K,V,L> cart) method. You can even use your own implementation of the Cart. All provided implementations are Serializable. But, if you would like to use this in your code, remember that Keys, Labels and Values must be Serializable as well.
+
+Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java) It is used when you call the place() method of the Part and MultiPart loaders.
 
 There are some special types of cart
 
@@ -548,6 +550,14 @@ The following commands are available:
 * timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
 * create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version
 * check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version
+
+**7.3 - Future Cart**
+* Used by the future()...get() method.
+* Carries CompletableFuture of the Product
+
+**7.4 - Multi Key Cart**
+* Used by the MultiKey loader
+* Key is always null in the MultiKey cart
 
 ## Some use cases
 
