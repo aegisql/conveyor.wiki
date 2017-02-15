@@ -505,13 +505,25 @@ So, to send data to the conveyor you need at least three things.
 * Label to identify building part
 * Building part object
 
-Optional, but important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future. Since calculating such timestamp is not always convenient, conveyor supports additional API that allows to define expiration time in more appropriate to the task units. [Instant](https://docs.oracle.com/javase/8/docs/api/java/time/Instant.html), [TimeUnit](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeUnit.html) or [Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html). 
-
-The following examples set the same expiration time:
+Simple example
 
 ```java
-PartLoader loader = conveyor.part();
-long current = System.currentTimeMillis();
+conveyor.part().id(123).label("FirstName").value("John").place();
+```
+
+Optional, but important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future. Since calculating such timestamp is not always convenient, conveyor supports additional API that allows to define expiration time in more appropriate to the task units. [Instant](https://docs.oracle.com/javase/8/docs/api/java/time/Instant.html), [TimeUnit](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeUnit.html) or [Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html). 
+
+```java
+conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS).place();
+```
+
+The following examples illustrates different methods to set the same expiration time:
+
+```java
+//this object is unexpireable
+PartLoader loader = conveyor.part().id(123).label("FirstName").value("John");
+long current = loader.creationTime;
+//Adding one second expiration time
 PartLoader loader1 = loader.expirationTime(current + 1000);
 PartLoader loader2 = loader.expirationTime(Instant.ofEpochMilli(current+1000));
 
