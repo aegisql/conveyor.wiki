@@ -523,27 +523,9 @@ PartLoader loader4 = loader.ttl(Duration.ofMillis(1000));
 
 You can use any methods of the [Conveyor](https://github.com/aegisql/conveyor/wiki#the-conveyor-interface) methods, but you should understand that conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
-Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
+Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java) It is used when you call the place() method of the Part and MultiPart loaders
 
-```java
-//Creates unexpireable Cart
-public ShoppingCart(K k, V v, L label) 
-//Creates Cart with certain time to live
-public ShoppingCart(K k, V v, L label, long ttl, TimeUnit timeUnit)
-//Creates Cart that will expire at some known moment in the future. 
-public ShoppingCart(K k, V v, L label, long expiration) 
-//Java 8 Duration
-public ShoppingCart(K k, V v, L label, Duration duration)
-//Java 8 Instant
-public ShoppingCart(K k, V v, L label, Instant instant)
-
-//Create new Cart with new value and label keeping same expiration time
-public <V1> ShoppingCart <K,V1,L1> nextCart(V1 newValue,L newLabel) 
-//Create new Cart with new value keeping same label and same expiration time
-//This can be useful when passing sequential data.
-public <V1> ShoppingCart <K,V1,L> nextCart(V1 newValue)
-```
-There are two special types of cart.
+There are some special types of cart
 
 **7.1 - Creating Cart**
 
@@ -560,11 +542,12 @@ In some cases you can decide to bypass the main input queue. Conveyor interface 
 public boolean addCommand(Cart<K,?,Command> cart);
 ```
 
-There are three commands
-* [CancelCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CancelCommand.java) -Immediately remove existing builder and drain unfinished data.
-* [RescheduleCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/RescheduleCommand.java) - Changes expiration time for the key which is still in waiting state.
-* [TimeoutCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
-* [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
+The following commands are available:
+* cancel -Immediately remove existing builder and drain unfinished data.
+* reschedule - Changes expiration time for the key which is still in waiting state.
+* timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
+* create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version
+* check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version
 
 ## Some use cases
 
