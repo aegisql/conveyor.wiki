@@ -983,7 +983,7 @@ try {
    ResultSet rs = stmt.executeQuery("SELECT * FROM my_schema.my_table WHERE NAME='John'");
 ...
 } catch(SQLException ex){
-   conveyor.add(requestKey, ex, BuilderLabel.FAILURE);
+   conveyor.part().id(requestKey).value(ex).label(BuilderLabel.FAILURE).place();
 }
 ```
 Please remember, that if there are more threads still pending for results - they know nothing about issues in other threads. If Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future!!!). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
@@ -1002,9 +1002,9 @@ try {
 ...
    ResultSet rs = stmt.executeQuery("SELECT * FROM my_schema.my_table WHERE NAME='John'");
 ...
-   conveyor.add(requestKey, mySqlData , BuilderLabel.SQL_QUERY);
+   conveyor.part().id(requestKey).value(mySqlData).label(BuilderLabel.SQL_QUERY).place();
 } catch(SQLException ex){
-   conveyor.add(requestKey, ex, BuilderLabel.SQL_QUERY_FAILURE);
+   conveyor.part().id(requestKey).value(ex).label(BuilderLabel.SQL_QUERY_FAILURE).place();
 }
 ```
 
