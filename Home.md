@@ -442,7 +442,7 @@ Precision of timer, however, is not guaranteed. Queue is checked for expired bui
 ```java
 conveyor.setIdleHeartBeat(500, TimeUnit.MILLISECONDS);
 ```
-If you care about clock precision the Expiration Collection Idle Interval should not exceed the Timeout interval for your data. If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds.
+If you care about clock precision the Expiration Collection Idle Interval should not exceed the Timeout interval for your data. If you do not set the Expiration Collection Idle Interval, idle conveyor will never check for expired builds. Default Heart beat is set to 1 second.
 
 With regular traffic and building processes not locking the conveyor for long, timer precision can be reasonably high and suitable for most practical use cases.
 
