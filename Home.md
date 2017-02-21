@@ -2,8 +2,8 @@
 ## Table Of Contents
 
 * [About Conveyor](#about-conveyor)
-* [What is Builder?](#what-is-builder)
-* [What is Reactive Builder?](#what-is-reactive-builder)
+* [Builders](#builders)
+* [Reactive Builder](#reactive-builder)
 * [Let's start](#lets-start)
 * [Check List](#check-list)
 * [Conveyor Configuration](#conveyor-configuration)
@@ -56,7 +56,7 @@ Conveyor is an asynchronous data creation framework. It brings re-activeness to 
 
 Conveyor requires Java 8 or higher.
 
-## What is Builder?
+## Builders
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
@@ -79,7 +79,7 @@ Some reasons why developers can decide to use builders:
 * Lazy instantiation. You create the Product only when you need it from parts that available earlier.
 
 
-## What is Reactive Builder?
+## Reactive Builder
 
 Now imagine that you have to build more than one Product object (usually, much more than one), and that different building parts arrive asynchronously, from independent sources and parallel threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. Builder knows which parts have already arrived, but it cannot make any predictions about size, order and pace of other data. It has to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. 
 
