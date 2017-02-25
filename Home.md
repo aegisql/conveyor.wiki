@@ -52,7 +52,7 @@ _Previous versions_
 [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
 ## About Conveyor
-Conveyor is a scaleable asynchronous data creation framework. It brings re-activeness to well know Object Oriented creation design patterns, such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused on data integrity support and timing, more than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java multi-threading, messaging or actors. It is compact and has no dependencies.
+Conveyor is a scaleable asynchronous data creation framework. It brings re-activeness to well know Object Oriented creation design patterns, such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is more focused on data integrity and timing, than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messaging systems or actors. It is compact and has no dependencies.
 
 Conveyor requires Java 8 or higher.
 
@@ -110,6 +110,9 @@ It is quite obvious that each Builder and its Building parts must possess some I
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
 ## Let's start
+
+Make sure you using Java 8.
+
 If you use Maven - add this dependency:
 ```xml
 <dependency>
