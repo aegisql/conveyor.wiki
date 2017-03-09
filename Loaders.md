@@ -9,7 +9,7 @@ Although Loaders have public constructors, in most cases you will not use them d
 public interface Conveyor<K, L, OUT> {
 	...
 	public <X> PartLoader<K, L, X, OUT, Boolean> part();
-	public <X> StaticPartLoader<K, L, X, OUT, Boolean> staticPart();
+	public <X> StaticPartLoader<L, X, OUT, Boolean> staticPart();
 	public BuilderLoader<K, OUT, Boolean> build();
 	public FutureLoader<K, OUT> future();
 	public CommandLoader<K, OUT> command();
