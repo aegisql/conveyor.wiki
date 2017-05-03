@@ -179,9 +179,14 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor =
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.  
 
 ### The Conveyor interface
+Basic method which is used to send all types pf messages is
 ```java
-
 	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
+```
+Cart is a wrapper that holds together key, label, value and expiration time for each message. Im most cases you do not have to work with this method,and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+
+More convenient way to send messages to conveyors provided by Loaders. 
+```java
 	public <X> PartLoader<K, L, X, OUT, Boolean> part();
 	public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
 
@@ -197,9 +202,12 @@ Example above creates conveyor with a Queue which capacity is limited by only 10
 	public BuilderLoader<K, OUT, Boolean> build();
 ```
 
+Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
+you can use a loader instead. Loaders have just enough functionality to serve common user needs.
+
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
-Labels can be of any type. Since number of building parts is usually limited, it is convenient to use enum's 
+Labels also can be of any type. Since number of different building parts is usually limited, it is convenient to use enum's or final static fields.
 
 Note return type of the place/create methods of Loaders - [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html). CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
 Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
