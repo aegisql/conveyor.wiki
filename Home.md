@@ -977,11 +977,18 @@ If Builder throws any Exception (Runtime or not), it will be removed from the co
 
 However, if Builder throws an Error, the conveyor will stop! All remaining unfinished builds will be sent to the Scrap Consumer. Method isRunning() will start returning false. <u>Conveyor cannot recover from this condition</u>. You will have to create a new instance of it.
 
+### Stopping Conveyor
 You can also call method stop() explicitly.
 ```java
 conveyor.stop();
 ```
 When conveyor is stopped, it will throw the IllegalStateException on any attempt to add new Data to it and content of internal collections will be drained the the Scrap Consumer. Which can be more appropriate solution than just garbage collecting internal data.
+
+If you would like to let conveyor finish all jobs pending completion before stopping it, use method 
+```java
+CompletableFuture<Boolean> completeAndStop();
+```
+Future will return when there are no more messages in the queue of unfinished builds in conveyor. In order to avoid blocking you should specify timeout for each build.
 
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
