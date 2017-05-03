@@ -179,11 +179,11 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor =
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.  
 
 ### The Conveyor interface
-Basic method which is used to send all types pf messages is
+Basic method which is used to send all types of messages is
 ```java
 	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 ```
-Cart is a wrapper that holds together key, label, value and expiration time for each message. Im most cases you do not have to work with this method,and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+Cart<K,V,L> is a wrapper that holds together key, label, value and expiration time for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
 
 More convenient way to send messages to conveyors provided by Loaders. 
 ```java
@@ -203,7 +203,7 @@ More convenient way to send messages to conveyors provided by Loaders.
 ```
 
 Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
-you can use a loader instead. Loaders have just enough functionality to serve common user needs.
+you can use a loader instead. Loaders have right enough functionality to serve common user needs.
 
 For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
 
