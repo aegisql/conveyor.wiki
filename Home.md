@@ -33,6 +33,7 @@
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
     * [Synchronization](#synchronization)
     * [Conveyor failure](#conveyor-failure)
+    * [Stopping Conveyor](#stopping-conveyor)
     * [JMX](#jmx)
 * [Demo](#demo)
 * [Best Practice](#best-practice-and-implementation-ideas)
