@@ -1,11 +1,11 @@
 # Table Of Content
 * [Multi-step login service](#multi-step-login-service)
-      * [Goal](#goal)
-      * [Input.](#input)
-      * [User Authentication Steps](#user-authentication-steps)
-      * [Output](#output)
-      * [API](#api)
-      * [Getting started](#getting-started)
+* [Goal](#goal)
+* [Input.](#input)
+* [User Authentication Steps](#user-authentication-steps)
+* [Output](#output)
+* [API](#api)
+* [Getting started](#getting-started)
 
 # Multi-step login service
 This is a simplified version of a real life login service with complex multi-step user authentication and profile enrichment 
