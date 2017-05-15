@@ -50,7 +50,9 @@ _Current version is 1.3.x-SNAPSHOT_
 _Previous versions_
 
 [1.2.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.2.x).
+
 [1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
+
 [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
 ## About Conveyor
