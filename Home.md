@@ -45,10 +45,11 @@
 ### _Draft_
 _NOTE:_
 
-_Current version is 1.2.x-SNAPSHOT_
+_Current version is 1.3.x-SNAPSHOT_
 
 _Previous versions_
 
+[1.2.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.2.x).
 [1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
 [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
@@ -119,7 +120,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor</artifactId>
-  <version>1.3.0</version>
+  <version>1.3.1</version>
 </dependency>
 ```
 
@@ -188,12 +189,10 @@ Cart<K,V,L> is a wrapper that holds together key, label, value and expiration ti
 More convenient way to send messages to conveyors provided by Loaders. 
 ```java
 	public <X> PartLoader<K, L, X, OUT, Boolean> part();
-	public <X> MultiKeyPartLoader<K, L, X, OUT, Boolean> multiKeyPart();
 
 //add management command bypassing main input queue
 	public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
 	public CommandLoader<K, OUT> command();
-	public MultiKeyCommandLoader<K, OUT> multiKeyCommand();
 
 //createBuild interfaces create instances of builder, but do not apply any data to it.
 //Instead, it takes as a parameter a supplier for the builder. If this supplier is present
@@ -418,21 +417,21 @@ The difference between
 [Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
 ### Result Consumer
 **4 - Tell the conveyor what to do with the result**
-Just provide a Consumer<OUT>
+Just provide a ResultConsumer<OUT>
 ```java
-conveyor.setResultConsumer(result->{
+conveyor.resultConsumer(result->{
     System.out.println(result.product);
-});
+}).set();
 ```
-result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination. Note that if Result Consumer takes a lot of time to process the Product, it will hold all other builds in the queue. If this happens, try to keep the Product consumer simple. Just put the Product in some balancing output queue and process data in some other place, using several parallel threads or services.
+result is an instance of [ProductBin&lt;K,OUT&gt;](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination. Note that if Result Consumer takes a lot of time to process the Product, it will hold all other builds in the queue. If this happens, try to keep the Product consumer simple. Just put the Product in some balancing output queue and process data in some other place, using several parallel threads or services.
 ### Scrap Consumer
 **5 - Tell the conveyor what to do if something go's wrong**
 
 If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with those unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with context explanation, and then a Scrap Consumer code will be called.
 ```java
-conveyor.setScrapConsumer((scrapBin)->{
+conveyor.scrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
-});
+}).set();
 ```
 It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log
 ### Time control
