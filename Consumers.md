@@ -1,5 +1,6 @@
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
+
 [ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java)
 ```java
 @FunctionalInterface
@@ -13,7 +14,7 @@ public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
 	default ResultConsumer<K,V> async()
 }
 ```
-and [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
+[ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
 ```java
 @FunctionalInterface
 public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
