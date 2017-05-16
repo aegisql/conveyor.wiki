@@ -1,6 +1,33 @@
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
-[ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java) and [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
+[ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java)
+```java
+@FunctionalInterface
+public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
+	default ResultConsumer<K,V> andThen(ResultConsumer <K,V> other)	
+	default ResultConsumer<K,V> filter(Predicate<ProductBin<K,V>> filter)
+	default ResultConsumer<K,V> filterKey(Predicate<K> filter)
+	default ResultConsumer<K,V> filterResult(Predicate<V> filter)
+	default ResultConsumer<K,V> filterStatus(Predicate<Status> filter)
+	default ResultConsumer<K,V> async(ExecutorService pool)
+	default ResultConsumer<K,V> async()
+}
+```
+and [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
+```java
+@FunctionalInterface
+public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
+	default ScrapConsumer<K,V> andThen(ScrapConsumer<K,V> other)
+	default ScrapConsumer<K,V> filter(Predicate<ScrapBin<K,V>> filter)
+	default ScrapConsumer<K,V> filterKey(Predicate<K> filter)
+	default ScrapConsumer<K,V> filterScrap(Predicate<V> filter)
+	default ScrapConsumer<K,V> filterScrapType(Predicate<Class<?>> filter)
+	default ScrapConsumer<K,V> filterFailureType(Predicate<FailureType> filter)
+	default ScrapConsumer<K,V> filterError(Predicate<Throwable> filter)
+	default ScrapConsumer<K,V> async(ExecutorService pool)
+	default ScrapConsumer<K,V> async()
+}
+```
 
 The com.aegisql.conveyor.consumers package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
 
