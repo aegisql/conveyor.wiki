@@ -63,4 +63,6 @@ The com.aegisql.conveyor.consumers package also contains number of nonblocking c
 * [StreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/StreamResult.java)/[StreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/StreamScrap.java) - Sends Product or Error to a binary object to [ObjectOutputStream](https://docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html). Objects must be serializable. 
 * [PrintStreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/PrintStreamResult.java)/[PrintStreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/PrintStreamScrap.java) - Sends textual representation of the Product or error to a [PrintStream](https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html)
 
-### Some examples
+# Loaders
+
+# Some examples
