@@ -9,7 +9,7 @@ Table of Contents
    * [Loaders](#loaders)
       * [ResultConsumerLoader](#resultconsumerloader)
       * [ScrapConsumerLoader](#scrapconsumerloader)
-   * [Some examples](#some-examples)
+      * [Some examples](#some-examples)
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
 
@@ -128,4 +128,4 @@ Note that method set() returns a CompletableFuture, as any other building part l
 
 ## ScrapConsumerLoader
 Similar to the ResultConsumerLoader, but for now it implementation does not allow to customize scrap consumer for individual builds. This is caused by the fact, that some errors can happen even before any build were created.
-# Some examples
+## Some examples
