@@ -135,7 +135,9 @@ and build with ID=2 - to STDERR.
 AssemblingConveyor<Integer, UserBuilderEvents, User> c = new AssemblingConveyor<>();
 ...
 c.resultConsumer().first(LogResult.stdOut(c)).set();
-c.setReadinessEvaluator(Conveyor.getTesterFor(c).accepted(UserBuilderEvents.SET_FIRST,UserBuilderEvents.SET_LAST,UserBuilderEvents.SET_YEAR));
+c.setReadinessEvaluator(Conveyor
+   .getTesterFor(c)
+   .accepted(UserBuilderEvents.SET_FIRST,UserBuilderEvents.SET_LAST,UserBuilderEvents.SET_YEAR));
 ...		
 c.part().id(1).label(UserBuilderEvents.SET_FIRST).value("A").place();
 c.part().id(2).label(UserBuilderEvents.SET_FIRST).value("A2").place();
