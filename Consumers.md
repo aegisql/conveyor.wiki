@@ -87,7 +87,9 @@ List<User> last = lastResults.getLast();
 * [FirstResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/FirstResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/FirstScraps.java) - Same as Last results, but keeps first N results or errors. 
 * [ResultCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultCounter.java)/[ScrapCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapCounter.java) - keeps a growing counter for results or errors. In combination with filters allows to collect statistics on events of certain types.
 ```java
-ResultCounter<String,User> timeoutCounter = ResultCounter.of(conveyor).filterStatus(status->status.equals(Status.TIMED_OUT)); 
+ResultCounter<String,User> timeoutCounter = ResultCounter
+   .of(conveyor)
+   .filterStatus(status->status.equals(Status.TIMED_OUT)); 
 conveyor.resultConsumer().andThen(timeoutCounter).set();
 ...
 long timeouts = timeoutCounter.get();
