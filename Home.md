@@ -999,9 +999,9 @@ When conveyor is stopped, it will throw the IllegalStateException on any attempt
 
 If you would like to let conveyor finish all jobs pending completion before stopping it, use method 
 ```java
-CompletableFuture<Boolean> completeAndStop();
+CompletableFuture<Boolean> stopFuture = conveyor.completeAndStop();
 ```
-Future will return when there are no more messages in the queue of unfinished builds in conveyor. In order to avoid blocking you should specify timeout for each build.
+Future will return when there are no more messages in the queue of unfinished builds in conveyor. In order to avoid blocking you should specify timeout for each build. All new builds will be rejected, however, builder will allow to pass messages for already created builds, with corresponding key.
 
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
