@@ -78,6 +78,12 @@ conveyor.resultConsumer().first(lastResult).set();
 User user = lastResult.getCurrent();
 ```
 * [LastResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/LastResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/LastScraps.java) - Same as last reference, but keeps last N results or errors in a circle collection, in order they happened.
+```java
+LastResults<String,User> lastResults = LastResults.of(conveyor,10); //keep 10 last results
+conveyor.resultConsumer().first(lastResults).set();
+...
+List<User> last = lastResults.getLast();
+```
 * [FirstResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/FirstResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/FirstScraps.java) - Same as Last results, but keeps first N results or errors. 
 * [ResultCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultCounter.java)/[ScrapCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapCounter.java) - keeps a growing counter for results or errors. In combination with filters allows to collect statistics on events of certain types.
 * [ResultQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultQueue.java)/[ScrapQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapQueue.java) - sends results of errors to a [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) Default is ConcurrentLinkedDeque, but user can chose from any implementation
