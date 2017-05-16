@@ -5,7 +5,7 @@ Table of Contents
       * [ResultConsumer](#resultconsumer)
       * [ScrapConsumer](#scrapconsumer)
       * [Default Methods](#default-methods)
-      * [Nonblocking Consumers](#nonblocking-consumers)
+      * [Nonblocking Consumers Collection](#nonblocking-consumers)
    * [Loaders](#loaders)
       * [ResultConsumerLoader](#resultconsumerloader)
       * [ScrapConsumerLoader](#scrapconsumerloader)
