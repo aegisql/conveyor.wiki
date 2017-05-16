@@ -64,5 +64,8 @@ The com.aegisql.conveyor.consumers package also contains number of nonblocking c
 * [PrintStreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/PrintStreamResult.java)/[PrintStreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/PrintStreamScrap.java) - Sends textual representation of the Product or error to a [PrintStream](https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html)
 
 # Loaders
+## ResultConsumerLoader
+
+## ScrapConsumerLoader
 
 # Some examples
