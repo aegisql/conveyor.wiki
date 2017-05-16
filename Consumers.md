@@ -129,3 +129,21 @@ Note that method set() returns a CompletableFuture, as any other building part l
 ## ScrapConsumerLoader
 Similar to the ResultConsumerLoader, but for now it implementation does not allow to customize scrap consumer for individual builds. This is caused by the fact, that some errors can happen even before any build were created.
 ## Some examples
+Build with ID=1 will be printed to STDOUT (Default result consumer)
+and build with ID=2 - to STDERR. 
+```java
+AssemblingConveyor<Integer, UserBuilderEvents, User> c = new AssemblingConveyor<>();
+...
+c.resultConsumer().first(LogResult.stdOut(c)).set();
+c.setReadinessEvaluator(Conveyor.getTesterFor(c).accepted(UserBuilderEvents.SET_FIRST,UserBuilderEvents.SET_LAST,UserBuilderEvents.SET_YEAR));
+...		
+c.part().id(1).label(UserBuilderEvents.SET_FIRST).value("A").place();
+c.part().id(2).label(UserBuilderEvents.SET_FIRST).value("A2").place();
+
+c.resultConsumer().foreach(k->k%2==0).first(LogResult.stdErr(c)).set();
+
+c.part().id(1).label(UserBuilderEvents.SET_LAST).value("B").place();
+c.part().id(2).label(UserBuilderEvents.SET_LAST).value("B2").place();
+c.part().id(1).label(UserBuilderEvents.SET_YEAR).value(2017).place();
+c.part().id(2).label(UserBuilderEvents.SET_YEAR).value(2007).place();
+```
