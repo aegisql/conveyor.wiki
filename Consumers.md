@@ -45,6 +45,11 @@ rc = rc.andThen(bin->{
 rc = rc.filterStatus(status->status.equals(Status.READY));
 ```
 
+**async** - these two methods allow to execute the consumer asynchronously. Either in default thread pool, or using Executors provided by a client explicitly. Please note, that pool's submit(...) methods returns immediately and Product Futures will return result as soon as the last Consumer in the chain is done. If async Consumer crash or stuck, this will not affect Futures produced by the conveyor. This is a powerful feature, but you need yo use it wisely.    
+```java
+rc = rc.async();
+```
+
 The com.aegisql.conveyor.consumers package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
 
 * [IgnoreResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/IgnoreResult.java)/[IgnoreScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/IgnoreScrap.java) - Does nothing with the result or scrap. It can be used when you synchronize with your product via product's Future, or as a placeholder for testing or debugging purposes.
