@@ -100,8 +100,32 @@ long timeouts = timeoutCounter.get();
 * [PrintStreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/PrintStreamResult.java)/[PrintStreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/PrintStreamScrap.java) - Sends textual representation of the Product or error to a [PrintStream](https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html)
 
 # Loaders
+Loaders allow to manipulate Result and Scrap consumers in a safe way. They immutable and have no side effects.
 ## ResultConsumerLoader
+You almost never should instantiate the ResultConsumerLoader directly, instead, you call the conveyor's method.
+```java
+ResultConsumerLoader<Integer,User> rcl = conveyor.resultConsumer();
+//OR
+ResultConsumerLoader<Integer,User> rcl = conveyor.resultConsumer(resultConsumer);
+
+```
+First method returns an instance which contains a reference to a current default result consumer. 
+The second - seeds the loader with provided result consumer.
+When you obtained and instance of the loader, you can call its methods to change result consumption behavior. The last method you call is set(). Only then final ResultConsumer is built and applied to the conveyor.
+
+* first(resultConsumer) - this method replaces current ResultConsumer in the loader. Usually called once.
+* andThen(resultConsumer) - links new result consumer to the current. Can be called as many time, as needed.
+* set() - This method, finally, applies Result consumer to the conveyor.
+
+Build-specific parameters
+ResultConsumerLoader has a unique feature - it can be separately customized and applied to a certain build or group of existing builds, identified by their keys.
+
+* id(key) - Tells the loader, that this result consumer must be applied to the build, instead of the default consumer.
+* foreach() - apply created result consumer to all existing builds
+* foreach(keyPredicate) - apply created result consumer to builds with keys that match the filter.
+
+Note that method set() returns a CompletableFuture, as any other building part loader. So, you can trace that ResultConsumer were assigned to the build, and can be sure that it will be applied when the build is ready.
 
 ## ScrapConsumerLoader
-
+Similar to the ResultConsumerLoader, but for now it implementation does not allow to customize scrap consumer for individual builds. This is caused by the fact, that some errors can happen even before any build were created.
 # Some examples
