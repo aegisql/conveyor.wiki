@@ -30,6 +30,21 @@ public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
 }
 ```
 
+**andThen** - andThen allows to build a chain of consumers.
+```java
+ResultConsumer<Integer, String> rc = bin->{
+	System.out.println("key="+bin.key);
+};
+rc = rc.andThen(bin->{
+	System.out.println("product="+bin.product);
+});
+```
+
+**Filters** - filters allow to apply some criteria to the consuming act. Consumption only happens when the Predicate, passed as a filter parameter, returns true. Most common filtering method filter(binPredicate) works with Product or Scrap bin container. Other filters work with certain bin fields, e.g. filterKey(keyPredicate) allows to filter objects by their keys.
+```java
+rc = rc.filterStatus(status->status.equals(Status.READY));
+```
+
 The com.aegisql.conveyor.consumers package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
 
 * [IgnoreResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/IgnoreResult.java)/[IgnoreScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/IgnoreScrap.java) - Does nothing with the result or scrap. It can be used when you synchronize with your product via product's Future, or as a placeholder for testing or debugging purposes.
