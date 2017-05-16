@@ -1,3 +1,11 @@
+Table of Contents
+=================
+
+   * [Consumers](#consumers)
+   * [Loaders](#loaders)
+      * [ResultConsumerLoader](#resultconsumerloader)
+      * [ScrapConsumerLoader](#scrapconsumerloader)
+   * [Some examples](#some-examples)
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
 
