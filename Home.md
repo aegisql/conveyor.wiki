@@ -12,8 +12,9 @@
     * [Builder Supplier](#builder-supplier)
     * [Labels](#labels)
     * [Readiness Evaluation](#readiness-evaluation)
-    * [Result Consumer](#result-consumer)
-    * [Scrap Consumer](#scrap-consumer)
+    * [Consumers](#consumers)
+        * [Result Consumer](#result-consumer)
+        * [Scrap Consumer](#scrap-consumer)
     * [Time control](#time-control)
     * [Sending Data](#sending-data)
 * [Some use cases](#some-use-cases)
@@ -64,7 +65,7 @@ Conveyor requires Java 8 or higher.
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
-<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Singl Thread Builder">
+<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Single Thread  Builder">
 
 It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrived, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard. If you decide to re-use the builder, then it technically becomes a [Factory](https://en.wikipedia.org/wiki/Factory_(object-oriented_programming))
 
@@ -416,7 +417,9 @@ or
 implements ..., TestingState, ...
 ```
 The difference between 
-[Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
+[Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator.
+### Consumers
+You can read more about Result and Scrap consumers in detailed article: https://github.com/aegisql/conveyor/wiki/Consumers Below is a brief illustration of the Consumer ideas.
 ### Result Consumer
 **4 - Tell the conveyor what to do with the result**
 Just provide a ResultConsumer<OUT>
@@ -435,7 +438,7 @@ conveyor.scrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
 }).set();
 ```
-It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log. You can read more about Result and Scrap consumers https://github.com/aegisql/conveyor/wiki/Consumers
+It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log.
 ### Time control
 **6 - Control data expiration**
 
