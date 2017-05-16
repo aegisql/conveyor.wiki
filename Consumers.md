@@ -86,6 +86,12 @@ List<User> last = lastResults.getLast();
 ```
 * [FirstResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/FirstResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/FirstScraps.java) - Same as Last results, but keeps first N results or errors. 
 * [ResultCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultCounter.java)/[ScrapCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapCounter.java) - keeps a growing counter for results or errors. In combination with filters allows to collect statistics on events of certain types.
+```java
+ResultCounter<String,User> timeoutCounter = ResultCounter.of(conveyor).filterStatus(status->status.equals(Status.TIMED_OUT)); 
+conveyor.resultConsumer().andThen(timeoutCounter).set();
+...
+long timeouts = timeoutCounter.get();
+```
 * [ResultQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultQueue.java)/[ScrapQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapQueue.java) - sends results of errors to a [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) Default is ConcurrentLinkedDeque, but user can chose from any implementation
 * [ResultMap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultMap.java)/[ScrapMap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapMap.java) - Save results or errors in a [Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) ResultMap keeps Products by Key. ScrapMap keeps a list of events for every key. Each key can have multiple Scraps, and usually only one product. 
 * [StreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/StreamResult.java)/[StreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/StreamScrap.java) - Sends Product or Error to a binary object to [ObjectOutputStream](https://docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html). Objects must be serializable. 
