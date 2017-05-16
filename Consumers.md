@@ -4,6 +4,7 @@ Table of Contents
    * [Consumers](#consumers)
       * [ResultConsumer](#resultconsumer)
       * [ScrapConsumer](#scrapconsumer)
+      * [Default Methods](#default-methods)
    * [Loaders](#loaders)
       * [ResultConsumerLoader](#resultconsumerloader)
       * [ScrapConsumerLoader](#scrapconsumerloader)
@@ -11,7 +12,7 @@ Table of Contents
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
 
-## [ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java)
+### [ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java)
 ```java
 @FunctionalInterface
 public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
@@ -24,7 +25,7 @@ public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
 	default ResultConsumer<K,V> async()
 }
 ```
-## [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
+### [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
 ```java
 @FunctionalInterface
 public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
@@ -39,7 +40,7 @@ public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
 	default ScrapConsumer<K,V> async()
 }
 ```
-
+### Default Methods
 **andThen** - andThen allows to build a chain of consumers.
 ```java
 ResultConsumer<Integer, String> rc = bin->{
