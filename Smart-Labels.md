@@ -5,9 +5,12 @@ In most cases you will have a limited number of distinct messages, so you can ma
 This is how you can do it using static fields
 ```java
 public class UserBuilderStep {
-   public final static SmartLabel<UserBuilder> SET_FIRST = SmartLabel.of("SET_FIRST",UserBuilder::setFirst);
-   public final static SmartLabel<UserBuilder> SET_LAST = SmartLabel.of("SET_LAST",UserBuilder::setLast);
-   public final static SmartLabel<UserBuilder> SET_YEAR = SmartLabel.of("SET_YEAR",UserBuilder:: setYearOfBirth);
+   public final static SmartLabel<UserBuilder> SET_FIRST 
+      = SmartLabel.of("SET_FIRST",UserBuilder::setFirst);
+   public final static SmartLabel<UserBuilder> SET_LAST 
+      = SmartLabel.of("SET_LAST",UserBuilder::setLast);
+   public final static SmartLabel<UserBuilder> SET_YEAR 
+      = SmartLabel.of("SET_YEAR",UserBuilder:: setYearOfBirth);
 }
 ```
 This is how you can use Java enums to store static immutable SmartLabels - better way to implement the multileton pattern in Java;
