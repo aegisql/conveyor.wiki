@@ -186,6 +186,8 @@ Conveyor<Integer, String, MyProduct> conveyor =
 ```
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.
 
+Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct, when to build it, and what to do with the result.
+
 ### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
 Basic method which is used to send all types of messages is
 ```java
@@ -221,13 +223,10 @@ Returning true means cart has been accepted, false or exception - rejected. Chec
  * getFuture can be called multiple times from different threads. Each time new future will be created
  * but at the end all won them will get their completion or other appropriate status.
  */
-	public FutureLoader<K, OUT> future();
+public FutureLoader<K, OUT> future();
 ```
 
 CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
-
-
-Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct.
 
 ### Builder Supplier
 **1 - Tell the conveyor how to build the Builder.**
