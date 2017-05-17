@@ -567,7 +567,14 @@ Above we described how you set the Builder Supplier. If Builder Supplier is avai
 
 You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
 
-CreatingCart is wrapped into the createBuild and createBuildFuture methods
+CreatingCart is sent when you call methods create or createFuture of the BuildLoader
+```java
+CompletableFuture<Boolean> createFuture = 
+    conveyor.build().id(1).supplier(UserBuilder::new).create();
+//OR
+CompletableFuture<User> productFuture = 
+    conveyor.build().id("1").supplier(UserBuilder::new).createFuture();
+```
 
 **7.2 - Commands**
 
@@ -582,14 +589,32 @@ The following commands are available:
 * timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
 * create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version
 * check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version
+```java
+conveyor.command().id(1).cancel();
+```
 
 **7.3 - Future Cart**
-* Used by the future()...get() method.
-* Carries CompletableFuture of the Product
+Get Product future for already running build. Be careful, as any other message it can create new build if you have specified the default supplier.
+```java
+CompletableFuture<User> uf1 = conveyor.future().id("1").get();
+```
 
-**7.4 - Multi Key Cart**
-* Used by the MultiKey loader
-* Key is always null in the MultiKey cart
+**7.4 - Multi Key values**
+Part and Command loaders provide some multi-key operations. It means, that data you sent to the conveyor can be applied to multiple builds. Instead of using the id() method of loaders you should use foreach() or foreach(predicate). Method without parameter will apply data to all active builds, the second one will apply data to builds with IDs matching the provided filtering predicate. 
+```java
+conveyor.part().foreach().label(MIN_BID).value(100.00).place();
+//OR for all keys > 1000000
+conveyor.part().foreach( k -> k > 1000000 ).label(MIN_BID).value(100.00).place();
+```
+
+**7.5 - Static values**
+Some values can be treated as constant values, same for all build on a long time intervals, e.g. until they changed in global configuration of your app. In this case, you can keep values for such labels statically. It means, they will be stored on the conveyor level and will be applied to all new builds when they created. But, you still can send normal messages with corresponding labels, if you need to override static defaults.
+```java
+conveyor.staticPart().label(MAX_BID).value(10000.00).place();
+
+\\Then later
+conveyor.part().id("VIP_USER").label(MAX_BID).value(20000.00).place();
+```
 
 ## Some use cases
 
