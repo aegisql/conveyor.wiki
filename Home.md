@@ -162,6 +162,10 @@ The AssemblingConveyor constructor asks you to define three generic types.
 * Class that will be used to label building parts
 * Class of the Product
 
+For the Build IDs or keys you can use any type you find appropriate. It can be a numeric type, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
+
+Labels also can be of any type. Since number of different building parts is usually limited, it is convenient to use enum's or final static fields.
+
 As soon as you know the answers you can create an instance of the conveyor.
 
 Example. 
@@ -180,7 +184,7 @@ You also can pass to the constructor a Supplier for alternative inner Queue impl
 AssemblingConveyor<Integer, String, MyProduct> conveyor = 
    new AssemblingConveyor<>( () -> new ArrayBlockingQueue(100) );
 ```
-Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.  
+Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.
 
 ### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
 Basic method which is used to send all types of messages is
@@ -206,10 +210,6 @@ public BuilderLoader<K, OUT, Boolean> build();
 
 Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
 you can use a loader instead. Loaders have right enough functionality to serve common user needs.
-
-For the keys you can use any type you find appropriate. It can be a numeric type, as in example above, it can be a String, Session ID, UUID, or your own Class. In this case it must follow recommendations for Java [HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html) keys. i.e. has implemented _equals_ and _hashCode_ methods.
-
-Labels also can be of any type. Since number of different building parts is usually limited, it is convenient to use enum's or final static fields.
 
 Note return type of the place/create methods of Loaders - [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html). CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
 Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
