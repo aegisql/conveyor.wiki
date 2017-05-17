@@ -16,7 +16,7 @@
         * [Scrap Consumer](#scrap-consumer)
     * [Time control](#time-control)
     * [Sending Data](#sending-data)
-        * [The Conveyor interface](#the-conveyor-interface)
+        * [Data Loaders](#data-loaders)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -478,7 +478,9 @@ Possible use cases for expandable TTL: Cache, where inactive factories removed, 
 
 ### Sending Data
 **7 - Start sending data to the conveyor**
-### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
+### Data Loaders 
+The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface has several methods to send data to the conveyor:
+
 Basic method which is used to send all types of messages is
 ```java
 public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
@@ -499,7 +501,6 @@ public CommandLoader<K, OUT> command();
 //This allows ultimately customize builder initialization at any moment.
 public BuilderLoader<K, OUT, Boolean> build();
 ```
-
 Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
 you can use a loader instead. Loaders have right enough functionality to serve common user needs.
 
@@ -516,6 +517,8 @@ Returning true means cart has been accepted, false or exception - rejected. Chec
 public FutureLoader<K, OUT> future();
 ```
 CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
+
+***
 
 So, to send data to the conveyor you need at least three things. 
 * Key to identify the unique build
