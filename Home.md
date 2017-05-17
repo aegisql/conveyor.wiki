@@ -182,7 +182,7 @@ AssemblingConveyor<Integer, String, MyProduct> conveyor =
 ```
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.  
 
-### The Conveyor interface
+### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
 Basic method which is used to send all types of messages is
 ```java
 	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
