@@ -600,7 +600,7 @@ If readiness evaluation algorithm always return true
 ```java
 (state,builder) -> true;
 ```
-then the builder will produce results after processing first Cart with data. This is can be useful in some cases. For example, input can be a very bulky and complex XML document, but it actually contains all necessary data to build the Product. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make this task easier. Second use case - competitive algorithms or services. The faster win. For the second case you should use CreatingCart to initialize the builder and do not set the Builder Supplier in Conveyor. In this case, only first message will be processed, an the second will be sent to the Scrap consumer.
+then the builder will produce results after processing first Cart with data. It can be useful in some cases. For example, input can be a very bulky and complex structured document, like XML or JSON, but it actually contains all necessary data to build the Product. Second use case - competitive algorithms or services. The faster wins. For the second case you should use CreatingCart to initialize the builder and do not set the Builder Supplier in the Conveyor. This will guarantee that only first message will be processed, an the second will be sent to the Scrap consumer. The [Scalar](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/utils/scalar) package helps to make those tasks easier.
 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder4.png" alt="Scalar" height="70%" width="70%">
 
