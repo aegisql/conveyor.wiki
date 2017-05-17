@@ -185,23 +185,23 @@ Example above creates conveyor with a Queue which capacity is limited by only 10
 ### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
 Basic method which is used to send all types of messages is
 ```java
-	public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
+public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 ```
-Cart<K,V,L> is a wrapper that holds together key, label, value and expiration time for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+[Cart<K,V,L>](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
 
 More convenient way to send messages to conveyors provided by Loaders. 
 ```java
-	public <X> PartLoader<K, L, X, OUT, Boolean> part();
+public <X> PartLoader<K, L, X, OUT, Boolean> part();
 
 //add management command bypassing main input queue
-	public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
-	public CommandLoader<K, OUT> command();
+public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
+public CommandLoader<K, OUT> command();
 
 //createBuild interfaces create instances of builder, but do not apply any data to it.
 //Instead, it takes as a parameter a supplier for the builder. If this supplier is present
 //it will be used instead of default supplier.
 //This allows ultimately customize builder initialization at any moment.
-	public BuilderLoader<K, OUT, Boolean> build();
+public BuilderLoader<K, OUT, Boolean> build();
 ```
 
 Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
