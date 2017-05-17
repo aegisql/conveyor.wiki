@@ -177,11 +177,11 @@ Example.
 With this in mind you can create an instance of the AssemblingConveyor:
 
 ```java
-AssemblingConveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
+Conveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 You also can pass to the constructor a Supplier for alternative inner Queue implementation.
 ```java
-AssemblingConveyor<Integer, String, MyProduct> conveyor = 
+Conveyor<Integer, String, MyProduct> conveyor = 
    new AssemblingConveyor<>( () -> new ArrayBlockingQueue(100) );
 ```
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.
