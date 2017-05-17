@@ -189,7 +189,7 @@ public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 ```
 [Cart<K,V,L>](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
 
-More convenient way to send messages to conveyors provided by Loaders. 
+More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
 ```java
 public <X> PartLoader<K, L, X, OUT, Boolean> part();
 
