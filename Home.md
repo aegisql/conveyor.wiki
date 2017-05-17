@@ -8,7 +8,6 @@
 * [Check List](#check-list)
 * [Conveyor Configuration](#conveyor-configuration)
     * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
-    * [The Conveyor interface](#the-conveyor-interface)
     * [Builder Supplier](#builder-supplier)
     * [Labels](#labels)
     * [Readiness Evaluation](#readiness-evaluation)
@@ -17,6 +16,7 @@
         * [Scrap Consumer](#scrap-consumer)
     * [Time control](#time-control)
     * [Sending Data](#sending-data)
+        * [The Conveyor interface](#the-conveyor-interface)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -187,46 +187,6 @@ Conveyor<Integer, String, MyProduct> conveyor =
 Example above creates conveyor with a Queue which capacity is limited by only 100 elements. You can chose from any Queue implementation, which you think is appropriate for your task. Default queue is ConcurrentLinkedQueue.
 
 Assembling conveyor is now created, however, it is not very useful at this point, because it is not configured. You have to tell it how exactly you going to build the MyProduct, when to build it, and what to do with the result.
-
-### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
-Basic method which is used to send all types of messages is
-```java
-public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
-```
-[Cart<K,V,L>](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
-
-More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
-```java
-public <X> PartLoader<K, L, X, OUT, Boolean> part();
-
-//add management command bypassing main input queue
-public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
-public CommandLoader<K, OUT> command();
-
-//createBuild interfaces create instances of builder, but do not apply any data to it.
-//Instead, it takes as a parameter a supplier for the builder. If this supplier is present
-//it will be used instead of default supplier.
-//This allows ultimately customize builder initialization at any moment.
-public BuilderLoader<K, OUT, Boolean> build();
-```
-
-Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
-you can use a loader instead. Loaders have right enough functionality to serve common user needs.
-
-Note return type of the place/create methods of Loaders - [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html). CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
-Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
-
-```java
-/**
- * Creates a CompletableFuture for the OUT product and sends to the Conveyor using standard Cart message
- * When processed, Building site will register the Future in its future collection.
- * getFuture can be called multiple times from different threads. Each time new future will be created
- * but at the end all won them will get their completion or other appropriate status.
- */
-public FutureLoader<K, OUT> future();
-```
-
-CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
 
 ### Builder Supplier
 **1 - Tell the conveyor how to build the Builder.**
@@ -518,6 +478,44 @@ Possible use cases for expandable TTL: Cache, where inactive factories removed, 
 
 ### Sending Data
 **7 - Start sending data to the conveyor**
+### The [Conveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Conveyor.java) interface
+Basic method which is used to send all types of messages is
+```java
+public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
+```
+[Cart<K,V,L>](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+
+More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
+```java
+public <X> PartLoader<K, L, X, OUT, Boolean> part();
+
+//add management command bypassing main input queue
+public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
+public CommandLoader<K, OUT> command();
+
+//createBuild interfaces create instances of builder, but do not apply any data to it.
+//Instead, it takes as a parameter a supplier for the builder. If this supplier is present
+//it will be used instead of default supplier.
+//This allows ultimately customize builder initialization at any moment.
+public BuilderLoader<K, OUT, Boolean> build();
+```
+
+Loaders are immutable and safe to use. If you need to hide the conveyor instance from the client software,
+you can use a loader instead. Loaders have right enough functionality to serve common user needs.
+
+Note return type of the place/create methods of Loaders - [CompletableFuture&lt;Boolean&gt;](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html). CompletableFuture allows to trace message until it is accepted by the builder, or rejected by any reason.
+Returning true means cart has been accepted, false or exception - rejected. Check Java documentation for details. CompletableFuture is extremely powerful tool to build asynchronous application, and now it is available for Conveyor developers! Warning: do not over-use this mechanism. Checking future for every cart will, in fact, destroy all benefits of multi-threading. 
+
+```java
+/**
+ * Creates a CompletableFuture for the OUT product and sends to the Conveyor using standard Cart message
+ * When processed, Building site will register the Future in its future collection.
+ * getFuture can be called multiple times from different threads. Each time new future will be created
+ * but at the end all won them will get their completion or other appropriate status.
+ */
+public FutureLoader<K, OUT> future();
+```
+CompletableFuture<OUT>, as expected, provides synchronized access to the final product. 
 
 So, to send data to the conveyor you need at least three things. 
 * Key to identify the unique build
