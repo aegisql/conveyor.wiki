@@ -580,8 +580,9 @@ CompletableFuture<User> productFuture =
 
 In some cases you can decide to bypass the main input queue. Conveyor interface provides a method
 ```java
-public boolean addCommand(Cart<K,?,Command> cart);
+public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
 ```
+Again, you do not have to use the GeneralCommand (Which is a Cart itself), there is a CommandLoader that should be used instead.
 
 The following commands are available:
 * cancel -Immediately remove existing builder and drain unfinished data.
