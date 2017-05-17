@@ -11,6 +11,7 @@
     * [Builder Supplier](#builder-supplier)
     * [Labels](#labels)
     * [Readiness Evaluation](#readiness-evaluation)
+    * [Futures](#futures)
     * [Consumers](#consumers)
         * [Result Consumer](#result-consumer)
         * [Scrap Consumer](#scrap-consumer)
@@ -377,6 +378,8 @@ implements ..., TestingState, ...
 ```
 The difference between 
 [Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator.
+### Futures
+Conveyor provides you access to futures of every step of your build life span, starting from build creation, delivering of every piece of data, and finally, to the Product itself.
 ### Consumers
 You can read more about Result and Scrap consumers in detailed article: https://github.com/aegisql/conveyor/wiki/Consumers Below is a brief illustration of the Consumer ideas.
 ### Result Consumer
