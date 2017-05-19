@@ -50,14 +50,22 @@ public interface Conveyor<K, L, OUT> {
 ### BuilderLoader
 [BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### FutureLoader
 [FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### CommandLoader
 [CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### ResultConsumerLoader
 [ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### ScrapConsumerLoader
 [ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
