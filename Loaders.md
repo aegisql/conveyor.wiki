@@ -48,12 +48,16 @@ public interface Conveyor<K, L, OUT> {
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
 
 ### BuilderLoader
-[BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java)
+[BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
+* **id(K id)** - Sets ID for the buildю
 ### FutureLoader
-[FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java)
+[FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java) - It's API includes methods:
+* **id(K id)** - Sets ID for the buildю
 ### CommandLoader
-[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java)
+[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - It's API includes methods:
+* **id(K id)** - Sets ID for the buildю
 ### ResultConsumerLoader
-[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java)
+[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
+* **id(K id)** - Sets ID for the buildю
 ### ScrapConsumerLoader
-[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java)
+[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
