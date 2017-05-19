@@ -36,8 +36,8 @@ public interface Conveyor<K, L, OUT> {
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
 * **label(L l)** - Sets label.
 * **value(X v)** - Sets value of the part.
-* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
 
 ### StaticPartLoader
@@ -50,13 +50,13 @@ public interface Conveyor<K, L, OUT> {
 ### BuilderLoader
 [BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
-* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### FutureLoader
 [FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
-* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### CommandLoader
 [CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
@@ -65,7 +65,7 @@ public interface Conveyor<K, L, OUT> {
 ### ResultConsumerLoader
 [ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
-* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### ScrapConsumerLoader
 [ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
