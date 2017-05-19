@@ -21,8 +21,8 @@ public interface Conveyor<K, L, OUT> {
 ### PartLoader
 [PartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/PartLoader.java) is the main vehicle that sends data to conveyors. It's API includes methods:
 * **id(K id)** - Sets ID for the build. Call if the **id** method cancels any predicates set by **foreach** methods
-* **foreach()** - Tells conveyor to apply values to all active builds. Call if the **foreach** method removes value of key set by the **id** call
-* **foreach(Predicate<K> f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call if the **foreach** method removes value of key set by the **id** call
+* **foreach()** - Tells conveyor to apply values to all active builds. Call of the **foreach** method removes value of key set by the **id** call
+* **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
 * **label(L l)** - Sets label.
 * **value(X v)** - Sets value of the part.
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
