@@ -62,7 +62,7 @@ rc = rc.filterStatus(status->status.equals(Status.READY));
 rc = rc.async();
 ```
 ### Nonblocking Consumers
-The com.aegisql.conveyor.consumers package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
+The [com.aegisql.conveyor.consumers](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/consumers) package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
 
 * [IgnoreResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/IgnoreResult.java)/[IgnoreScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/IgnoreScrap.java) - Does nothing with the result or scrap. It can be used when you synchronize with your product via product's Future, or as a placeholder for testing or debugging purposes.
 * [LogResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/result/LogResult.java)/[LogScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/consumers/scrap/LogScrap.java) - simple logger for the result. It relies on the toString method of Product and Scrap bins, thus, on implementation of the toString() method you providing with your Product class or with its building parts. You can chose among available logging levels. Default logger writes to the com.aegisql.conveyor.Conveyor log, but you can chose your own logger. 
