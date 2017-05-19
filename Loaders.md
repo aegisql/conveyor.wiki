@@ -27,3 +27,11 @@ public interface Conveyor<K, L, OUT> {
 * **value(X v)** - Sets value of the part.
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
+
+### StaticPartLoader
+[StaticPartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. It's API includes methods:
+* **label(L l)** - Sets label.
+* **value(X v)** - Sets value of the part.
+* **delete()** - Tells the conveyor to delete static value with specified label
+* **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
