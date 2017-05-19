@@ -1,14 +1,13 @@
 Table of Contents
 =================
-
-   * [Loaders](#loaders)
-         * [PartLoader](#partloader)
-         * [StaticPartLoader](#staticpartloader)
-         * [BuilderLoader](#builderloader)
-         * [FutureLoader](#futureloader)
-         * [CommandLoader](#commandloader)
-         * [ResultConsumerLoader](#resultconsumerloader)
-         * [ScrapConsumerLoader](#scrapconsumerloader)
+* [Loaders](#loaders)
+     * [PartLoader](#partloader)
+     * [StaticPartLoader](#staticpartloader)
+     * [BuilderLoader](#builderloader)
+     * [FutureLoader](#futureloader)
+     * [CommandLoader](#commandloader)
+     * [ResultConsumerLoader](#resultconsumerloader)
+     * [ScrapConsumerLoader](#scrapconsumerloader)
 
 # Loaders
 
