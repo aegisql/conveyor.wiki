@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+   * [Loaders](#loaders)
+         * [PartLoader](#partloader)
+         * [StaticPartLoader](#staticpartloader)
+         * [BuilderLoader](#builderloader)
+         * [FutureLoader](#futureloader)
+         * [CommandLoader](#commandloader)
+         * [ResultConsumerLoader](#resultconsumerloader)
+         * [ScrapConsumerLoader](#scrapconsumerloader)
+
 # Loaders
 
 Loaders is a collection of [immutable](https://en.wikipedia.org/wiki/Immutable_object#Java) classes that help to create and load different types of Carts. Immutability of loaders guarantees absence of side effects.
