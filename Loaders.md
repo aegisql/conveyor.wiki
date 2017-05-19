@@ -35,3 +35,14 @@ public interface Conveyor<K, L, OUT> {
 * **value(X v)** - Sets value of the part.
 * **delete()** - Tells the conveyor to delete static value with specified label
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
+
+### BuilderLoader
+[BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java)
+### FutureLoader
+[FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java)
+### CommandLoader
+[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java)
+### ResultConsumerLoader
+[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java)
+### ScrapConsumerLoader
+[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java)
