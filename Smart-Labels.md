@@ -38,5 +38,9 @@ conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
 Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
 
 ## Smart Label functional interface
-[SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java) is a Functional interface, extending Java's Supplier. It has some additional default methods, that makes creation of Smart labels extremely flexible, powerful and easy. 
-
+[SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java) is a Functional interface, extending Java's Supplier. It has some additional default methods, that makes creation of Smart labels extremely flexible, powerful and easy. Default methods API:
+* **identity()** - returns same instance.
+* **labelName(String name)** - assigns visible name for the label, by re-defining its toString method.  
+* **intercept(Class<T> clas, <Interceptor> interceptor)** - family of methods. Conveyor allows to send any values, however, in most cases, Builder's consumers will be implemented as methods with certain signature. And if you send Integer value to a method that expects String, you will have a ClassCastException. Intercepting allows to combine several different data consumers under one label.
+* **andThen(<After> after)** - family of methods. Allows to add some action after 
+* **before(<Before> before)** - family of methods. Allows to add some action before
