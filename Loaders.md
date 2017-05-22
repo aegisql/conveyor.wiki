@@ -75,7 +75,7 @@ public interface Conveyor<K, L, OUT> {
 * **check()** - Future returns true, if build is running, otherwise returns false.
 * **create** - Sends command to create new Build, using default or provided supplier.
 ### ResultConsumerLoader
-[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
+[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - Sets Result Consumer for conveyor, individual builds or family of builds. It's API includes methods:
 * **id(K id)** - Sets ID for the build.
 * **foreach()** - Tells conveyor to apply ResultConsumer to all active builds. Call of the **foreach** method removes value of key set by the **id** call
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply ResultConsumer to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
@@ -86,4 +86,7 @@ public interface Conveyor<K, L, OUT> {
 * **set()** - If neither **id**, nor **foreach** methods were called, sets new default ResultConsumer for the conveyor. If **id** method were called, sets new ResultConsumer for the Build. If **foreach** methods were called, sets ResultConsumer for all Builds with ids matching the filter.
  
 ### ScrapConsumerLoader
-[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
+[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - Sets scrap consumer for the conveyor. It's API includes methods:
+* **first(ScrapConsumer <K,?> consumer)** - When created with the scrapConsumer() method, ScrapConsumerLoader is seeded with current value of the ScrapConsumer. This method replaces the head in the consumers chain.
+* **andThen(ScrapConsumer <K,?> consumer)** - links new ScrapConsumer to the chain of consumers.
+* **set()** - Sets new default ScrapConsumer for the conveyor.
