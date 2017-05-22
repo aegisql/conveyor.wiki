@@ -79,8 +79,11 @@ public interface Conveyor<K, L, OUT> {
 * **id(K id)** - Sets ID for the build.
 * **foreach()** - Tells conveyor to apply ResultConsumer to all active builds. Call of the **foreach** method removes value of key set by the **id** call
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply ResultConsumer to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
-
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **first(ResultConsumer <K,OUT> consumer)** - When created with the resultConsumer() method, ResultConsumerLoader is seeded with current value of the ResultConsumer. This method replaces the head in the consumers chain.
+* **andThen(ResultConsumer <K,OUT> consumer)** - links new ResultConsumer to the chain of consumers.
+* **set()** - If neither **id**, nor **foreach** methods were called, sets new default ResultConsumer for the conveyor. If **id** method were called, sets new ResultConsumer for the Build. If **foreach** methods were called, sets ResultConsumer for all Builds with ids matching the filter.
+ 
 ### ScrapConsumerLoader
 [ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
