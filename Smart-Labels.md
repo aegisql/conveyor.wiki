@@ -1,4 +1,4 @@
-# Creating Smart Labels
+## Creating Smart Labels
 
 In most cases you will have a limited number of distinct messages, so you can make your label constants.
 
@@ -36,3 +36,7 @@ conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
 ```
 
 Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
+
+## Smart Label functional interface
+[SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/SmartLabel.java) is a Functional interface, extending Java's Supplier. It has some additional default methods, that makes creation of Smart labels extremely flexible, powerful and easy. 
+
