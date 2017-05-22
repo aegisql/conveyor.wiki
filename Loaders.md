@@ -90,3 +90,5 @@ public interface Conveyor<K, L, OUT> {
 * **first(ScrapConsumer <K,?> consumer)** - When created with the scrapConsumer() method, ScrapConsumerLoader is seeded with current value of the ScrapConsumer. This method replaces the head in the consumers chain.
 * **andThen(ScrapConsumer <K,?> consumer)** - links new ScrapConsumer to the chain of consumers.
 * **set()** - Sets new default ScrapConsumer for the conveyor.
+
+Detailed information about Consumers can be found in this [article](https://github.com/aegisql/conveyor/wiki/Consumers).
