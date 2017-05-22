@@ -1,4 +1,4 @@
-## Creating Smart Labels
+## Quick start: Creating Smart Labels
 
 In most cases you will have a limited number of distinct messages, so you can make your label constants.
 
