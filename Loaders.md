@@ -36,12 +36,12 @@ public interface Conveyor<K, L, OUT> {
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
 * **label(L l)** - Sets label.
 * **value(X v)** - Sets value of the part.
-* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
 
 ### StaticPartLoader
-[StaticPartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. It's API includes methods:
+[StaticPartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. Note that static parts have no expiration time. If you would like to delete static value, you should call the delete() method explicitly. The API includes methods:
 * **label(L l)** - Sets label.
 * **value(X v)** - Sets value of the part.
 * **delete()** - Tells the conveyor to delete static value with specified label
@@ -51,8 +51,8 @@ public interface Conveyor<K, L, OUT> {
 [BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the build.
 * **supplier(BuilderSupplier&lt;OUT&gt; v)** - Supplier that will be used to create an instance of the Builder. If missing, default supplier will be used.
-* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **create()** - sends the message to create the build. Returns Future of the message.
 * **createFuture()** - sends the message to create the build. Returns Future of the Product. 
 
@@ -76,8 +76,11 @@ public interface Conveyor<K, L, OUT> {
 * **create** - Sends command to create new Build, using default or provided supplier.
 ### ResultConsumerLoader
 [ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
-* **id(K id)** - Sets ID for the buildю
-* **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
-* **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **id(K id)** - Sets ID for the build.
+* **foreach()** - Tells conveyor to apply ResultConsumer to all active builds. Call of the **foreach** method removes value of key set by the **id** call
+* **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply ResultConsumer to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
+
+* **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
+* **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 ### ScrapConsumerLoader
 [ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - It's API includes methods:
