@@ -13,7 +13,7 @@ public class UserBuilderStep {
       = SmartLabel.of("SET_YEAR",UserBuilder:: setYearOfBirth);
 }
 ```
-You can use Java **enums** to store static immutable SmartLabels - better way to implement the multiton pattern in Java;
+You can use Java **enums** to store static immutable SmartLabels - better way to implement the [multiton](https://en.wikipedia.org/wiki/Multiton_pattern) pattern in Java;
 ```java
 public enum UserBuilderStep implements SmartLabel<UserBuilder> {
 	SET_FIRST(SmartLabel.of(UserBuilder::setFirst)),
