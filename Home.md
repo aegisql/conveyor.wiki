@@ -353,7 +353,7 @@ public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
 }
 ```
 
-We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable.
+We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable. More details about SmartLabel interface usage can be found in this [article](https://github.com/aegisql/conveyor/wiki/Smart-Labels)
 ### Readiness Evaluation
 **3 - Tell the conveyor when the product is ready to be built.**
 Each time a new portion of data arrives, the conveyor should decide if the Product ready to be built or the Builder should continue to wait. We have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product and false that it should keep waiting.
