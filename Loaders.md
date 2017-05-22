@@ -49,9 +49,13 @@ public interface Conveyor<K, L, OUT> {
 
 ### BuilderLoader
 [BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
-* **id(K id)** - Sets ID for the buildю
+* **id(K id)** - Sets ID for the build.
+* **supplier(BuilderSupplier&lt;OUT&gt; v)** - Supplier that will be used to create an instance of the Builder. If missing, default supplier will be used.
 * **expirationTime()** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl()** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **create()** - sends the message to create the build. Returns Future of the message.
+* **createFuture()** - sends the message to create the build. Returns Future of the Product. 
+
 ### FutureLoader
 [FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
