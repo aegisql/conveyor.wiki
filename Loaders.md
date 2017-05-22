@@ -63,10 +63,17 @@ public interface Conveyor<K, L, OUT> {
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **get()** - Returns Future of the Product. If conveyor has a default Builder Supplier, and build with provided ID does not exist, then the new build is created. If default Builder Supplier is absent, then future will be immediately completed with exception.
 ### CommandLoader
-[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - It's API includes methods:
-* **id(K id)** - Sets ID for the buildю
+[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - CommandLoader and MultiKeyCommandLoader send messaged to the command queue, which has higher priority and bypasses the main input queue for Building parts. It's API includes methods:
+* **id(K id)** - Sets ID for the build.
+* **foreach()** - Tells conveyor to apply command to all active builds. Call of the **foreach** method removes value of key set by the **id** call. Foreach methods cannot be applied to commands like create or check.
+* **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply command to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call. Foreach methods cannot be applied to commands like create or check.
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
+* **cancel()** - cancels the build. Canceled build is always treated as failed.
+* **timeout()** - same as cancel, but calls onTimeout method before completing the build. Depending on its result, build can be completed successfully, or fail.
+* **reschedule()** - sets new expiration time from parameters provided by the cart.
+* **check()** - Future returns true, if build is running, otherwise returns false.
+* **create** - Sends command to create new Build, using default or provided supplier.
 ### ResultConsumerLoader
 [ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
