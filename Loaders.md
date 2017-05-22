@@ -11,7 +11,7 @@ Table of Contents
 
 # Loaders
 
-Loaders is a collection of [immutable](https://en.wikipedia.org/wiki/Immutable_object#Java) classes that help to create and load different types of Carts. Immutability of loaders guarantees absence of side effects.
+Loaders is a collection of [immutable](https://en.wikipedia.org/wiki/Immutable_object#Java) classes that help to create and load different types of Carts. Immutability of loaders guarantees absence of side effects. Loaders also allows to hide conveyor instance from the client, providing just enough functionality for main conveyor tasks, which are, sending building parts wrapped into messages.
 
 [Loaders Code](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/loaders)
 
