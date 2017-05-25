@@ -126,8 +126,8 @@ If you use Maven - add this dependency:
 ```xml
 <dependency>
   <groupId>com.aegisql</groupId>
-  <artifactId>conveyor</artifactId>
-  <version>1.3.1</version>
+  <artifactId>conveyor-core</artifactId>
+  <version>1.3.2</version>
 </dependency>
 ```
 
