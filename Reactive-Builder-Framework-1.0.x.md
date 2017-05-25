@@ -67,7 +67,7 @@ If you use Maven - add this dependency:
 check for the latest release in the [Maven Repository](http://search.maven.org/#search%7Cga%7C1%7Ccom.aegisql.conveyor)
 or check out code from GitHub for the latest snapshot.
 
-Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
+Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java). It is easy to use, but before you can start using it you need to answer some questions.
 
 First set of questions is about generic types required by the AssemblingConveyor constructor.
 
@@ -214,7 +214,7 @@ Now we must tell the conveyor how to find right destinations for building parts.
 
 There are two methods for that. Both use Labels to bind data with corresponding Builders's API
 
-**First method** - Use simple descriptive labels, like Strings or simple enum's with speaking for themselves texts (setter method or field names work well) or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [LabeledValueConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). Expected parameters are - label, value, and an instance of Builder. 
+**First method** - Use simple descriptive labels, like Strings or simple enum's with speaking for themselves texts (setter method or field names work well) or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [LabeledValueConsumer](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). Expected parameters are - label, value, and an instance of Builder. 
 
 ```java
 AssemblingConveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
@@ -242,7 +242,7 @@ First method works well if you have small number of Building Parts or when numbe
 
 **Second method** - use Smart Labels.
 
-Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/SmartLabel.java) interface.
+Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
 ```java
 BiConsumer<B, Object> get();
 ```
@@ -309,7 +309,7 @@ conveyor.setReadinessEvaluator((state, builder) -> {
 	return state.previouslyAccepted == 3;
 });
 ```
-First parameter is [State](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/State.java). This class keeps some basic information about the build progress. Second parameter is builder and in this example it is not used at all. Use either or both of them to make a decision. In most case answer will be as simple as in example above. It means that State's counter received 3 building parts and that is exactly what we expect. 
+First parameter is [State](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/State.java). This class keeps some basic information about the build progress. Second parameter is builder and in this example it is not used at all. Use either or both of them to make a decision. In most case answer will be as simple as in example above. It means that State's counter received 3 building parts and that is exactly what we expect. 
 
 **Second method** - Implement readiness predicate as a part of the Builder code
 
@@ -322,7 +322,7 @@ or
 implements ..., TestingState, ...
 ```
 The difference between 
-[Testing](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
+[Testing](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/Testing.java) and [TestingState](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/TestingState.java) is that the second one provides access to the [State] (https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/State.java) parameter. This is it. Conveyor will automatically discover when Builder implements one of those interfaces and give it a priority over readiness evaluator set by conveyor.setReadinessEvaluator. 
 
 **4 - Tell the conveyor what to do with the result**
 Just provide a Consumer<OUT>
@@ -331,11 +331,11 @@ conveyor.setResultConsumer(result->{
     System.out.println(result.product);
 });
 ```
-result is an instance of [ProductBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination. Note that if Result Consumer takes a lot of time to process the Product, it will hold all other builds in the queue. If this happens, try to keep the Product consumer simple. Just put the Product in some balancing output queue and process data in some other place, using several parallel threads or services.
+result is an instance of [ProductBin](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/ProductBin.java) class. Which holds the Product itself, as well as its Key, remaining TTL and status. In this example we just print the result, but in your real application this will be the place where the Product meets its destination. Note that if Result Consumer takes a lot of time to process the Product, it will hold all other builds in the queue. If this happens, try to keep the Product consumer simple. Just put the Product in some balancing output queue and process data in some other place, using several parallel threads or services.
 
 **5 - Tell the conveyor what to do if something go's wrong**
 
-If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with those unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/ScrapBin.java) object with context explanation, and then a Scrap Consumer code will be called.
+If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with those unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with context explanation, and then a Scrap Consumer code will be called.
 ```java
 conveyor.setScrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
@@ -385,7 +385,7 @@ conveyor.setOnTimeoutAction((builder)->{
 When timeout happens, conveyor will call the OnTimeoutAction algorithm and immediately after that the Readiness Evaluator.
 If readiness evaluator return "true" - then the conveyor will build the Product and call the Product Consumer. Otherwise, builder will be evicted and send to the Scrap Consumer with TIME_OUT status. 
 
-**Second Method** - Implement the [Expireable](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/Expireable.java) interface in the Builder class. If builder implements the Expireable interface this has higher priority than timeout parameters you pass to the conveyor. You can also implement the [TimeoutAction](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/TimeoutAction.java) interface to make some last moment decisions. Usually in this case Builder should also implement the Test or TestState interface. There ais a small abstract class [CommonBuilder](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/utils/CommonBuilder.java) you can extend. It suggests a family of constructors, expiration logic and test method.
+**Second Method** - Implement the [Expireable](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/Expireable.java) interface in the Builder class. If builder implements the Expireable interface this has higher priority than timeout parameters you pass to the conveyor. You can also implement the [TimeoutAction](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/TimeoutAction.java) interface to make some last moment decisions. Usually in this case Builder should also implement the Test or TestState interface. There ais a small abstract class [CommonBuilder](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/CommonBuilder.java) you can extend. It suggests a family of constructors, expiration logic and test method.
 
 Note: Value returned by the getExpirationTime() method will be used only once, when the Builder is created and initialized. You cannot set or change it later. All those changes will have no effect on expiration schedule. If you need to re-schedule your build you should cancel the current one and create new build with new expiration time, based on data collected by the old build.
 
@@ -425,9 +425,9 @@ So, to send data to the conveyor you need at least three things.
 
 Additional and important parameter is expiration time. Expiration time can be defined as a timestamp in milliseconds of the certain moment in the future or a relative duration (TTL)
 
-Conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/Cart.java) interface.
+Conveyor accepts building parts wrapped into a container implementing [Cart](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/Cart.java) interface.
 
-Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/ShoppingCart.java)
+Framework provides several versions of the Cart. Most common is the [ShoppingCart](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/ShoppingCart.java)
 
 ```java
 //Creates unexpireable Cart
@@ -453,7 +453,7 @@ There are two special type of carts.
 
 Above we described how you set the Builder Supplier. If Builder Supplier is available then new Builder will be created each time conveyor detects a new key. You can chose to create new instance of builder without any building parts, before they actually start arriving.
 
-You can use the [CreatingCart](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
+You can use the [CreatingCart](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
 
 **7.2 - Commands**
 
@@ -463,10 +463,10 @@ public boolean addCommand(Cart<K,?,Command> cart);
 ```
 
 There are three commands
-* [CancelCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/command/CancelCommand.java) -Immediately remove existing builder and drain unfinished data.
-* [RescheduleCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/command/RescheduleCommand.java) - Changes expiration time for the key which is still in waiting state.
-* [TimeoutCommand](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
-* [CreateCommand] (https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
+* [CancelCommand](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/command/CancelCommand.java) -Immediately remove existing builder and drain unfinished data.
+* [RescheduleCommand](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/command/RescheduleCommand.java) - Changes expiration time for the key which is still in waiting state.
+* [TimeoutCommand](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/command/TimeoutCommand.java) - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
+* [CreateCommand] (https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/command/CreateCommand.java) -  same as CreatingCart, but bypassing the main input queue.
 
 ## Some use cases
 
@@ -584,7 +584,7 @@ If readiness algorithm always return false
 ```java
 (state,builder) -> false;
 ``` 
-then, builder can be evicted only by timeout (or never, if timeout not set). AssemblingConveyor does not provide any access to the builder, so, we have to extend its functionality. [CachingConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/utils/caching/CachingConveyor.java) instead of providing access to builder, which can compromise data integrity, provides access to the Supplier of the Product.
+then, builder can be evicted only by timeout (or never, if timeout not set). AssemblingConveyor does not provide any access to the builder, so, we have to extend its functionality. [CachingConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/caching/CachingConveyor.java) instead of providing access to builder, which can compromise data integrity, provides access to the Supplier of the Product.
 ```java
 public Supplier<? extends OUT> getProductSupplier(K key)
 ```
@@ -603,7 +603,7 @@ This is an interesting, previously unforeseen feature of the builder. Needs more
 Some notes: If you decide to use the Building Framework as a caching tool and keep hundreds of thousands or millions of records in it, you should pay more attention to the Key class. In addition to hashCode and equals it ought to implement the [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface - for better mapping. Java Strings and Integer types already implement the Comparable interface. If you use those classes as keys - you good. 
 
 ### Delay Line
-[DelayLineConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/utils/delay_line/DelayLineConveyor.java) Inserts programmable delay before result released. Can be useful for modeling data sources with different delay behavior. For example, allows to implement the [Sleep Sort](https://rosettacode.org/wiki/Sorting_algorithms/Sleep_sort) algorithm
+[DelayLineConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/delay_line/DelayLineConveyor.java) Inserts programmable delay before result released. Can be useful for modeling data sources with different delay behavior. For example, allows to implement the [Sleep Sort](https://rosettacode.org/wiki/Sorting_algorithms/Sleep_sort) algorithm
 
 ```java
 	List<Integer> res = new ArrayList<>();
@@ -633,7 +633,7 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 This example will order numbers incrementally in the result array list.
 
 ## Scaling performance
-[ParallelConveyor](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/utils/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
+[ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
 ParallelConveyor has three constructors. One with a single parameter - number of internal Assembling Conveyors
 ```java

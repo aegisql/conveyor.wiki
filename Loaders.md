@@ -30,7 +30,7 @@ public interface Conveyor<K, L, OUT> {
 }
 ```
 ### PartLoader
-[PartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/PartLoader.java) is the main vehicle that sends data to conveyors. It's API includes methods:
+[PartLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/PartLoader.java) is the main vehicle that sends data to conveyors. It's API includes methods:
 * **id(K id)** - Sets ID for the build. Call if the **id** method cancels any predicates set by **foreach** methods
 * **foreach()** - Tells conveyor to apply values to all active builds. Call of the **foreach** method removes value of key set by the **id** call
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
@@ -41,14 +41,14 @@ public interface Conveyor<K, L, OUT> {
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
 
 ### StaticPartLoader
-[StaticPartLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. Note that static parts have no expiration time. If you would like to delete static value, you should call the delete() method explicitly. The API includes methods:
+[StaticPartLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. Note that static parts have no expiration time. If you would like to delete static value, you should call the delete() method explicitly. The API includes methods:
 * **label(L l)** - Sets label.
 * **value(X v)** - Sets value of the part.
 * **delete()** - Tells the conveyor to delete static value with specified label
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
 
 ### BuilderLoader
-[BuilderLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/BuilderLoader.java) - It's API includes methods:
+[BuilderLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/BuilderLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the build.
 * **supplier(BuilderSupplier&lt;OUT&gt; v)** - Supplier that will be used to create an instance of the Builder. If missing, default supplier will be used.
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
@@ -57,13 +57,13 @@ public interface Conveyor<K, L, OUT> {
 * **createFuture()** - sends the message to create the build. Returns Future of the Product. 
 
 ### FutureLoader
-[FutureLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/FutureLoader.java) - It's API includes methods:
+[FutureLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/FutureLoader.java) - It's API includes methods:
 * **id(K id)** - Sets ID for the buildю
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **get()** - Returns Future of the Product. If conveyor has a default Builder Supplier, and build with provided ID does not exist, then the new build is created. If default Builder Supplier is absent, then future will be immediately completed with exception.
 ### CommandLoader
-[CommandLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/CommandLoader.java) - CommandLoader and MultiKeyCommandLoader send messaged to the command queue, which has higher priority and bypasses the main input queue for Building parts. It's API includes methods:
+[CommandLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/CommandLoader.java) - CommandLoader and MultiKeyCommandLoader send messaged to the command queue, which has higher priority and bypasses the main input queue for Building parts. It's API includes methods:
 * **id(K id)** - Sets ID for the build.
 * **foreach()** - Tells conveyor to apply command to all active builds. Call of the **foreach** method removes value of key set by the **id** call. Foreach methods cannot be applied to commands like create or check.
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply command to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call. Foreach methods cannot be applied to commands like create or check.
@@ -75,7 +75,7 @@ public interface Conveyor<K, L, OUT> {
 * **check()** - Future returns true, if build is running, otherwise returns false.
 * **create** - Sends command to create new Build, using default or provided supplier.
 ### ResultConsumerLoader
-[ResultConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/ResultConsumerLoader.java) - Sets Result Consumer for conveyor, individual builds or family of builds. It's API includes methods:
+[ResultConsumerLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/ResultConsumerLoader.java) - Sets Result Consumer for conveyor, individual builds or family of builds. It's API includes methods:
 * **id(K id)** - Sets ID for the build.
 * **foreach()** - Tells conveyor to apply ResultConsumer to all active builds. Call of the **foreach** method removes value of key set by the **id** call
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply ResultConsumer to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
@@ -86,7 +86,7 @@ public interface Conveyor<K, L, OUT> {
 * **set()** - If neither **id**, nor **foreach** methods were called, sets new default ResultConsumer for the conveyor. If **id** method were called, sets new ResultConsumer for the Build. If **foreach** methods were called, sets ResultConsumer for all Builds with ids matching the filter.
  
 ### ScrapConsumerLoader
-[ScrapConsumerLoader](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/loaders/ScrapConsumerLoader.java) - Sets scrap consumer for the conveyor. It's API includes methods:
+[ScrapConsumerLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/ScrapConsumerLoader.java) - Sets scrap consumer for the conveyor. It's API includes methods:
 * **first(ScrapConsumer <K,?> consumer)** - When created with the scrapConsumer() method, ScrapConsumerLoader is seeded with current value of the ScrapConsumer. This method replaces the head in the consumers chain.
 * **andThen(ScrapConsumer <K,?> consumer)** - links new ScrapConsumer to the chain of consumers.
 * **set()** - Sets new default ScrapConsumer for the conveyor.

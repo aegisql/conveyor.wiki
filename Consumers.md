@@ -13,7 +13,7 @@ Table of Contents
 # Consumers
 Conveyor Framework provides two extensions to standard Java8 [Consumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) functional interface
 
-### [ResultConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/ResultConsumer.java)
+### [ResultConsumer](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/ResultConsumer.java)
 ```java
 @FunctionalInterface
 public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
@@ -26,7 +26,7 @@ public interface ResultConsumer <K,V> extends Consumer<ProductBin<K,V>>{
 	default ResultConsumer<K,V> async()
 }
 ```
-### [ScrapConsumer](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/ScrapConsumer.java)
+### [ScrapConsumer](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapConsumer.java)
 ```java
 @FunctionalInterface
 public interface ScrapConsumer<K,V> extends Consumer<ScrapBin<K,V>> {
@@ -64,28 +64,28 @@ rc = rc.async();
 ### Nonblocking Consumers
 The [com.aegisql.conveyor.consumers](https://github.com/aegisql/conveyor/tree/master/src/main/java/com/aegisql/conveyor/consumers) package also contains number of nonblocking consumers that can be used as is, as an example, or as a part of customized solutions. Here is a list of available consumers:
 
-* [IgnoreResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/IgnoreResult.java)/[IgnoreScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/IgnoreScrap.java) - Does nothing with the result or scrap. It can be used when you synchronize with your product via product's Future, or as a placeholder for testing or debugging purposes.
-* [LogResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/LogResult.java)/[LogScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/LogScrap.java) - simple logger for the result. It relies on the toString method of Product and Scrap bins, thus, on implementation of the toString() method you providing with your Product class or with its building parts. You can chose among available logging levels. Default logger writes to the com.aegisql.conveyor.Conveyor log, but you can chose your own logger. 
+* [IgnoreResult](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/IgnoreResult.java)/[IgnoreScrap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/IgnoreScrap.java) - Does nothing with the result or scrap. It can be used when you synchronize with your product via product's Future, or as a placeholder for testing or debugging purposes.
+* [LogResult](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/LogResult.java)/[LogScrap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/LogScrap.java) - simple logger for the result. It relies on the toString method of Product and Scrap bins, thus, on implementation of the toString() method you providing with your Product class or with its building parts. You can chose among available logging levels. Default logger writes to the com.aegisql.conveyor.Conveyor log, but you can chose your own logger. 
 ```java
 LogResult<Integer,User> loggingResultConsumer = LogResult.info(conveyor,User.class);
 LogScrap<Integer> loggingScrapConsumer = LogScrap.error(conveyor);
 ```
-* [LastResultReference](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/LastResultReference.java)/[LastScrapReference](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/LastScrapReference.java) - Great for testing and monitoring. Allows to see last product or last error that happened in the conveyor. 
+* [LastResultReference](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/LastResultReference.java)/[LastScrapReference](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/LastScrapReference.java) - Great for testing and monitoring. Allows to see last product or last error that happened in the conveyor. 
 ```java
 LastResultReference<String,User> lastResult = LastResultReference.of(conveyor);
 conveyor.resultConsumer().first(lastResult).set();
 ...
 User user = lastResult.getCurrent();
 ```
-* [LastResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/LastResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/LastScraps.java) - Same as last reference, but keeps last N results or errors in a circle collection, in order they happened.
+* [LastResults](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/LastResults.java)/[LastScraps](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/LastScraps.java) - Same as last reference, but keeps last N results or errors in a circle collection, in order they happened.
 ```java
 LastResults<String,User> lastResults = LastResults.of(conveyor,10); //keep 10 last results
 conveyor.resultConsumer().first(lastResults).set();
 ...
 List<User> last = lastResults.getLast();
 ```
-* [FirstResults](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/FirstResults.java)/[LastScraps](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/FirstScraps.java) - Same as Last results, but keeps first N results or errors. 
-* [ResultCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/ResultCounter.java)/[ScrapCounter](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/ScrapCounter.java) - keeps a growing counter for results or errors. In combination with filters allows to collect statistics on events of certain types.
+* [FirstResults](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/FirstResults.java)/[LastScraps](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/FirstScraps.java) - Same as Last results, but keeps first N results or errors. 
+* [ResultCounter](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/ResultCounter.java)/[ScrapCounter](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapCounter.java) - keeps a growing counter for results or errors. In combination with filters allows to collect statistics on events of certain types.
 ```java
 ResultCounter<String,User> timeoutCounter = ResultCounter
    .of(conveyor)
@@ -94,10 +94,10 @@ conveyor.resultConsumer().andThen(timeoutCounter).set();
 ...
 long timeouts = timeoutCounter.get();
 ```
-* [ResultQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/ResultQueue.java)/[ScrapQueue](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/ScrapQueue.java) - sends results of errors to a [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) Default is ConcurrentLinkedDeque, but user can chose from any implementation
-* [ResultMap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/ResultMap.java)/[ScrapMap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/ScrapMap.java) - Save results or errors in a [Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) ResultMap keeps Products by Key. ScrapMap keeps a list of events for every key. Each key can have multiple Scraps, and usually only one product. 
-* [StreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/StreamResult.java)/[StreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/StreamScrap.java) - Sends Product or Error to a binary [ObjectOutputStream](https://docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html). Objects must be serializable. 
-* [PrintStreamResult](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/result/PrintStreamResult.java)/[PrintStreamScrap](https://github.com/aegisql/conveyor/blob/master/src/main/java/com/aegisql/conveyor-core/consumers/scrap/PrintStreamScrap.java) - Sends textual representation of the Product or error to a [PrintStream](https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html)
+* [ResultQueue](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/ResultQueue.java)/[ScrapQueue](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapQueue.java) - sends results of errors to a [Queue](https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html) Default is ConcurrentLinkedDeque, but user can chose from any implementation
+* [ResultMap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/ResultMap.java)/[ScrapMap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/ScrapMap.java) - Save results or errors in a [Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) ResultMap keeps Products by Key. ScrapMap keeps a list of events for every key. Each key can have multiple Scraps, and usually only one product. 
+* [StreamResult](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/StreamResult.java)/[StreamScrap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/StreamScrap.java) - Sends Product or Error to a binary [ObjectOutputStream](https://docs.oracle.com/javase/8/docs/api/java/io/ObjectOutputStream.html). Objects must be serializable. 
+* [PrintStreamResult](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/result/PrintStreamResult.java)/[PrintStreamScrap](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/consumers/scrap/PrintStreamScrap.java) - Sends textual representation of the Product or error to a [PrintStream](https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html)
 
 # Loaders
 Loaders allow to manipulate Result and Scrap consumers in a safe way. They immutable and have no side effects.
