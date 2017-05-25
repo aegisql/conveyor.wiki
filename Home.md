@@ -1,7 +1,5 @@
 # Reactive Builder Framework
 
-# Project Restructuring is in progress. Some links might not work!
-
 ## Table Of Contents
 
 * [About Conveyor](#about-conveyor)
