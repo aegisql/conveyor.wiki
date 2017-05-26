@@ -778,7 +778,7 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 This example will order numbers incrementally in the result array list.
 
 ## Scaling performance
-[ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
+[ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
 ParallelConveyor is an abstract class and has two implementations balanced differently.
 ParallelConveyor implements the Conveyor interface, as the AssemblingConveyor does.
@@ -795,7 +795,7 @@ public boolean isRunning(int idx)
 There are two methods that can be used to scale performance. Scaling by key and scaling by label (and combination of both if necessary)
 
 ### Scaling by key
-[KBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/parallel/KBalancedParallelConveyor.java)
+[KBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/KBalancedParallelConveyor.java)
 This is a simple method. KBalancedParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function. Default value for that function is:
 ```java
 cart -> { 
@@ -815,7 +815,7 @@ KBalancedParallelConveyor has two constructor. One with number of parallel Assem
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder3.png" alt="Parallel Conveyor" height="90%" width="90%">
 
 ### Scaling by Label
-[LBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/parallel/LBalancedParallelConveyor.java)
+[LBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/LBalancedParallelConveyor.java)
 Consider the following scenario. Some external process initiates many events of certain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. This problem can be only partially solved by simple increasing of number of conveyors, as described above.
 
 How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. Then, we should change readiness algorithm for both of them. If original readiness algorithm returned true when both A and B events were processed, then readiness algorithm of the First should return true when A is ready, ignoring B, and readines algorithm of the Second should check B and ignore A
