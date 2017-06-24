@@ -4,7 +4,17 @@
 * Every message must be persisted before adding to the input queue. This must be a synchronous operation. Each cart gets a unique TimeUUID identifier, that becomes a storage primary key. Secondary index is the K key.
 * Expiration time in the storage can be longer, than expiration time of the builder or message. This will allow to free memory when gap between some of the messages is too long
 * Before applying the value to the build, event must be written to the log. (K,L,T,Event)
-* If build does not exist, it is, as usually, created by the conveyor, and then, conveyor go's to the storage and asks if there any stored carts (K,L,V,T) for the key. 
+* If build does not exist, it is, as usually, created by the conveyor, and then, conveyor go's to the storage and asks if there any stored carts (K,L,V,T) for the key. It should be fast, if K index has nothing. (use Bloom filters to speed up lookup? May be a simple hash set will also work.)
+* When product is created, it is written to the product storage, then, al messages are deleted. We do not need then any more. Both operations are synchronous. Though, cleaning messages might be not.
+* Only then we call the ResultConsumer
+* If auto acknowledge is enabled, purge result from the storage. Otherwise - wait a=until acknowledge is called explicitly
+
+## Lazy recovery
+
+## Recovery for ready products
+
+## Acknowledge process
+
 
 ## Possible implementations
 * File system persistence
