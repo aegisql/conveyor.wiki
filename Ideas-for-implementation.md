@@ -10,11 +10,14 @@
 * If auto acknowledge is enabled, purge result from the storage. Otherwise - wait a=until acknowledge is called explicitly
 
 ## Lazy recovery
+Conveyor starts recovery when it receives any message for the K key, which has non-expired records in the message log.
 
 ## Recovery for ready products
+There is a chance for conveyor crash when executing the ResultConsumer chain. In this case, it can be re-xecuted with products stored in the Product storage. Conveyor has not necessarily being involved in the provess, since the ResultConsumer is an external algorithm, anyway.
 
 ## Acknowledge process
-
+* Auto-acknowledge should be enables when the ResultConsumer execution is complete. Product then automatically deleted from the product DB
+* Ack method for a key or range of keys, or list of keys.
 
 ## Possible implementations
 * File system persistence
@@ -63,5 +66,4 @@ timestamp&lt;FS&gt;key&lt;FS&gt;label&lt;FS&gt;value&lt;RS&gt;
 
 Can replay any number of times in any order of records.
 Several files can be opened in parallel.
-
 
