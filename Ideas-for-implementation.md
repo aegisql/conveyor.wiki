@@ -1,4 +1,4 @@
-### Implement persistence for builders and building parts
+# Implement persistence for builders and building parts
 
 ## Normal Scenario
 * Every message must be persisted before adding to the input queue. This must be a synchronous operation. Each cart gets a unique TimeUUID identifier, that becomes a storage primary key. Secondary index is the K key.
@@ -21,8 +21,33 @@
 * DB persistence
 * Queue persistence (RabbitMQ, KAFKA, etc) - use manual acknowledge, ack() when job is done.
 
+## Storage fileds
+### Message log
+* TUUID - PK
+* K - INDEX
+* L
+* V
+* Expiration Timestamp
+* Record Expiration Timestamp
+* Creation Timestamp
 
-### Set limit on number of waiting elements
+### Events log
+* TUUID - PK
+* K - INDEX
+* L
+* Event
+* Record Expiration Timestamp
+* Creation Timestamp
+
+### Product storage
+* K - PK
+* L
+* Product
+* Expiration Timestamp
+* Record Expiration Timestamp
+* Creation Timestamp
+
+# Set limit on number of waiting elements
 Make call of add and offer blocking after reaching some capacity limit
 [SynchronousQueue](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/SynchronousQueue.html) like interface but with non zero capacity?
 
