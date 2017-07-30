@@ -38,7 +38,7 @@ conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
 Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
 
 _Hint:_
-Use import static will allow to skip type name
+Use 'import static' to avoid Enum type name typing
 ```java
 import static UserBuilderStep.*;
 ...
