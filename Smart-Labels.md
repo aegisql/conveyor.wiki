@@ -37,6 +37,15 @@ conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
 
 Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
 
+_Hint:_
+Use import static will allow to skip type name
+```java
+import static UserBuilderStep.*;
+...
+conveyor.add(1,"John",SET_FIRST);
+```
+
+
 ## Smart Label functional interface
 [SmartLabel](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/SmartLabel.java) is a Functional interface, extending Java's Supplier. It has some additional default methods, that makes creation of Smart labels extremely flexible, powerful and easy. Default methods API:
 * **identity()** - returns same instance.
