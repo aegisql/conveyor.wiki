@@ -32,7 +32,12 @@ public enum UserBuilderStep implements SmartLabel<UserBuilder> {
 ```
 and then use
 ```java
-conveyor.add(1,"John", UserBuilderStep.SET_FIRST);
+conveyor
+   .part()
+   .id(1)
+   .value("John")
+   .label(UserBuilderStep.SET_FIRST))
+   .place();
 ```
 
 Note that method of(String, BiConsumer) in the first example requires a name. This is an optional parameter, but it makes logging more readable.
@@ -42,7 +47,12 @@ Use 'import static' to avoid Enum type name typing
 ```java
 import static UserBuilderStep.*;
 ...
-conveyor.add(1,"John",SET_FIRST);
+conveyor
+   .part()
+   .id(1)
+   .value("John")
+   .label(SET_FIRST))
+   .place();
 ```
 
 
