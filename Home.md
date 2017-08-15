@@ -126,7 +126,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.3.2</version>
+  <version>1.3.3</version>
 </dependency>
 ```
 
@@ -782,6 +782,15 @@ This example will order numbers incrementally in the result array list.
 ## Scaling performance
 [ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
+You need to include this dependency in your project:
+```xml
+<dependency>
+  <groupId>com.aegisql</groupId>
+  <artifactId>conveyor-parallel</artifactId>
+  <version>1.3.3</version>
+</dependency>
+```
+
 ParallelConveyor is an abstract class and has two implementations balanced differently.
 ParallelConveyor implements the Conveyor interface, as the AssemblingConveyor does.
 There are few additional methods providing access to properties of individual conveyors.
@@ -977,7 +986,24 @@ You can call acceptLabels several times, if you need. Once added labels cannot b
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
 
 ## Persistence
-Persistence feature is now available for alpha testing.
+Persistence feature is now available for alpha testing. First implementation is backed-up b the [Apache Derby DB](http://db.apache.org/derby/) 
+
+You need to include this dependencies in your project:
+```xml
+<dependency>
+  <groupId>com.aegisql.persistence</groupId>
+  <artifactId>conveyor-persistence-core</artifactId>
+  <version>1.3.4-SNAPSHOT</version>
+</dependency>
+
+<dependency>
+  <groupId>com.aegisql.persistence</groupId>
+  <artifactId>conveyor-persistence-jdbc</artifactId>
+  <version>1.3.4-SNAPSHOT</version>
+</dependency>
+
+```
+
 
 ## Other features.
 
