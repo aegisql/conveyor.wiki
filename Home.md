@@ -31,6 +31,7 @@
     * [Scaling by key](#scaling-by-key)
     * [Scaling by Label](#scaling-by-label)
     * [Even more scaling](#even-more-scaling)
+* [Persistence](#persistence)
 * [Other features.](#other-features)
     * [Set thread name.](#set-thread-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
@@ -973,6 +974,9 @@ You can call acceptLabels several times, if you need. Once added labels cannot b
 
 ### Even more scaling
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
+
+## Persistence
+Persistence feature is now available for alpha testing.
 
 ## Other features.
 
