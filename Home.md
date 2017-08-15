@@ -153,6 +153,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
 | **Do I re-invent the bicycle?** | Take a look at the provided Utility conveyor implementations. Most of utility conveyors are nothing but pre-configured AssemblingConveyors, and you can achieve the same result using your own configuration, but they probably can save you some time. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
+| **Do I need a persistence for building parts?** | New PersistentConveyor is now available. |
 
 ## Conveyor Configuration
 ### Instantiating the AssemblingConveyor
