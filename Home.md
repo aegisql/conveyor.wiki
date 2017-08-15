@@ -1003,7 +1003,15 @@ You need to include this dependencies in your project:
 </dependency>
 
 ```
+Some features of the Persistent Conveyor
 
+* Works with existing Conveyors
+* Data stored in the persistence storage must be Serializable
+* Automatic and manual Acknowledge process
+* Optional encryption of stored data
+* Choice of algorithms to archive building part records after the build is complete.
+* Automatic re-play
+* Flexible storage configuration
 
 ## Other features.
 
