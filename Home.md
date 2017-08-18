@@ -989,7 +989,7 @@ You can call acceptLabels several times, if you need. Once added labels cannot b
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
 
 ## Persistence
-Persistence feature is now available for alpha testing. First implementation is backed-up b the [Apache Derby DB](http://db.apache.org/derby/) 
+Persistence feature is now available for alpha testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
 
 You need to include this dependencies in your project:
 ```xml
@@ -1021,6 +1021,13 @@ Some features of the Persistent Conveyor
 * Choice of algorithms to archive building part records after the build is complete.
 * Automatic re-play
 * Flexible storage configuration
+
+Limitations
+
+* All building part values and cart properties must be Java Serializable (may change in the future)
+* Futures are not persisted. You can retrieve new futures if you know build IDs. 
+* Commands are not persisted.
+* You can persist the BuilderSupplier and ResultConsumer messages, but, this is the most dangerous feature. Remember, that context enclosed into a lambda can be unavailable at the time you restore it. Best practice - parametrize BuilderSupplier or ResultConsumer function with immutable parameters, so that the context can be restored independently at the evaluation time. e.g. instead of passing opened input stream, pass file name, and open file inside the function.
 
 ## Other features.
 
