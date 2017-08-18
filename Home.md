@@ -88,8 +88,6 @@ Some reasons why developers can decide to use builders:
 * Flexible and configurable defaults
 * Product [Polymorphism](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
 * Lazy instantiation. You create the Product only when you need it from parts that available earlier.
-* Store data, if necessary, in a persistent storage, until the build is complete. Restore build context from this storage.
-
 
 ## Reactive Builder
 
@@ -106,6 +104,7 @@ Here is an incomplete wish list for the Reactive Builder Framework
 * Life circle of the Builder is data driven
 * Waits for all building parts necessary to build the Product
 * Provides Thread safety
+* Store data, if necessary, in a persistent storage, until the build is complete. Restore build context from this storage.
 * Provide, if necessary, synchronization mechanisms for building parts and entire Product
 * Do not create unnecessary synchronization or blocking
 * Flexible build expiration and timeout algorithms
