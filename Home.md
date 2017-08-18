@@ -1096,7 +1096,7 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc2mbean.png width=90% height=90% />
 
 ## Demo
-[Some Demos](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo)
+[Some Demos](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/test/java/com/aegisql/conveyor/demo)
 
 ## Best Practice and Implementation ideas
 
