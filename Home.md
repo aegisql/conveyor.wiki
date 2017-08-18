@@ -1005,6 +1005,12 @@ You need to include this dependencies in your project:
   <version>1.3.4-SNAPSHOT</version>
 </dependency>
 
+<dependency>
+   <groupId>org.apache.derby</groupId>
+   <artifactId>derby</artifactId>
+   <version>10.13.1.1</version>
+</dependency>
+
 ```
 Some features of the Persistent Conveyor
 
