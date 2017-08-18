@@ -1,5 +1,8 @@
 # Reactive Builder Framework
 
+## New!
+Announced long time ago [Persistence](#persistence) is in the upcoming 1.3.4 version! This cool new feature brings Conveyor to a whole new level and opens it to enterprise integration solutions. 
+
 ## Table Of Contents
 
 * [About Conveyor](#about-conveyor)
