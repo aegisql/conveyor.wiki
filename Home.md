@@ -1014,9 +1014,10 @@ You need to include this dependencies in your project:
 ```
 Some features of the Persistent Conveyor
 
-* Works with existing Conveyors
+* Works with all existing Conveyors
 * Data stored in the persistence storage must be Serializable
 * Automatic and manual Acknowledge process
+* Unload build and free memory - for builds with significant time intervals between building parts
 * Optional encryption of stored data
 * Choice of algorithms to archive building part records after the build is complete.
 * Automatic re-play
