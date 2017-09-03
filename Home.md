@@ -35,6 +35,8 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
     * [Scaling by Label](#scaling-by-label)
     * [Even more scaling](#even-more-scaling)
 * [Persistence](#persistence)
+    * [Features](#features)
+    * [Limitations](#limitations)
 * [Other features.](#other-features)
     * [Set thread name.](#set-thread-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
@@ -1010,7 +1012,7 @@ You need to include this dependencies in your project:
 </dependency>
 
 ```
-Some features of the Persistent Conveyor
+### Features
 
 * Works with all existing Conveyors
 * Data stored in the persistence storage must be Serializable
@@ -1021,12 +1023,12 @@ Some features of the Persistent Conveyor
 * Automatic re-play
 * Flexible storage configuration
 
-Limitations
+### Limitations
 
 * All building part values and cart properties must be Java Serializable (may change in the future)
 * Futures are not persisted. You can retrieve new futures if you know build IDs. 
-* Commands are not persisted.
-* You can persist the BuilderSupplier and ResultConsumer messages, but, this is the most dangerous feature. Remember, that context enclosed into a lambda can be unavailable at the time you restore it. Best practice - parametrize BuilderSupplier or ResultConsumer function with immutable parameters, so that the context can be restored independently at the evaluation time. e.g. instead of passing opened input stream, pass file name, and open file inside the function.
+* Commands are not persisted. (may change in the future)
+* You can persist the BuilderSupplier and ResultConsumer messages, but, this is the most dangerous feature. Remember, that context enclosed into a lambda can be unavailable at the time you restore it. Best practice - parametrize BuilderSupplier or ResultConsumer function with immutable parameters, so that the context can be restored independently at the evaluation time. e.g. instead of passing opened input stream, pass file name, and open file inside the method or constructor. But, even in this case, file could be removed when the conveyor was offline.
 
 ## Other features.
 
