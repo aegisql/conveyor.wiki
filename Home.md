@@ -993,7 +993,7 @@ You can combine  K an L balanced conveyors. In example above any of Assembling C
 ## Persistence
 Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
 
-You need to include this dependencies in your project:
+You need to include these dependencies in your project:
 ```xml
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
@@ -1034,7 +1034,7 @@ You need to include this dependencies in your project:
 
 ### Persistence Interface
 
-First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. The only implementation for it is now backed up by the Apache Derby DB. Example below shows how you can do it. 
+First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. The only implementation for it is now backed up by the [Apache Derby DB](http://db.apache.org/derby/). Example below shows how you can do it. 
 ```java
 Persistence<Integer> persitence = DerbyPersistence
           .forKeyClass(Integer.class)
