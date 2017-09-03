@@ -1036,7 +1036,7 @@ You need to include this dependencies in your project:
 ```java
 conveyor.setName("Person Builder Conveyor");
 ```
-Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided.
+Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided. JMX also will show this name in the path.
 
 ### Check conveyor health status and basic metrics
 ```java
