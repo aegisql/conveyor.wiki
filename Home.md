@@ -1044,7 +1044,7 @@ Persistence<Integer> persitence = DerbyPersistence
           .labelConverter(UserBuilderEvents.class)
           .build();
 ```
-Here you can also set parameters for Derby DB connection, data encryption, size and time for the archiving batch, archiving strategy. For now, three archiving strategies implemented. Doing nothing (relay on external process for archiving), delete completed build data, keep completed build data, but mark them with "archived" flag in the same part's table.
+Here you can also set parameters for Derby DB connection, data encryption, size and time for the archiving batch, archiving strategy. For now, three archiving strategies implemented. Doing nothing (rely on external process for archiving), delete completed build data, keep completed build data, but mark them with "archived" flag in the same part's table.
 
 ### Using Persistent Conveyor
 
