@@ -37,7 +37,9 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
 * [Persistence](#persistence)
     * [Features](#features)
     * [Limitations](#limitations)
-* [Other features.](#other-features)
+    * [Persistence Interface](#persistence-interface)
+    * [Using Persistent Conveyor](#using-persistent-conveyor)
+* [Other features](#other-features)
     * [Set thread name.](#set-thread-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
     * [Synchronization](#synchronization)
@@ -1053,7 +1055,8 @@ AssemblingConveyor<Integer, UserBuilderEvents, User> conv = new AssemblingConvey
 ```
 With Persistence
 ```java
-PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = new PersistentConveyor(persistence, AssemblingConveyor::new);
+PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = 
+    new PersistentConveyor(persistence, AssemblingConveyor::new);
 ```
 
 ## Other features.
