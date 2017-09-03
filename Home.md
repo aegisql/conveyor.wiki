@@ -1030,6 +1030,32 @@ You need to include this dependencies in your project:
 * Commands are not persisted. (may change in the future)
 * You can persist the BuilderSupplier and ResultConsumer messages, but, this is the most dangerous feature. Remember, that context enclosed into a lambda can be unavailable at the time you restore it. Best practice - parametrize BuilderSupplier or ResultConsumer function with immutable parameters, so that the context can be restored independently at the evaluation time. e.g. instead of passing opened input stream, pass file name, and open file inside the method or constructor. But, even in this case, file could be removed when the conveyor was offline.
 
+### Persistence Interface
+
+First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. The only implementation for it is now backed up by the Apache Derby DB. Example below shows how you can do it. 
+```java
+Persistence<Integer> persitence = DerbyPersistence
+          .forKeyClass(Integer.class)
+          .schema("userConv")
+          .partTable("user")
+          .completedLogTable("user_completed")
+          .labelConverter(UserBuilderEvents.class)
+          .build();
+```
+Here you can also set parameters for Derby DB connection, data encryption, size and time for the archiving batch, archiving strategy. For now, three archiving strategies implemented. Doing nothing (relay on external process for archiving), delete completed build data, keep completed build data, but mark them with "archived" flag in the same part's table.
+
+### Using Persistent Conveyor
+
+This is really very easy. You just wrap existing conveyor in persistence, and use it the same way.
+Before Persistence
+```java
+AssemblingConveyor<Integer, UserBuilderEvents, User> conv = new AssemblingConveyor<>();
+```
+With Persistence
+```java
+PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = new PersistentConveyor(persistence, AssemblingConveyor::new);
+```
+
 ## Other features.
 
 ### Set thread name.
