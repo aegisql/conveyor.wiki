@@ -1,7 +1,7 @@
 # Reactive Builder Framework
 
 ## New!
-Announced long time ago [Persistence](#persistence) is in the upcoming 1.3.4 version! This cool new feature brings Conveyor to a whole new level and opens it to enterprise integration solutions. 
+Announced long time ago [Persistence](#persistence) is in production! This cool new feature brings Conveyor to a whole new level and opens it to enterprise integration solutions. 
 
 ## Table Of Contents
 
@@ -129,7 +129,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.3.3</version>
+  <version>1.3.4</version>
 </dependency>
 ```
 
@@ -754,8 +754,6 @@ This allows to solve several problems:
 * Synchronization only when and where it is required. 
 * Naturally suggests using immutable Products.
 
-This is an interesting, previously unforeseen feature of the builder. Needs more investigation. Internals data collections of the Framework were not tested for VERY large numbers of stored objects. May require some optimization.
-
 Some notes: If you decide to use the Building Framework as a caching tool and keep hundreds of thousands or millions of records in it, you should pay more attention to the Key class. In addition to hashCode and equals it ought to implement the [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface - for better mapping. Java Strings and Integer types already implement the Comparable interface. If you use those classes as keys - you good. 
 
 ### Delay Line
@@ -790,7 +788,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.3.3</version>
+  <version>1.3.4</version>
 </dependency>
 ```
 
@@ -996,13 +994,13 @@ You need to include this dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.3.4-SNAPSHOT</version>
+  <version>1.3.4</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.3.4-SNAPSHOT</version>
+  <version>1.3.4</version>
 </dependency>
 
 <dependency>
