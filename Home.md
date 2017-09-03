@@ -987,7 +987,7 @@ You can call acceptLabels several times, if you need. Once added labels cannot b
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
 
 ## Persistence
-Persistence feature is now available for alpha testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
+Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
 
 You need to include this dependencies in your project:
 ```xml
