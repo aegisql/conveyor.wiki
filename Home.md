@@ -45,6 +45,7 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
     * [Synchronization](#synchronization)
     * [Conveyor failure](#conveyor-failure)
     * [Stopping Conveyor](#stopping-conveyor)
+    * [Build interruption](#build-interruption)
     * [JMX](#jmx)
 * [Demo](#demo)
 * [Best Practice](#best-practice-and-implementation-ideas)
