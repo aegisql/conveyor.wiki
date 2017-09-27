@@ -1018,7 +1018,7 @@ You need to include these dependencies in your project:
 
 * Works with all existing Conveyors
 * Data stored in the persistence as byte arrays. If no data converter defined, data expected to be [Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html)
-* Effective converters provodes for all common Java classes, such as Strings, Numbers, arrays, Collections and Maps of common classes.
+* Effective converters provoded for all common Java classes, such as Strings, Numbers, arrays, Collections and Maps of common classes.
 * User can provide his own data converters for complex data structures. 
 * Automatic and manual Acknowledge process
 * Unload build and free memory - for builds with significant time intervals between building parts
