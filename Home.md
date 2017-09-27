@@ -1017,7 +1017,9 @@ You need to include these dependencies in your project:
 ### Features
 
 * Works with all existing Conveyors
-* Data stored in the persistence storage must be [Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html)
+* Data stored in the persistence as byte arrays. If no data converter defined, data expected to be [Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html)
+* Effective converters provodes for all common Java classes, such as Strings, Numbers, arrays, Collections and Maps of common classes.
+* User can provide his own data converters for complex data structures. 
 * Automatic and manual Acknowledge process
 * Unload build and free memory - for builds with significant time intervals between building parts
 * Optional encryption of stored data
@@ -1027,7 +1029,7 @@ You need to include these dependencies in your project:
 
 ### Limitations
 
-* All building part values and cart properties must be [Java Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html) (may change in the future)
+* Although there is no limitations on Classes that can be set as Cart properties, In Persistence they Converted to JSON strings. For successful conversion values must satisfy requirements of the Jackson library. 
 * Futures are not persisted. You can retrieve new futures if you know build IDs. 
 * Commands are not persisted. (may change in the future)
 * You can persist the BuilderSupplier and ResultConsumer messages, but, this is the most dangerous feature. Remember, that context enclosed into a lambda can be unavailable at the time you restore it. Best practice - parametrize BuilderSupplier or ResultConsumer function with immutable parameters, so that the context can be restored independently at the evaluation time. e.g. instead of passing opened input stream, pass file name, and open file inside the method or constructor. But, even in this case, file could be removed when the conveyor was offline.
