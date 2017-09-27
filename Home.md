@@ -1120,6 +1120,23 @@ CompletableFuture<Boolean> stopFuture = conveyor.completeAndStop();
 ```
 Future will return when there are no more messages in the queue of unfinished builds in conveyor. In order to avoid blocking you should specify timeout for each build. All new builds will be rejected, however, builder will allow to pass messages for already created builds, with corresponding key.
 
+### Build interruption
+It is possible, that some builds take too long time. There are two possible reasons for that.
+* Internal thread stuck a wait condition. e.g. expecting input, or just sleeping.
+* Long loops
+
+Although, you can send the interrupt commend to a thread, this will not affect thread, if it is not in the wait state, for example, in case of long computations.
+
+method interrupt(String threadName) of the Conveyor interface allows to address some of those issues.
+By default, it just sends the interrupt commend to the thread. However, you can add the @Interruptble
+interface to the Builder and implement your own interruption behavior. You can chose to access the inner thread instance, or modify build inner variables, so that it can exit too long computation loops.
+
+Notes: if you send interrupt command to a waiting thread, exception will be thrown, and whole build will be killed.
+
+Interrupt command is always applied to the current build. No locking or synchronization.
+
+Result an Scrap consumers executed by the same thread, but there is no access to their inner state. You still can try to kill them sending interrupt command to the thread. Hint: use builders ready condition to find in which stage the build is.
+
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
 
