@@ -58,35 +58,35 @@ In the conveyor-persistence-core module we provide converters for most of common
 | SqlTimestampToBytesConverter |  | byte[] |
 ### Arrays
 
-BigDecimalsToBytesConverter.java
-BigIntegersToBytesConverter.java
-BoolPrimToBytesConverter.java
-BooleansToBytesConverter.java
-BytesPrimToBytesConverter.java
-BytesToBytesConverter.java
-CharPrimToBytesConverter.java
-CharactersToBytesConverter.java
-ClassesToBytesConverter.java
-DatesToBytesConverter.java
-DoublePrimToBytesConverter.java
-DoublesToBytesConverter.java
-FloatPrimToBytesConverter.java
-FloatsToBytesConverter.java
-IntPrimToBytesConverter.java
-IntegersToBytesConverter.java
-LongPrimToBytesConverter.java
-LongsToBytesConverter.java
-ObjectArrayToByteArrayConverter.java
-ShortPrimToBytesConverter.java
-ShortsToBytesConverter.java
-StringsToBytesConverter.java
-UuidsToBytesConverter.java
-SqlDatesToBytesConverter.java
-SqlTimesToBytesConverter.java
-SqlTimestampsToBytesConverter.java
+| BigDecimalsToBytesConverter |  | byte[] |
+| BigIntegersToBytesConverter |  | byte[] |
+| BoolPrimToBytesConverter |  | byte[] |
+| BooleansToBytesConverter |  | byte[] |
+| BytesPrimToBytesConverter |  | byte[] |
+| BytesToBytesConverter |  | byte[] |
+| CharPrimToBytesConverter |  | byte[] |
+| CharactersToBytesConverter |  | byte[] |
+| ClassesToBytesConverter |  | byte[] |
+| DatesToBytesConverter |  | byte[] |
+| DoublePrimToBytesConverter |  | byte[] |
+| DoublesToBytesConverter |  | byte[] |
+| FloatPrimToBytesConverter |  | byte[] |
+| FloatsToBytesConverter |  | byte[] |
+| IntPrimToBytesConverter |  | byte[] |
+| IntegersToBytesConverter |  | byte[] |
+| LongPrimToBytesConverter |  | byte[] |
+| LongsToBytesConverter |  | byte[] |
+| ObjectArrayToByteArrayConverter |  | byte[] |
+| ShortPrimToBytesConverter |  | byte[] |
+| ShortsToBytesConverter |  | byte[] |
+| StringsToBytesConverter |  | byte[] |
+| UuidsToBytesConverter |  | byte[] |
+| SqlDatesToBytesConverter |  | byte[] |
+| SqlTimesToBytesConverter |  | byte[] |
+| SqlTimestampsToBytesConverter |  | byte[] |
 
 ### Collections
-CollectionToByteArrayConverter.java
-MapToByteArrayConverter.java
+| CollectionToByteArrayConverter |  | byte[] |
+| MapToByteArrayConverter |  | byte[] |
 
-ConverterAdviser
+### ConverterAdviser
