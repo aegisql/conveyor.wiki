@@ -31,31 +31,30 @@ In the conveyor-persistence-core module we provide converters for most of common
 ### Scalar Types
 | **Converter Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
-| BigDecimalToBytesConverter |  | byte[] |
-| BigIntegerToBytesConverter |  | byte[] |
-| BooleanToBytesConverter |  | byte[] |
-| ByteToBytesConverter |  | byte[] |
-| CartToBytesConverter |  | byte[] |
-| CharToBytesConverter |  | byte[] |
-| ClassToBytesConverter |  | byte[] |
-| DateToBytesConverter |  | byte[] |
-| DoubleToBytesConverter |  | byte[] |
-| EncryptingConverter |  | byte[] |
-| EnumToBytesConverter |  | byte[] |
-| FloatToBytesConverter |  | byte[] |
-| IntegerToBytesConverter |  | byte[] |
-| LongToBytesConverter |  | byte[] |
-| NullConverter |  | null |
-| ObjectToByteArrayConverter |  | byte[] |
-| ObjectToJsonBytesConverter |  | byte[] |
-| ObjectToJsonStringConverter |  | byte[] |
-| SerializableToBytesConverter |  | byte[] |
-| ShortToBytesConverter |  | byte[] |
-| StringToBytesConverter |  | byte[] |
-| UuidToBytesConverter |  | byte[] |
-| SqlDateToBytesConverter |  | byte[] |
-| SqlTimeToBytesConverter |  | byte[] |
-| SqlTimestampToBytesConverter |  | byte[] |
+| BigDecimalToBytesConverter | BigDecimal | byte[] |
+| BigIntegerToBytesConverter | BigInteger | byte[] |
+| BooleanToBytesConverter | Boolean | byte[] |
+| ByteToBytesConverter | Byte | byte[] |
+| CartToBytesConverter | Cart | byte[] |
+| CharToBytesConverter | Char | byte[] |
+| ClassToBytesConverter | Class | byte[] |
+| DateToBytesConverter | Date | byte[] |
+| DoubleToBytesConverter | Double | byte[] |
+| EncryptingConverter | byte[] | encrypted byte[] |
+| EnumToBytesConverter | Any **enum** type | byte[] |
+| FloatToBytesConverter | Float | byte[] |
+| IntegerToBytesConverter | Integer | byte[] |
+| LongToBytesConverter | Long | byte[] |
+| NullConverter | null value of any type | null |
+| ObjectToJsonBytesConverter | Any **Jackson** acceptable object | byte[] |
+| ObjectToJsonStringConverter | Any **Jackson** acceptable object | String |
+| SerializableToBytesConverter | Any Serializable object | byte[] |
+| ShortToBytesConverter | Short | byte[] |
+| StringToBytesConverter | String | byte[] |
+| UuidToBytesConverter | UUID | byte[] |
+| SqlDateToBytesConverter | java.sql.Date | byte[] |
+| SqlTimeToBytesConverter | java.sql.Datetime | byte[] |
+| SqlTimestampToBytesConverter | java.sql.Timestamp | byte[] |
 ### Arrays
 
 | **Converter Class Name** | **From type** | **To Type** |
@@ -94,4 +93,3 @@ In the conveyor-persistence-core module we provide converters for most of common
 | MapToByteArrayConverter |  | byte[] |
 
 ### ConverterAdviser
-
