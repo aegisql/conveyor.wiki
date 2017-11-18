@@ -53,5 +53,9 @@ In the conveyor-persistence-core module we provide converters for most of common
 | ShortToBytesConverter |  | byte[] |
 | StringToBytesConverter |  | byte[] |
 | UuidToBytesConverter |  | byte[] |
+| SqlDateToBytesConverter |  | byte[] |
+| SqlTimeToBytesConverter |  | byte[] |
+| SqlTimestampToBytesConverter |  | byte[] |
+
 
 ConverterAdviser
