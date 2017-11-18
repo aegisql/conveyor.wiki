@@ -58,4 +58,35 @@ In the conveyor-persistence-core module we provide converters for most of common
 | SqlTimestampToBytesConverter |  | byte[] |
 ### Arrays
 
+BigDecimalsToBytesConverter.java
+BigIntegersToBytesConverter.java
+BoolPrimToBytesConverter.java
+BooleansToBytesConverter.java
+BytesPrimToBytesConverter.java
+BytesToBytesConverter.java
+CharPrimToBytesConverter.java
+CharactersToBytesConverter.java
+ClassesToBytesConverter.java
+DatesToBytesConverter.java
+DoublePrimToBytesConverter.java
+DoublesToBytesConverter.java
+FloatPrimToBytesConverter.java
+FloatsToBytesConverter.java
+IntPrimToBytesConverter.java
+IntegersToBytesConverter.java
+LongPrimToBytesConverter.java
+LongsToBytesConverter.java
+ObjectArrayToByteArrayConverter.java
+ShortPrimToBytesConverter.java
+ShortsToBytesConverter.java
+StringsToBytesConverter.java
+UuidsToBytesConverter.java
+SqlDatesToBytesConverter.java
+SqlTimesToBytesConverter.java
+SqlTimestampsToBytesConverter.java
+
+### Collections
+CollectionToByteArrayConverter.java
+MapToByteArrayConverter.java
+
 ConverterAdviser
