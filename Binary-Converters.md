@@ -31,3 +31,28 @@ In the conveyor-persistence-core module we provide converters for most of common
 
 | **Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
+| BigDecimalToBytesConverter |  | byte[] |
+| BigIntegerToBytesConverter |  | byte[] |
+| BooleanToBytesConverter |  | byte[] |
+| ByteToBytesConverter |  | byte[] |
+| CartToBytesConverter |  | byte[] |
+| CharToBytesConverter |  | byte[] |
+| ClassToBytesConverter |  | byte[] |
+| DateToBytesConverter |  | byte[] |
+| DoubleToBytesConverter |  | byte[] |
+| EncryptingConverter |  | byte[] |
+| EnumToBytesConverter |  | byte[] |
+| FloatToBytesConverter |  | byte[] |
+| IntegerToBytesConverter |  | byte[] |
+| LongToBytesConverter |  | byte[] |
+| NullConverter |  | byte[] |
+| ObjectToByteArrayConverter |  | byte[] |
+ObjectToJsonBytesConverter
+ObjectToJsonStringConverter
+SerializableToBytesConverter
+ShortToBytesConverter
+StringToBytesConverter
+UuidToBytesConverter
+
+ConverterAdviser
+
