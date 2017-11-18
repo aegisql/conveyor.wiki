@@ -23,10 +23,9 @@ public class IntegerToStringConverter implements ObjectConverter<Integer,String>
 	public String conversionHint() {
 		return "Integer:String";
 	}
-
-
 }
 ```
+I believe, the idea is clear.
 
 In the conveyor-persistence-core module we provide converters for most of common Java classes, arrays, collections and maps.
 
