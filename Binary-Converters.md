@@ -45,14 +45,13 @@ In the conveyor-persistence-core module we provide converters for most of common
 | FloatToBytesConverter |  | byte[] |
 | IntegerToBytesConverter |  | byte[] |
 | LongToBytesConverter |  | byte[] |
-| NullConverter |  | byte[] |
+| NullConverter |  | null |
 | ObjectToByteArrayConverter |  | byte[] |
-ObjectToJsonBytesConverter
-ObjectToJsonStringConverter
-SerializableToBytesConverter
-ShortToBytesConverter
-StringToBytesConverter
-UuidToBytesConverter
+| ObjectToJsonBytesConverter |  | byte[] |
+| ObjectToJsonStringConverter |  | byte[] |
+| SerializableToBytesConverter |  | byte[] |
+| ShortToBytesConverter |  | byte[] |
+| StringToBytesConverter |  | byte[] |
+| UuidToBytesConverter |  | byte[] |
 
 ConverterAdviser
-
