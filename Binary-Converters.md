@@ -58,6 +58,8 @@ In the conveyor-persistence-core module we provide converters for most of common
 | SqlTimestampToBytesConverter |  | byte[] |
 ### Arrays
 
+| **Converter Class Name** | **From type** | **To Type** |
+| --- | --- | --- |
 | BigDecimalsToBytesConverter |  | byte[] |
 | BigIntegersToBytesConverter |  | byte[] |
 | BoolPrimToBytesConverter |  | byte[] |
@@ -86,7 +88,10 @@ In the conveyor-persistence-core module we provide converters for most of common
 | SqlTimestampsToBytesConverter |  | byte[] |
 
 ### Collections
+| **Converter Class Name** | **From type** | **To Type** |
+| --- | --- | --- |
 | CollectionToByteArrayConverter |  | byte[] |
 | MapToByteArrayConverter |  | byte[] |
 
 ### ConverterAdviser
+
