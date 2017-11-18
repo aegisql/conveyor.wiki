@@ -13,16 +13,10 @@ Simple Example
 public class IntegerToStringConverter implements ObjectConverter<Integer,String> {
 	@Override
 	public String toPersistence(Integer obj) {
-		if(obj==null) {
-			return null;
-		}
 		return obj.toString();
 	}
 	@Override
 	public Integer fromPersistence(String p) {
-		if(p == null) {
-			return null;
-		}
 		return valueOf(p);
 	}
 	@Override
