@@ -53,43 +53,42 @@ In the conveyor-persistence-core module we provide converters for most of common
 | StringToBytesConverter | String | byte[] |
 | UuidToBytesConverter | UUID | byte[] |
 | SqlDateToBytesConverter | java.sql.Date | byte[] |
-| SqlTimeToBytesConverter | java.sql.Datetime | byte[] |
+| SqlTimeToBytesConverter | java.sql.Time | byte[] |
 | SqlTimestampToBytesConverter | java.sql.Timestamp | byte[] |
 ### Arrays
 
 | **Converter Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
-| BigDecimalsToBytesConverter |  | byte[] |
-| BigIntegersToBytesConverter |  | byte[] |
-| BoolPrimToBytesConverter |  | byte[] |
-| BooleansToBytesConverter |  | byte[] |
-| BytesPrimToBytesConverter |  | byte[] |
-| BytesToBytesConverter |  | byte[] |
-| CharPrimToBytesConverter |  | byte[] |
-| CharactersToBytesConverter |  | byte[] |
-| ClassesToBytesConverter |  | byte[] |
-| DatesToBytesConverter |  | byte[] |
-| DoublePrimToBytesConverter |  | byte[] |
-| DoublesToBytesConverter |  | byte[] |
-| FloatPrimToBytesConverter |  | byte[] |
-| FloatsToBytesConverter |  | byte[] |
-| IntPrimToBytesConverter |  | byte[] |
-| IntegersToBytesConverter |  | byte[] |
-| LongPrimToBytesConverter |  | byte[] |
-| LongsToBytesConverter |  | byte[] |
-| ObjectArrayToByteArrayConverter |  | byte[] |
-| ShortPrimToBytesConverter |  | byte[] |
-| ShortsToBytesConverter |  | byte[] |
-| StringsToBytesConverter |  | byte[] |
-| UuidsToBytesConverter |  | byte[] |
-| SqlDatesToBytesConverter |  | byte[] |
-| SqlTimesToBytesConverter |  | byte[] |
-| SqlTimestampsToBytesConverter |  | byte[] |
+| BigDecimalsToBytesConverter | BigDecimal[] | byte[] |
+| BigIntegersToBytesConverter | BigInteger[] | byte[] |
+| BoolPrimToBytesConverter | boolean[] | byte[] |
+| BooleansToBytesConverter | Boolean[] | byte[] |
+| BytesPrimToBytesConverter | byte[] | byte[] |
+| BytesToBytesConverter | Byte[] | byte[] |
+| CharPrimToBytesConverter | char[] | byte[] |
+| CharactersToBytesConverter | Char[] | byte[] |
+| ClassesToBytesConverter | Class[] | byte[] |
+| DatesToBytesConverter | Date[] | byte[] |
+| DoublePrimToBytesConverter | double[] | byte[] |
+| DoublesToBytesConverter | Double[] | byte[] |
+| FloatPrimToBytesConverter | float[] | byte[] |
+| FloatsToBytesConverter | Float[] | byte[] |
+| IntPrimToBytesConverter | int[] | byte[] |
+| IntegersToBytesConverter | Integer[] | byte[] |
+| LongPrimToBytesConverter | long[] | byte[] |
+| LongsToBytesConverter | Long[] | byte[] |
+| ShortPrimToBytesConverter | short[] | byte[] |
+| ShortsToBytesConverter | Short[] | byte[] |
+| StringsToBytesConverter | String[] | byte[] |
+| UuidsToBytesConverter | UUID[] | byte[] |
+| SqlDatesToBytesConverter | java.sql.Date[] | byte[] |
+| SqlTimesToBytesConverter | java.sql.Time | byte[] |
+| SqlTimestampsToBytesConverter | java.sql.Timestamp | byte[] |
 
 ### Collections
 | **Converter Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
-| CollectionToByteArrayConverter |  | byte[] |
-| MapToByteArrayConverter |  | byte[] |
+| CollectionToByteArrayConverter | Collection of any Convertable by ObjectConverter type | byte[] |
+| MapToByteArrayConverter | Map, where keys and values are convertable by ObjectConverter types | byte[] |
 
 ### ConverterAdviser
