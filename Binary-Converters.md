@@ -29,7 +29,7 @@ I believe, the idea is clear.
 
 In the conveyor-persistence-core module we provide converters for most of common Java classes, arrays, collections and maps.
 
-| **Class Name** | **From type** | **To Type** |
+| **Converter Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
 | BigDecimalToBytesConverter |  | byte[] |
 | BigIntegerToBytesConverter |  | byte[] |
