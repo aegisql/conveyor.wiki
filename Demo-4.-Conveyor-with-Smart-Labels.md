@@ -1,4 +1,4 @@
-# Demo 3. Demo 4. Conveyor with Smart Labels
+# Demo 4. Conveyor with Smart Labels
 [Demo Code](https://github.com/aegisql/conveyor/tree/master/src/test/java/com/aegisql/conveyor/demo/smart_conveyor)
 
 [ThreadPool](https://github.com/aegisql/conveyor/blob/master/src/test/java/com/aegisql/conveyor/demo/ThreadPool.java) - Helping multi-thread executor
