@@ -28,7 +28,7 @@ public class IntegerToStringConverter implements ObjectConverter<Integer,String>
 I believe, the idea is clear.
 
 In the conveyor-persistence-core module we provide converters for most of common Java classes, arrays, collections and maps.
-
+### Scalar Types
 | **Converter Class Name** | **From type** | **To Type** |
 | --- | --- | --- |
 | BigDecimalToBytesConverter |  | byte[] |
@@ -56,6 +56,6 @@ In the conveyor-persistence-core module we provide converters for most of common
 | SqlDateToBytesConverter |  | byte[] |
 | SqlTimeToBytesConverter |  | byte[] |
 | SqlTimestampToBytesConverter |  | byte[] |
-
+### Arrays
 
 ConverterAdviser
