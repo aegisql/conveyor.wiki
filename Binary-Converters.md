@@ -95,7 +95,7 @@ In the conveyor-persistence-core module we provide converters for most of common
 
 [ConverterAdviser](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/converters/ConverterAdviser.java) is a registry for converters. It comes pre-seeded with all above listed converters, but you can always add your own converters. 
 
-ConverterAdviser uses conversionHint to find right convertor. If there is no ObjectConvertor in the registry and Object of Serializable class, then Serializable converter will be used.
+ConverterAdviser uses conversionHint to find right convertor. conversionHint must be a unique String across all converters used by your application. If there is no appropriate ObjectConvertor in the registry and Object is of Serializable class, then Serializable converter will be used.
 
 Generic parameter for the Class is a Label Type. 
 
