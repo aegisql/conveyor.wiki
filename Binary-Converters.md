@@ -92,3 +92,7 @@ In the conveyor-persistence-core module we provide converters for most of common
 | MapToByteArrayConverter | Map, where keys and values are convertable by ObjectConverter types | byte[] |
 
 ### ConverterAdviser
+
+[ConverterAdviser](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/converters/ConverterAdviser.java) is a registry for converters. It comes pre-seeded with all above listed converters, but you can always add your own converters. 
+
+ConverterAdviser uses conversionHint to find right convertor. If there is no ObjectConvertor in the registry and Object of Serializable class, then Serializable converter will be used.
