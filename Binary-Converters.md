@@ -104,3 +104,5 @@ Example of code, registering JSON converter for user's class
 ConverterAdviser<String> ca = new ConverterAdviser<>();
 ca.addConverter(MyClass.class, new ObjectToJsonBytesConverter<MyClass>(MyClass.class));
 ```
+
+If you used Encrypted Persistence, then you must configure the Adviser with the same encryption settings.
