@@ -285,9 +285,36 @@ Imagine multiple users filling up GUI SignUp forms with three mandatory fields o
 
 Now we must tell the conveyor how to find right destinations for building parts.
 
-There are two methods for that. Both use Labels to bind data with corresponding Builders's API
+There are several methods for that. Both use Labels to bind data with corresponding Builders's API
 
-**First method** - Use simple descriptive labels, like Strings or simple enum's with speaking for themselves texts (setter method or field names work well) or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [LabeledValueConsumer](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). Expected parameters are - label, value, and an instance of Builder. 
+**First Method** - Also, the easiest one. Allow Builder to guess using the Java Reflection API, Use Strings as labels, that match setter or field names of the Builder class.
+
+```java
+SimpleConveyor<Integer,Person> conveyor = new SimpleConveyor<>();
+conveyor.setBuilderSupplier(PersonBuilder::new);
+conveyor.setReadinessEvaluator(
+   Conveyor.getTesterFor(conveyor).accepted("setFirstName","setLastName","setDateOfBirth"));
+			conveyor
+				.part()
+				.value("John")
+				.id(1)
+				.label("setFirstName")
+				.place();
+			conveyor
+				.part()
+				.value("Silver")
+				.id(1)
+				.label("setLastName")
+				.place();
+			conveyor
+				.part()
+				.id(1)
+				.value(format.parse("1695-11-10"))
+				.label("setDateOfBirth")
+				.place();
+```
+
+**Second method** - Use simple descriptive labels, like Strings or simple enum's with speaking for themselves texts (setter method or field names work well) or numbers or any other type you think will clearly identify your data. Then call the conveyor.setDefaultCartConsumer method that takes a [LabeledValueConsumer](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/LabeledValueConsumer.java) for three parameters. (Java 8 does not have a TriConsumer, so we provided one). Expected parameters are - label, value, and an instance of Builder. 
 
 ```java
 AssemblingConveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
@@ -311,9 +338,9 @@ conveyor.setDefaultCartConsumer((label, value, builder) -> {
 		});
 
 ```
-First method works well if you have small number of Building Parts or when number of different labels is unknown and there are use cases for that. They will be discussed later.
+First method works well if you have small number of Building Parts or when number of different labels is unknown and there are use cases for that. They will be discussed later. 
 
-**Second method** - use Smart Labels.
+**Third method** - use Smart Labels.
 
 Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
 
