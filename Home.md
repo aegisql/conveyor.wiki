@@ -208,6 +208,7 @@ Assembling conveyor is now created, however, it is not very useful at this point
 **1 - Tell the conveyor how to build the Builder.**
 
 Builder is a class that should be able to create an instance of the MyProduct. Java8 has an interface [Supplier<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html) with a method get() that returns you a required object. So, your builder must implement the Supplier<MyProduct> interface. e.g. 
+
 ```java
 public class MyProductBuilder implements Supplier<MyProduct> {
    public MyProductBuilder() {
@@ -220,6 +221,7 @@ public class MyProductBuilder implements Supplier<MyProduct> {
 ```
 
 Then you can tell your conveyor how to create new builder for every new build.
+
 ```java
 conveyor.setBuilderSupplier(MyProductBuilder::new);
 ```
@@ -233,6 +235,7 @@ BuilderSupplier is a functional interface with some additional features. You can
 Building Parts can have absolutely any type and value, including null. Builder must provide an interface for each building part it expects. This type of interface is called a [Consumer<T>](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html). All conventional POJO setters are consumers because they take one value parameter and return nothing. When you know how to put Building Parts into your builder you need to tell the Conveyor about that. 
 
 The second generic parameter we gave to the Conveyor was for Labels. Lets consider the following example. We need to build an object of type Person. Person has tree mandatory fields: First Name, Last Name and Date of birth. 
+
 ```java
 public class Person {
    private final String firstName; // First building part
@@ -313,6 +316,7 @@ First method works well if you have small number of Building Parts or when numbe
 **Second method** - use Smart Labels.
 
 Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
+
 ```java
 BiConsumer<B, Object> get();
 ```
@@ -374,6 +378,7 @@ We created a really simple enum class which is very easy to use, but each label 
 Each time a new portion of data arrives, the conveyor should decide if the Product ready to be built or the Builder should continue to wait. We have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product and false that it should keep waiting.
 
 **First Method** - Let conveyor hold the readiness algorithm for all Builders
+
 ```java
 conveyor.setReadinessEvaluator((state, builder) -> {
 	return state.previouslyAccepted == 3;
@@ -384,10 +389,12 @@ First parameter is [State](https://github.com/aegisql/conveyor/tree/master/conve
 **Second method** - Implement readiness predicate as a part of the Builder code
 
 This method is obviously more flexible. It can be finely tuned for each individual instance of the Builder. All you need to do when create your Builder is add 
+
 ```java
 implements ..., Testing, ...
 ```
 or
+
 ```java
 implements ..., TestingState, ...
 ```
@@ -400,6 +407,7 @@ You can read more about Result and Scrap consumers in detailed article: https://
 ### Result Consumer
 **4 - Tell the conveyor what to do with the result**
 Just provide a ResultConsumer<OUT>
+
 ```java
 conveyor.resultConsumer(result->{
     System.out.println(result.product);
@@ -410,6 +418,7 @@ result is an instance of [ProductBin&lt;K,OUT&gt;](https://github.com/aegisql/co
 **5 - Tell the conveyor what to do if something go's wrong**
 
 If builder threw an exception or timed out, or data arrived too late, you can tell the conveyor to do something with those unstructured and incomplete data. They will be placed into a [ScrapBin](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/ScrapBin.java) object with context explanation, and then a Scrap Consumer code will be called.
+
 ```java
 conveyor.scrapConsumer((scrapBin)->{
 	System.out.println(scrapBin);
@@ -432,6 +441,7 @@ You should think about what should be a source of TTL or expiration time. The op
 * TTL or expiration time can be a part of the Building Part context. Build duration can be set when building part created, not when it's actual processing started.
 
 Precision of timer, however, is not guaranteed. Queue is checked for expired builders every time it processes next Building Part. You also should tell the conveyor how often it should check for builder expiration when conveyor is idle (i.e. receiving very low traffic with significant intervals between messages).
+
 ```java
 conveyor.setIdleHeartBeat(500, TimeUnit.MILLISECONDS);
 ```
@@ -442,12 +452,14 @@ With regular traffic and building processes not locking the conveyor for long, t
 Let's look close to those methods.
 
 **First method** - let conveyor control expiration time.
+
 ```java
 conveyor.setDefaultBuilderTimeout(1, TimeUnit.SECONDS);
 ```
 The Easiest method. If after one second the builder is still not ready (as it specified by the readiness algorithm described above), then the builder will be taken out of the conveyor and sent to the Scrap Consumer, or to the ProductConsumer if it is ready.
 
 There is also an option to give the Builder last chance to produce a valid Product. It is sometimes possible that valid Product can be build even when some (or even all) Building Parts were not delivered in time. Delivering of product with missing or default parts can be better than delivering nothing.
+
 ```java
 conveyor.setOnTimeoutAction((builder)->{
         // We only care about mandatory parts
@@ -464,9 +476,11 @@ If readiness evaluator return "true" - then the conveyor will build the Product 
 Note: Value returned by the getExpirationTime() method will be used only once, when the Builder is created and initialized. If you want to change your expiration time, you must explicitly enable both expiration postpone and expiration postpone in timeout block. 
 
 **Third Method** - Building parts can be rejected if they just too old. Previously described methods set Time To Live relative to the moment when the builder was created. However, this could be too late. Data can be accumulated in some message queue for a long tome. When data acquisition is restored it can be too late for the data. It will be just wasting CPU resources and memory to process them. Conveyor provides a method that allows to control expiration base on Building Part creation timestamp. 
+
 ```java
 conveyor.rejectUnexpireableCartsOlderThan(5,TimeUnit.SECONDS);
-``` 
+```
+
 In this examples, all Building Parts created more than 5 seconds ago will be quickly drained, using Scrap Consumer algorithm.
 
 **Fourth Method** - Keep expiration data with building parts - see next section for details.
@@ -479,13 +493,14 @@ conveyor.enablePostponeExpiration(true);
 //You must be careful when enable this feature
 //And know why you doing that.
 conveyor.enablePostponeExpirationOnTimeout(true);
-``` 
+```
 
 Special mode required for better performance, when change of TTL is not necessary. 
 
 And again, you have three ways to prolong TTL of your builds, from lower to higher priority:
 
 * Use default TTL increment:
+
 ```java
 conveyor.setExpirationPostponeTime(100, TimeUnit.MILLISECONDS);
 ```
@@ -500,6 +515,7 @@ Possible use cases for expandable TTL: Cache, where inactive factories removed, 
 The [Conveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/Conveyor.java) interface has several methods to send data to the conveyor:
 
 Basic method which is used to send all types of messages is
+
 ```java
 public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 ```
@@ -587,6 +603,7 @@ Above we described how you set the Builder Supplier. If Builder Supplier is avai
 You can use the [CreatingCart](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/CreatingCart.java) It is very similar to the ShoppingCart. The difference is - it's value must be the Builder Supplier.
 
 CreatingCart is sent when you call methods create or createFuture of the BuildLoader
+
 ```java
 CompletableFuture<Boolean> createFuture = 
     conveyor.build().id(1).supplier(UserBuilder::new).create();
@@ -598,9 +615,11 @@ CompletableFuture<User> productFuture =
 **7.2 - Commands**
 
 In some cases you can decide to bypass the main input queue. Conveyor interface provides a method
+
 ```java
 public <V> CompletableFuture<Boolean> command(GeneralCommand<K, V> command);
 ```
+
 Again, you do not have to use the GeneralCommand (Which is a Cart itself), there is a CommandLoader that should be used instead.
 
 The following commands are available:
@@ -790,10 +809,13 @@ Converts output of the first conveyor to a shopping cart of the second conveyor.
 
 Very interesting, and a little unexpected aspect - caching. 
 If readiness algorithm always return false
+
 ```java
 (state,builder) -> false;
-``` 
+```
+
 then, builder can be evicted only by timeout (or never, if timeout not set). AssemblingConveyor does not provide any access to the builder, so, we have to extend its functionality. [CachingConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/utils/caching/CachingConveyor.java) instead of providing access to builder, which can compromise data integrity, provides access to the Supplier of the Product.
+
 ```java
 public Supplier<? extends OUT> getProductSupplier(K key)
 ```
@@ -837,6 +859,7 @@ This example will order numbers incrementally in the result array list.
 [ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
 You need to include this dependency in your project:
+
 ```xml
 <dependency>
   <groupId>com.aegisql</groupId>
@@ -862,6 +885,7 @@ There are two methods that can be used to scale performance. Scaling by key and 
 ### Scaling by key
 [KBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/KBalancedParallelConveyor.java)
 This is a simple method. KBalancedParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function. Default value for that function is:
+
 ```java
 cart -> { 
    int index = cart.getKey().hashCode() % pf;
@@ -869,6 +893,7 @@ cart -> {
 }
 ```
 But you can define your own balancing algorithm and set it using these methods:
+
 ```java
 public void setBalancingCommandAlgorithm(Function<AbstractCommand<K, ?>, List<? extends Conveyor<K, L, OUT>>> balancingCommand) 
 public void setBalancingCartAlgorithm(Function<Cart<K, ?, L>, List<? extends Conveyor<K, L, OUT>>> balancingCart)
@@ -884,6 +909,7 @@ KBalancedParallelConveyor has two constructor. One with number of parallel Assem
 Consider the following scenario. Some external process initiates many events of certain type (A). Processing each of them takes a lot of CPU time, so they all stay in the input queue. Then, the same, or other process starts sending events of second type (B). Receiving B should complete the build. But, because processing of event A takes a lot of time, input queue is full of A events, waiting for their turn. So, conveyor will not start processing B events until all A events are processed. This problem can be only partially solved by simple increasing of number of conveyors, as described above.
 
 How to solve the problem? Well, we can create two separate conveyors. Send all events A to the first, and all events B to the second. Then, we should change readiness algorithm for both of them. If original readiness algorithm returned true when both A and B events were processed, then readiness algorithm of the First should return true when A is ready, ignoring B, and readines algorithm of the Second should check B and ignore A
+
 ```java
 ///Before
 builder -> {builder.a!=null && builder.b!=null}
@@ -946,6 +972,7 @@ public static void mergeChannelB(UserBuilder builder, User user) {
 ```
 
 We start with already familiar Assembling Conveyor configuration
+
 ```java
 AtomicReference<User> user = new AtomicReference<User>(null);
 AssemblingConveyor<Integer, UserBuilderEvents, User> ac = new AssemblingConveyor<>();
@@ -1023,9 +1050,11 @@ loader.label(UserBuilderEvents.SET_YEAR).value(1695).place();
 ```
 
 Method
+
 ```java
 public void acceptLabels(L... labels) 
 ```
+
 plays an important role. If you should know some details of how it works.
 
 * Conveyor sets internal filter, rejecting all other labels.
@@ -1087,6 +1116,7 @@ You need to include these dependencies in your project:
 ### Persistence Interface
 
 First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. The only implementation for it is now backed up by the [Apache Derby DB](http://db.apache.org/derby/). Example below shows how you can do it. 
+
 ```java
 Persistence<Integer> persitence = DerbyPersistence
           .forKeyClass(Integer.class)
@@ -1102,10 +1132,12 @@ Here you can also set parameters for Derby DB connection, data encryption, size 
 
 This is really very easy. You just wrap existing conveyor in persistence, and use it the same way.
 Before Persistence
+
 ```java
 AssemblingConveyor<Integer, UserBuilderEvents, User> conv = new AssemblingConveyor<>();
 ```
 With Persistence
+
 ```java
 PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = 
     new PersistentConveyor(persistence, AssemblingConveyor::new);
@@ -1114,12 +1146,14 @@ PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv =
 ## Other features.
 
 ### Set thread name.
+
 ```java
 conveyor.setName("Person Builder Conveyor");
 ```
 Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided. JMX also will show this name as the MBean name.
 
 ### Check conveyor health status and basic metrics
+
 ```java
 //Method isRunning() returns false if conveyor stopped
 if( conveyor.isRunning() ) {
@@ -1145,6 +1179,7 @@ int delayedQueueSize = conveyor.getDelayedQueueSize();
 ```
 ### Synchronization 
 Access to the Product Supplier in CachingConveyor can be synchronized 
+
 ```java
 if( ! conveyor.isSynchronizeBuilder() ) {
    conveyor.setSynchronizedBuilder( true );
@@ -1159,12 +1194,14 @@ However, if Builder throws an Error, the conveyor will stop! All remaining unfin
 
 ### Stopping Conveyor
 You can also call method stop() explicitly.
+
 ```java
 conveyor.stop();
 ```
 When conveyor is stopped, it will throw the IllegalStateException on any attempt to add new Data to it and content of internal collections will be drained the the Scrap Consumer. Which can be more appropriate solution than just garbage collecting internal data.
 
 If you would like to let conveyor finish all jobs pending completion before stopping it, use method 
+
 ```java
 CompletableFuture<Boolean> stopFuture = conveyor.completeAndStop();
 ```
@@ -1201,6 +1238,7 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 
 ### Exception handling
 Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder (including our own project https://github.com/aegisql/ftry ), but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient. Corresponding Futures will be terminated exceptionally.
+
 ```java
 public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
@@ -1208,6 +1246,7 @@ public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
 }
 ```
+
 ```java
 try {
 ...
@@ -1217,9 +1256,11 @@ try {
    conveyor.part().id(requestKey).value(ex).label(BuilderLabel.FAILURE).place();
 }
 ```
+
 Please remember, that if there are more threads still pending for results - they know nothing about issues in other threads. If Conveyor has a default builder supplier, then first successful message from other thread will re-create build with the same ID (but different future!!!). If there is no timeout, default or set by cart, it can result In memory leak. If there is no default builder supplier, remaining data will be consumed by the Scrap processor.
 
 Second option, process each data source error individually.
+
 ```java
 public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
@@ -1228,6 +1269,7 @@ public enum  BuilderLabel implements SmartLabel<MyBuilder> {
 ...
 }
 ```
+
 ```java
 try {
 ...
@@ -1247,6 +1289,7 @@ SET_FIRST = SET_FIRST.intercept(Exception.class, (builder,error)->{
 	LOG.error("Intercepted Error: "+error.getMessage());			
 });
 ```
+
 Then, you can use the same label SET_FIRST to handle two different classes of messages,
 Strings for user first name and Exeption, if something went wrong.
 
