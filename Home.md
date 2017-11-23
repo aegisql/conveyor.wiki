@@ -411,7 +411,27 @@ conveyor.setReadinessEvaluator((state, builder) -> {
 	return state.previouslyAccepted == 3;
 });
 ```
-First parameter is [State](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/State.java). This class keeps some basic information about the build progress. Second parameter is builder and in this example it is not used at all. Use either or both of them to make a decision. In most case answer will be as simple as in example above. It means that State's counter received 3 building parts and that is exactly what we expect. 
+First parameter is [State](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/State.java). This class keeps some basic information about the build progress. Second parameter is builder and in this example it is not used at all. Use either or both of them to make a decision. In most case answer will be as simple as in example above. It means that State's counter received 3 building parts and that is exactly what we expect.
+
+There are some helping pre-defined scenarios for popular use cases.
+
+Ready when received three values. Identical to the previous example.
+
+```java
+conveyor.setReadinessEvaluator(
+   Conveyor.getTesterFor(conveyor).accepted(3);
+);
+```
+
+Ready when received three values with the following labels
+
+```java
+conveyor.setReadinessEvaluator(
+   Conveyor.getTesterFor(conveyor).accepted("setFirstName","setLastName","setDateOfBirth");
+);
+```
+
+[ReadinessTester](https://github.com/aegisql/conveyor/blob/master/conveyor-core/src/main/java/com/aegisql/conveyor/ReadinessTester.java) class implements the BiPredicate FUnctional interface, so you can build pretty sophisticated readiness logic purely functionally. 
 
 **Second method** - Implement readiness predicate as a part of the Builder code
 
