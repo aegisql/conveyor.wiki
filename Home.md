@@ -22,6 +22,7 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
     * [Time control](#time-control)
     * [Sending Data](#sending-data)
         * [Data Loaders](#data-loaders)
+        * [Properties](#properties)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -55,6 +56,7 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
     * [Singleton](#singleton)
 
 ### _Draft_
+
 _NOTE:_
 
 _Current version is 1.3.x-SNAPSHOT_
@@ -127,9 +129,10 @@ The project is relatively compact and should be easy to start using right out of
 
 ## Let's start
 
-Make sure you using Java 8.
+Make sure you using Java 8
 
 If you use Maven - add this dependency:
+
 ```xml
 <dependency>
   <groupId>com.aegisql</groupId>
@@ -192,6 +195,7 @@ With this in mind you can create an instance of the AssemblingConveyor:
 Conveyor<Integer, String, MyProduct> conveyor = new AssemblingConveyor<>();
 ```
 You also can pass to the constructor a Supplier for alternative inner Queue implementation.
+
 ```java
 Conveyor<Integer, String, MyProduct> conveyor = 
    new AssemblingConveyor<>( () -> new ArrayBlockingQueue(100) );
@@ -502,6 +506,7 @@ public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 [Cart<K,V,L>](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
 
 More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
+
 ```java
 public <X> PartLoader<K, L, X, OUT, Boolean> part();
 
@@ -604,18 +609,21 @@ The following commands are available:
 * timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
 * create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version
 * check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version
+
 ```java
 conveyor.command().id(1).cancel();
 ```
 
 **7.3 - Future Cart**
 Get Product future for already running build. Be careful, as any other message it can create new build if you have specified the default supplier.
+
 ```java
 CompletableFuture<User> uf1 = conveyor.future().id("1").get();
 ```
 
 **7.4 - Multi Key values**
 Part and Command loaders provide some multi-key operations. It means, that data you sent to the conveyor can be applied to multiple builds. Instead of using the id() method of loaders you should use foreach() or foreach(predicate). Method without parameter will apply data to all active builds, the second one will apply data to builds with IDs matching the provided filtering predicate. 
+
 ```java
 conveyor.part().foreach().label(MIN_BID).value(100.00).place();
 //OR for all keys > 1000000
@@ -624,6 +632,7 @@ conveyor.part().foreach( k -> k > 1000000 ).label(MIN_BID).value(100.00).place()
 
 **7.5 - Static values**
 Some values can be treated as constant values, same for all build on a long time intervals, e.g. until they changed in global configuration of your app. In this case, you can keep values for such labels statically. It means, they will be stored on the conveyor level and will be applied to all new builds when they created. But, you still can send normal messages with corresponding labels, if you need to override static defaults.
+
 ```java
 conveyor.staticPart().label(MAX_BID).value(10000.00).place();
 
@@ -631,12 +640,17 @@ conveyor.staticPart().label(MAX_BID).value(10000.00).place();
 conveyor.part().id("VIP_USER").label(MAX_BID).value(20000.00).place();
 ```
 
+### Properties
+
+Consider the following use case.  
+
 ## Some use cases
 
 Utility classes can be used as is, or be a template for your own implementation. They created to demonstrate wide variety of possible applications.
 
 ### Scalars
 If readiness evaluation algorithm always return true
+
 ```java
 (state,builder) -> true;
 ```
@@ -995,6 +1009,7 @@ You can combine  K an L balanced conveyors. In example above any of Assembling C
 Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
 
 You need to include these dependencies in your project:
+
 ```xml
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
