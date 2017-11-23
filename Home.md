@@ -642,7 +642,39 @@ conveyor.part().id("VIP_USER").label(MAX_BID).value(20000.00).place();
 
 ### Properties
 
-Consider the following use case.  
+Consider the following use case. You need to build a report and send it by e-mail to the customer. Report has the following format:
+
+> Date: {date} 
+> Dear {prefix} {lastName},
+> You spent ${spent} since last report 
+> Remaining balance on your account is ${balance}
+>
+
+User Info, such as Last Name, Gender and E-MAil, can be found the Users database, financial reporting can be requested from the billing system. Both use unique user ID to access information. So, userID (**Integer**) is a great candidate for our build key. Report itself is a simple text, so, we going to build a **String** class. Required fields are: Date (Current timestamp on the billing DB side), Prefix (Mr. or Mrs., depending on customers gender field), lastName, spent and balance. This gives us a list of labels and builder API.
+
+ResultConsumer for our build will be an input Queue of the Mailing client.
+
+But wait, where is our E-Mail? Mail Client requires it, but, there is no E-Mail in our report. It's a single String. We could change our product class, so that it can hold both e-mail and report Strings, but, this can't be called an elegant solution, needless to say, it requires more coding from you, and makes whole code less clear, compromising the whole idea of the Builder pattern.
+
+In fact, here we face a situation, where we need to deliver some piece information not to the Builder/Product per se, but to something that happens after the build. To achieve this, you can use Properties 
+
+```java
+conveyor.resultConsumer( bin->{
+    emailClient.sendEmail(  bin.properties.get("E_MAIL"), bin.product )
+}).set();
+....
+....
+conveyor.part()
+    .id(1)
+    .label("lastName")
+    .addProperty("E_MAIL",email)
+    .value(lastName)
+    .place();
+```
+
+Property with name "E_MAIL" will be stored with the build, until its done, and then will be passed to Consumers.
+
+You can add as many properties as you need. Just keep in mind, they stored in a Map, thus later property with the same name will override the previous one. Property can be of any class.
 
 ## Some use cases
 
@@ -659,6 +691,7 @@ then the builder will produce results after processing first Cart with data. It 
 <img src="https://github.com/aegisql/conveyor/blob/master/doc/img/builder4.png" alt="Scalar" height="70%" width="70%">
 
 Example with a simple Comma Separated Value (CSV) line parser:
+
 ```java
 static class StringToUserBuilder extends ScalarConvertingBuilder<String, Person > {
 	@Override
