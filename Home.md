@@ -644,15 +644,12 @@ conveyor.part().id("VIP_USER").label(MAX_BID).value(20000.00).place();
 
 Consider the following use case. You need to build a report and send it by e-mail to the customer. Report has the following format:
 
-> Date: {date} 
-
-> Dear {prefix} {lastName},
-
-> You spent ${spent} since last report 
-
-> Remaining balance on your account is ${balance}
-
->
+```
+Date: {date} 
+Dear {prefix} {lastName},
+You spent ${spent} since last report 
+Remaining balance on your account is ${balance}
+```
 
 User Info, such as Last Name, Gender and E-MAil, can be found the Users database, financial reporting can be requested from the billing system. Both use unique user ID to access information. So, userID (**Integer**) is a great candidate for our build key. Report itself is a simple text, so, we going to build a **String** class. Required fields are: Date (Current timestamp on the billing DB side), Prefix (Mr. or Mrs., depending on customers gender field), lastName, spent and balance. This gives us a list of labels and builder API.
 
