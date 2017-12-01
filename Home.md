@@ -78,7 +78,7 @@ Conveyor requires Java 8 or higher.
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
 
 Schema below shows a typical time line for the builder pattern in a single thread app.
-<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.png height=40% width=40% alt="Single Thread  Builder">
+<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder1.svg height=40% width=40% alt="Single Thread  Builder">
 
 It starts with creation of an instance of the Builder. Builder can be empty or provide some reasonable default values for its building parts. Building parts show up in certain order defined by developer of the app. As soon as all necessary building parts arrived, actual building process starts. Result of the building process is some Product object. Builder object after that is usually discard. If you decide to re-use the builder, then it technically becomes a [Factory](https://en.wikipedia.org/wiki/Factory_(object-oriented_programming))
 
