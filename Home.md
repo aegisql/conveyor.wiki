@@ -1348,7 +1348,12 @@ We already discussed several approaches to implement Labels. Best way is to impl
 ### Inheritance or composition
 TBA
 ### Singleton
-Should you implement conveyor as a singleton?
+If you have to to guarantee uniqueness of an instance of Conveyor, or provide simple access to it from different unconnected  units of your code, you, in most cases, do not need to do anything. Each Conveyor you create must have a unique name. In fact, it has, even if you have not assigned it explicitly. Unique name is used by the JMX service to create corresponding MBean. Bonus side effect of this, you can always request an instance of a Conveyor by its know name (another reason why you should always set conveyor name)
+
+```java
+Conveyor<Integer,String,MyProduct> conveyor = Conveyor.byName("MyProductConveyor");
+```
+
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
