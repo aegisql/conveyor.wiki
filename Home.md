@@ -50,6 +50,7 @@ Announced long time ago [Persistence](#persistence) is in production! This cool 
     * [JMX](#jmx)
 * [Demo](#demo)
 * [Best Practice](#best-practice-and-implementation-ideas)
+    * [Complex products, simple parts](#complex-products-simple-parts)
     * [Exception Handling.](#exception-handling)
     * [Smart Labels.](#smart-labels)
     * [Inheritance or composition](#inheritance-or-composition)
@@ -1256,20 +1257,49 @@ Future will return when there are no more messages in the queue of unfinished bu
 
 ### Build interruption
 It is possible, that some builds take too long time. There are two possible reasons for that.
-* Internal thread stuck a wait condition. e.g. expecting input, or just sleeping.
+* Internal thread in a wait condition. e.g. expecting input, or just sleeping.
 * Long loops
 
-Although, you can send the interrupt commend to a thread, this will not affect thread, if it is not in the wait state, for example, in case of long computations.
+"interrupt" command sent to a thread in a non-wait state will have zero effect on it. e.g. loop
+
+```java
+boolean keepRunning = true;
+
+...
+while(keepRunning) {
+   //very long computations
+   ...
+}
+```
+
+will continue running forever.
 
 method interrupt(String threadName) of the Conveyor interface allows to address some of those issues.
-By default, it just sends the interrupt commend to the thread. However, you can add the @Interruptble
+By default, it just sends the interrupt commend to the thread. However, you can add the Interruptble
 interface to the Builder and implement your own interruption behavior. You can chose to access the inner thread instance, or modify build inner variables, so that it can exit too long computation loops.
 
-Notes: if you send interrupt command to a waiting thread, exception will be thrown, and whole build will be killed.
+```java
+boolean keepRunning = true;
+...
 
-Interrupt command is always applied to the current build. No locking or synchronization.
+//Method of the Interruptable interface
+@Override
+public void interrupt(Thread conveyorThread) {
+   keepRunning = false;
+}
 
-Result an Scrap consumers executed by the same thread, but there is no access to their inner state. You still can try to kill them sending interrupt command to the thread. Hint: use builders ready condition to find in which stage the build is.
+...
+while(keepRunning) {
+   // very long computations
+   ...
+}
+```
+
+Notes: if you send [interrupt](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html#interrupt--) command to a waiting thread, exception will be thrown, and whole build will be killed.
+
+Interrupt command is always applied to the current build. No locking or synchronization. 
+
+Result and Scrap consumers executed by the same thread, but there is no access to their inner state. You still can try to kill them sending interrupt command to the thread. Hint: use builders ready condition to find in which state the build is.
 
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
@@ -1278,10 +1308,44 @@ Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Ba
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/pc2mbean.png width=90% height=90% />
 
+MBeans also created by the PersistentConveyor and its instance of Persistence.
+
+You can access some operations and setters from JMX
+
+Operations:
+* interrupt
+* stop
+* completeAndStop
+* rejectUnexpireableCartsOlderThanMsec(long msec)
+
+Setters:
+* idleHeartBeatMsec(long msec)
+* defaultBuilderTimeoutMsec(long msec)
+* expirationPostponeTimeMsec(long msec)
+ 
+
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/test/java/com/aegisql/conveyor/demo)
 
 ## Best Practice and Implementation ideas
+
+### Complex products, simple parts
+Lets say, Person class, which we used a lot in our examples, has an Address, sometimes more than one. Address, by itself, is another complex class with many fields, such as Street, zip code, state, country, etc. If we were treating an instance of the Person as a usual POJO, we'll do something like this:
+
+```java
+Person p = new Person();
+...
+Address mailingAddress = new Address(<address fields>);
+p.setMailingAddress(mailingAddress);
+
+Address billingAddress = new Address(<address fields>);
+p.setBillingAddress()billibgAddress;
+...
+```
+
+If you were taking address fields from some DB, you would probably ask your DB access layer to provide fully constructed instances of Address. 
+
+But, this is not necessarily the best way to do in case of Conveyor.  
 
 ### Exception handling
 Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder (including our own project https://github.com/aegisql/ftry ), but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient. Corresponding Futures will be terminated exceptionally.
