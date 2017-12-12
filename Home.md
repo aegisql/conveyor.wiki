@@ -1322,7 +1322,6 @@ Setters:
 * idleHeartBeatMsec(long msec)
 * defaultBuilderTimeoutMsec(long msec)
 * expirationPostponeTimeMsec(long msec)
- 
 
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/test/java/com/aegisql/conveyor/demo)
@@ -1345,7 +1344,13 @@ p.setBillingAddress()billibgAddress;
 
 If you were taking address fields from some DB, you would probably ask your DB access layer to provide fully constructed instances of Address. 
 
-But, this is not necessarily the best way to do in case of Conveyor.  
+But, this is not necessarily the best way to do in case of Conveyor.  There are some benefits in passing each field as a separate part.
+
+* Each part will be documented by the conveyor logging system
+* If you have several sources of data, you will have to pass only available parts; if they have NULL values, you will know it explicitly.
+* Persistence becomes much easier, if you use only trivial parts, such as Strings, Numbers, Dates, etc.
+* Data transport can be abstracted to work with simple named values, rather than changing over time business entities.
+* Transport and serialization of simple objects is also easier.
 
 ### Exception handling
 Since the main purpose of the framework is to provide standard data aggregation mechanism in multi-source and multi-thread environment, it is very common that various sources will come with their distinctive families of exceptions. When exception happens in some thread, then the easiest way to inform conveyor about is is to treat exception as a normal  message. There a many different approaches how exceptions can be handled by the Builder (including our own project https://github.com/aegisql/ftry ), but in many practical cases the easiest way is just to re-throw the exception as soon as it received. This will result in termination of the build and call of the Scrap Bin processor, which, in many cases, is sufficient. Corresponding Futures will be terminated exceptionally.
