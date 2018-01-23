@@ -1,7 +1,7 @@
 # Reactive Builder Framework
 
 ## New!
-Announced long time ago [Persistence](#persistence) is in production! This cool new feature brings Conveyor to a whole new level and opens it to enterprise integration solutions. 
+Conveyors now can be created from configuration stored in .properties and YAML files 
 
 ## Table Of Contents
 
