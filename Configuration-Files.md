@@ -30,6 +30,9 @@ ConveyorConfiguration.PROPERTY_PREFIX = "conv";
 //Optional: change Configurator builder timeout to avoid circular dependency dead lock
 ConveyorConfiguration.DEFAULT_TIMEOUT_MSEC = 10_000;
 
+//List of config files.
+//At least one is mandatory. No default name assumptions
+//Absolute or Classpath paths
 ConveyorConfiguration.build("classpath:application.properties","/work/more.properties");
 ```
   
