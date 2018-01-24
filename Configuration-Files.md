@@ -17,7 +17,6 @@ ConveyorConfiguration.build("classpath:application.yml","/work/more.properties")
 Conveyor<Integer,Labels,Product> myConveyor = Conveyor.byName("my_conveyor");
 
 ```
-
 ## .properties format
 Configurator is compatible with Java's [Properties](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html) format with some extensions.
 * Preserving order of lines in the properties file
@@ -42,6 +41,17 @@ All fields between the firs and the last will be combined in one (with dots), an
 
   
 ## YAML format
+```yaml
+conveyor.default_property: value
+conveyor:
+  default_property: value
+conveyor.name.property: value
+conveyor.name:
+  property: value
+conveyor:
+  name:
+    property: value
+```
 ## List of supported properties
 ```properties
 #List of supported properties
