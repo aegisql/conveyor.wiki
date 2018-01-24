@@ -748,6 +748,8 @@ You can add as many properties as you need. Just keep in mind, they stored in a 
 ## Configuration Files
 Support for configuration files was added to version 1.3.10. It is not feature complete and has status of beta version.
 
+[Configuration File Documentation](https://github.com/aegisql/conveyor/wiki/Configuration-Files)
+
 Include configurator dependency into your project pom.xml
 ```xml
 <dependency>
