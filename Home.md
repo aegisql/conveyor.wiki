@@ -23,7 +23,7 @@ Conveyors now can be created from [configuration](https://github.com/aegisql/con
     * [Sending Data](#sending-data)
         * [Data Loaders](#data-loaders)
         * [Properties](#properties)
-        * [Configuration Files](#configuration-files)
+    * [Configuration Files](#configuration-files)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -745,7 +745,9 @@ Property with name "E_MAIL" will be stored with the build, until its done, and t
 
 You can add as many properties as you need. Just keep in mind, they stored in a Map, thus later property with the same name will override the previous one. Property can be of any class.
 
-### Configuration Files
+## Configuration Files
+Support for configuration files was added to version 1.3.10. It is not feature complete and has status of beta version.
+
 Include configurator dependency into your project pom.xml
 ```xml
 <dependency>
