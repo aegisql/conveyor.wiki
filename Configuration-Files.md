@@ -26,6 +26,6 @@ All fields between the firs and the last will be combined in one, and assigned t
   
 ## YAML format
 ## List of supported properties
-```bash
+```properties
 #List of supported properties
 ```
