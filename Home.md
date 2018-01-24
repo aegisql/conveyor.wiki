@@ -746,6 +746,34 @@ Property with name "E_MAIL" will be stored with the build, until its done, and t
 You can add as many properties as you need. Just keep in mind, they stored in a Map, thus later property with the same name will override the previous one. Property can be of any class.
 
 ### Configuration Files
+Include configurator dependency into your project pom.xml
+```xml
+<dependency>
+  <groupId>com.aegisql</groupId>
+  <artifactId>conveyor-configurator</artifactId>
+  <version>1.3.10</version>
+</dependency>
+```
+Now you can create and configure conveyors without writing a single line of code in Java
+
+Example: First, add to your property file lines. e.g. file name is application.properties
+```sh
+conveyor.my_conveyor.idleHeartBeat = 1.5 SECONDS
+conveyor.my_conveyor.defaultBuilderTimeout = 1 SECONDS
+conveyor.my_conveyor.supplier = new com.aegisql.conveyor.AssemblingConveyor();
+```
+Then, use this code to initialize conveyors
+```java
+ConveyorConfiguration.build("classpath:application.properties");
+```
+Now, from any place of your code,
+```java
+Conveyor<Integer,String,String> myConveyor = Conveyor.byName("my_conveyor");
+...
+```
+Configurator also supports YAML files. 
+More detailed documentation will follow.
+ 
 
 ## Some use cases
 
