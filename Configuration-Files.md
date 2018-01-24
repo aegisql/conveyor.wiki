@@ -70,6 +70,9 @@ conveyor:
       - >
         label = com.aegisql.conveyor.config.harness.NameLabel.LAST;
         value = "-suffix";
+#If you have only one value though, treat it as scalar
+  other_name:
+    acceptLabels: '"X"'
 ```
 ## List of supported properties
 ```properties
