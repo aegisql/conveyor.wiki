@@ -41,16 +41,22 @@ All fields between the firs and the last will be combined in one (with dots), an
 
   
 ## YAML format
+Organizing keys
 ```yaml
+#Use the same "dot" delimited format as properties files
 conveyor.default_property: value
+conveyor.name.property: value
+#Or put each park of the key on its "level"
 conveyor:
   default_property: value
-conveyor.name.property: value
 conveyor.name:
   property: value
 conveyor:
   name:
     property: value
+```
+Transform multiple keys in YAML arrays
+```yaml
 ```
 ## List of supported properties
 ```properties
