@@ -38,7 +38,7 @@ All other fields are considered as a name of conveyor we create, and they are op
 
 So, minimal number of key parts is two. If key has only two parts, those properties are considered as defaults, and will be applied to all conveyors.
 
-All fields between the firs and the last will be combined in one, and assigned to a conveyor as its name.
+All fields between the firs and the last will be combined in one (with dots), and assigned to a conveyor as its name.
 
   
 ## YAML format
