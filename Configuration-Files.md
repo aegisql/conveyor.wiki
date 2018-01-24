@@ -1,5 +1,23 @@
 # Configuration Files
 Configurator supports files in .properties and YAML formats.
+
+### Initializing conveyors
+```java
+//Optional: change default property prefix
+ConveyorConfiguration.PROPERTY_PREFIX = "conv";
+//Optional: change Configurator builder timeout to avoid circular dependency dead lock
+ConveyorConfiguration.DEFAULT_TIMEOUT_MSEC = 10_000;
+
+//List of config files.
+//At least one is mandatory. No default name assumptions
+//Absolute or Classpath paths
+ConveyorConfiguration.build("classpath:application.yml","/work/more.properties");
+...
+//Anywhere in your code
+Conveyor<Integer,Labels,Product> myConveyor = Conveyor.byName("my_conveyor");
+
+```
+
 ## .properties format
 Configurator is compatible with Java's [Properties](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html) format with some extensions.
 * Preserving order of lines in the properties file
@@ -22,19 +40,6 @@ So, minimal number of key parts is two. If key has only two parts, those propert
 
 All fields between the firs and the last will be combined in one, and assigned to a conveyor as its name.
 
-### Initializing conveyors
-```java
-
-//Optional: change default property preffix
-ConveyorConfiguration.PROPERTY_PREFIX = "conv";
-//Optional: change Configurator builder timeout to avoid circular dependency dead lock
-ConveyorConfiguration.DEFAULT_TIMEOUT_MSEC = 10_000;
-
-//List of config files.
-//At least one is mandatory. No default name assumptions
-//Absolute or Classpath paths
-ConveyorConfiguration.build("classpath:application.properties","/work/more.properties");
-```
   
 ## YAML format
 ## List of supported properties
