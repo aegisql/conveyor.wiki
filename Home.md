@@ -23,6 +23,7 @@ Conveyors now can be created from configuration stored in .properties and YAML f
     * [Sending Data](#sending-data)
         * [Data Loaders](#data-loaders)
         * [Properties](#properties)
+        * [Configuration Files](#configuration-files)
 * [Some use cases](#some-use-cases)
     * [Scalars](#scalars)
     * [Collections](#collections)
@@ -138,7 +139,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.3.7</version>
+  <version>1.3.10</version>
 </dependency>
 ```
 
@@ -743,6 +744,8 @@ conveyor.part()
 Property with name "E_MAIL" will be stored with the build, until its done, and then will be passed to Consumers.
 
 You can add as many properties as you need. Just keep in mind, they stored in a Map, thus later property with the same name will override the previous one. Property can be of any class.
+
+### Configuration Files
 
 ## Some use cases
 
