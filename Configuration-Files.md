@@ -55,8 +55,14 @@ conveyor:
   name:
     property: value
 ```
-Transform multiple keys in YAML arrays
+Put properties that allow multiple values in YAML arrays
 ```yaml
+conveyor:
+  name:
+    acceptLabels: 
+      - '"X"'
+      - '"Y"'
+      - '"Z"'
 ```
 ## List of supported properties
 ```properties
