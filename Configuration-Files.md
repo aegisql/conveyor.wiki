@@ -46,7 +46,7 @@ Organizing keys
 #Use the same "dot" delimited format as properties files
 conveyor.default_property: value
 conveyor.name.property: value
-#Or put each park of the key on its "level"
+#Or put each part of the key on its "level"
 conveyor:
   default_property: value
 conveyor.name:
