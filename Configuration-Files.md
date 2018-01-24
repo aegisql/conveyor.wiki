@@ -63,6 +63,13 @@ conveyor:
       - '"X"'
       - '"Y"'
       - '"Z"'
+    staticPart: 
+      - >
+        label = com.aegisql.conveyor.config.harness.NameLabel.FIRST;
+        value = "preffix-";
+      - >
+        label = com.aegisql.conveyor.config.harness.NameLabel.LAST;
+        value = "-suffix";
 ```
 ## List of supported properties
 ```properties
