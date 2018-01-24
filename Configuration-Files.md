@@ -31,6 +31,7 @@ All fields between the firs and the last will be combined in one, and assigned t
 
 #Names for time units must be compatible with Java's TimeUnits enum
 #Time units allows fraction
+#This is an example of default parameter
 conveyor.idleHeartBeat = 1.5 SECONDS
 conveyor.conveyor_name.defaultBuilderTimeout = 1 SECONDS
 #If time unit omitted, MILLISECONDS assumed
@@ -108,8 +109,8 @@ conveyor.conveyor_name.cartPayloadAccessor = com.aegisql.conveyor.config.ConfigU
 #Adding Parallelism
 #There are two mutually exclusive ways to set parallelism
 
-#If parallel parameter contains a comma separated list of conveyors, then it is treated as 
-#a L-Balanced conveyor
+#If parallel parameter contains a comma separated list of conveyors, 
+#then it is treated as a L-Balanced conveyor
 conveyor.conveyor_name.parallel = conveyor_name_1, conveyor_name_2
 #If parallel parameter contains a number > 1, then it is treated as 
 #a K-Balanced conveyor
