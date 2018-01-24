@@ -23,6 +23,15 @@ So, minimal number of key parts is two. If key has only two parts, those propert
 All fields between the firs and the last will be combined in one, and assigned to a conveyor as its name.
 
 ### Initializing conveyors
+```java
+
+//Optional: change default property preffix
+ConveyorConfiguration.PROPERTY_PREFIX = "conv";
+//Optional: change Configurator builder timeout to avoid circular dependency dead lock
+ConveyorConfiguration.DEFAULT_TIMEOUT_MSEC = 10_000;
+
+ConveyorConfiguration.build("classpath:application.properties","/work/more.properties");
+```
   
 ## YAML format
 ## List of supported properties
