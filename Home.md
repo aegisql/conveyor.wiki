@@ -1,7 +1,7 @@
 # Reactive Builder Framework
 
 ## New!
-Conveyors now can be created from configuration stored in .properties and YAML files 
+Conveyors now can be created from [configuration](https://github.com/aegisql/conveyor/wiki#configuration-files) stored in .properties and YAML files 
 
 ## Table Of Contents
 
