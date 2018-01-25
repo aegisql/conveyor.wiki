@@ -1,6 +1,15 @@
 # Configuration Files
 Configurator supports files in .properties and YAML formats.
 
+It requires the following dependency in your project
+```xml
+<dependency>
+    <groupId>com.aegisql</groupId>
+    <artifactId>conveyor-configurator</artifactId>
+    <version>1.3.10</version>
+</dependency>
+```
+
 ### Initializing conveyors
 ```java
 //Optional: change default property prefix
