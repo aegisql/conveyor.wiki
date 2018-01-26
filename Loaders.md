@@ -31,7 +31,7 @@ public interface Conveyor<K, L, OUT> {
 ```
 ### PartLoader
 [PartLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/PartLoader.java) is the main vehicle that sends data to conveyors. It's API includes methods:
-* **id(K id)** - Sets ID for the build. Call if the **id** method cancels any predicates set by **foreach** methods
+* **id(K id)** - Sets ID for the build. Call of the **id** method cancels any predicates set by **foreach** methods
 * **foreach()** - Tells conveyor to apply values to all active builds. Call of the **foreach** method removes value of key set by the **id** call
 * **foreach(Predicate&lt;K&gt; f)** - Tells conveyor to apply values to all active builds, with keys matching provided filter. Call of the **foreach** method removes value of key set by the **id** call
 * **label(L l)** - Sets label.
@@ -39,7 +39,10 @@ public interface Conveyor<K, L, OUT> {
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
-
+Example
+```java
+conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS).place();
+```
 ### StaticPartLoader
 [StaticPartLoader](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/loaders/StaticPartLoader.java) - loads data, that will be stored on the conveyor level, and applied to all newly created builds in undefined order. Note that static parts have no expiration time. If you would like to delete static value, you should call the delete() method explicitly. The API includes methods:
 * **label(L l)** - Sets label.
