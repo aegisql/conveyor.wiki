@@ -39,6 +39,7 @@ public interface Conveyor<K, L, OUT> {
 * **expirationTime** - Sets expiration time. Expiration time can be a long epoch timestamp in milliseconds, or Instant object
 * **ttl** - Sets TTL. TTL can be passed as a TimeUnit or as a Duration
 * **place()** - data will not be sent, until this method is called. Unlike previous methods it returns a Future of the building part.
+
 Example
 ```java
 conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS).place();
