@@ -1,7 +1,7 @@
 # Reactive Builder Framework
 
 ## New!
-Conveyors now can be created from [configuration](https://github.com/aegisql/conveyor/wiki#configuration-files) stored in .properties and YAML files 
+Conveyors and Derby Persistences now can be created from [configuration](https://github.com/aegisql/conveyor/wiki#configuration-files) stored in .properties and YAML files 
 
 ## Table Of Contents
 
@@ -139,7 +139,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.3.10</version>
+  <version>1.3.11</version>
 </dependency>
 ```
 
@@ -755,7 +755,7 @@ Include configurator dependency into your project pom.xml
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-configurator</artifactId>
-  <version>1.3.10</version>
+  <version>1.3.11</version>
 </dependency>
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
