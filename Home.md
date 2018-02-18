@@ -947,7 +947,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.3.7</version>
+  <version>1.3.11</version>
 </dependency>
 ```
 
@@ -1160,13 +1160,13 @@ You need to include these dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.3.7</version>
+  <version>1.3.11</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.3.7</version>
+  <version>1.3.11</version>
 </dependency>
 
 <dependency>
