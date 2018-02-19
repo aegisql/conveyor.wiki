@@ -760,7 +760,7 @@ Include configurator dependency into your project pom.xml
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
 
-Example: First, add to your property file lines. e.g. file name is application.properties
+Example: First, add to your property file lines. e.g. file name is application.yml
 ```yaml
 conveyor:
   my_conveyor:
@@ -782,7 +782,7 @@ conveyor:
 ```
 Then, use this code to initialize conveyors
 ```java
-ConveyorConfiguration.build("classpath:application.properties");
+ConveyorConfiguration.build("classpath:application.yml");
 ```
 Now, from any place of your code,
 ```java
