@@ -38,7 +38,8 @@ conveyor.[name_part_1.][name_part_2.][...]field_name
 
 First field is always a upper or lower case word "conveyor". This default can be changed by re-assigning value of the constant
 ```java
-ConveyorConfiguration.PROPERTY_PREFIX
+ConveyorConfiguration.PROPERTY_PREFIX = "CONVEYOR";
+ConveyorConfiguration.PROPERTY_DELIMITER = ".";
 ```
 Last field is always a name of the conveyor property we want to set.
 
