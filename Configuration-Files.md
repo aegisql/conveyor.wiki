@@ -6,7 +6,7 @@ It requires the following dependency in your project
 <dependency>
     <groupId>com.aegisql</groupId>
     <artifactId>conveyor-configurator</artifactId>
-    <version>1.3.10</version>
+    <version>1.3.11</version>
 </dependency>
 ```
 
