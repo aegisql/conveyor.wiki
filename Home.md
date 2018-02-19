@@ -761,10 +761,24 @@ Include configurator dependency into your project pom.xml
 Now you can create and configure conveyors without writing a single line of code in Java
 
 Example: First, add to your property file lines. e.g. file name is application.properties
-```sh
-conveyor.my_conveyor.idleHeartBeat = 1.5 SECONDS
-conveyor.my_conveyor.defaultBuilderTimeout = 1 SECONDS
-conveyor.my_conveyor.supplier = new com.aegisql.conveyor.AssemblingConveyor();
+```yaml
+conveyor:
+  my_conveyor:
+    builderSupplier:  new com.aegisql.conveyor.config.harness.StringSupplier("c9-1");
+    defaultBuilderTimeout:  1 SECONDS
+    firstResultConsumer:  new com.aegisql.conveyor.consumers.result.LogResult()
+    firstScrapConsumer:  new com.aegisql.conveyor.consumers.scrap.LogScrap()
+    readyWhenAccepted:  
+      - com.aegisql.conveyor.config.harness.NameLabel.FIRST
+      - com.aegisql.conveyor.config.harness.NameLabel.LAST
+    persistence:
+      derby.my_conveyor.parts:
+        keyClass: java.lang.Integer
+        archiveStrategy:
+          path: ./
+          maxFileSize: 20KB
+          bucketSize: 50
+          zip: true
 ```
 Then, use this code to initialize conveyors
 ```java
