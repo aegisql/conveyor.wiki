@@ -789,8 +789,8 @@ Now, from any place of your code,
 Conveyor<Integer,String,String> myConveyor = Conveyor.byName("my_conveyor");
 ...
 ```
-Configurator also supports YAML files. 
-More detailed documentation will follow.
+Configurator supports properties and YAML files. 
+More [Detailed Documentation](https://github.com/aegisql/conveyor/wiki/Configuration-Files).
  
 
 ## Some use cases
