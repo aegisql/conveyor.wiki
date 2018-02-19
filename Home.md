@@ -764,7 +764,7 @@ Example: First, add to your property file lines. e.g. file name is application.p
 ```yaml
 conveyor:
   my_conveyor:
-    builderSupplier:  new com.aegisql.conveyor.config.harness.StringSupplier("c9-1");
+    builderSupplier:  new org.myproject.product.ProductBuilder();
     defaultBuilderTimeout:  1 SECONDS
     firstResultConsumer:  new com.aegisql.conveyor.consumers.result.LogResult()
     firstScrapConsumer:  new com.aegisql.conveyor.consumers.scrap.LogScrap()
