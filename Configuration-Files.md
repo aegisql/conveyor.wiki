@@ -232,10 +232,30 @@ conveyor.conveyor_name.readyWhenAccepted = com.aegisql.conveyor.config.harness.N
 ```
 # Persistence Configuration
 ## Persistence .properties format
-Same as Persistence .properties format
+* Similar to Conveyor .properties format
+* All properties that do not start with **persistence.** are ignored. 
 ### Format of the persistence key.
+Property key is a dot separated string with two or mode fields.
+
+persistence.[type].[schema].[parts].[field[.subField]] = value
+
+First field is always a upper or lower case word "persistence". This default can be changed by re-assigning value of two constants
+```java
+ConveyorConfiguration.PERSISTENCE_PREFIX = "PERSISTENCE";
+ConveyorConfiguration.PROPERTY_DELIMITER = ".";
+```
+
+Second field - type of persistence. Now only 'derby' type is supported
+
+Third field - schema name
+
+Fourth field - name of table or collection to store parts
+
+All other fields - name of the property
+
+So, minimal number of key parts is two. If key has only two parts, those properties are considered as defaults, and will be applied to all conveyors.
 
 ## List of supported Persistence properties
-
+Check [current list](https://github.com/aegisql/conveyor/blob/master/conveyor-configurator/src/test/resources/persistence.properties)
 ```properties
 ```
