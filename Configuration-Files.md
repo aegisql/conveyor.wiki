@@ -84,7 +84,7 @@ conveyor:
   other_name:
     acceptLabels: '"X"'
 ```
-## List of supported properties
+## List of supported Conveyor properties
 Check [current list](https://github.com/aegisql/conveyor/blob/master/conveyor-configurator/src/test/resources/supported.properties)
 ```properties
 #List of supported properties
