@@ -18,6 +18,8 @@ Conveyor configurator will read properties in the following order:
 ```java
 //Optional: change default property prefix
 ConveyorConfiguration.PROPERTY_PREFIX = "conv";
+//Optional: You can chose other field delimiter than "."
+ConveyorConfiguration.PROPERTY_DELIMITER = ".";
 //Optional: change Configurator builder timeout to avoid circular dependency dead lock
 ConveyorConfiguration.DEFAULT_TIMEOUT_MSEC = 10_000;
 
@@ -40,7 +42,7 @@ Property key is a dot separated string with two or mode fields.
 
 conveyor.[name_part_1.][name_part_2.][...]field_name
 
-First field is always a upper or lower case word "conveyor". This default can be changed by re-assigning value of the constant
+First field is always a upper or lower case word "conveyor". This default can be changed by re-assigning value of two constants
 ```java
 ConveyorConfiguration.PROPERTY_PREFIX = "CONVEYOR";
 ConveyorConfiguration.PROPERTY_DELIMITER = ".";
