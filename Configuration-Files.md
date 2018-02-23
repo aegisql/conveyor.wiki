@@ -1,4 +1,5 @@
-# Configuration Files
+# Usage
+## Connect Dependency
 Configurator supports files in .properties and YAML formats.
 
 It requires the following dependency in your project
@@ -10,7 +11,7 @@ It requires the following dependency in your project
 </dependency>
 ```
 
-### Initializing conveyors
+## Initialize conveyors
 Conveyor configurator will read properties in the following order:
 * Provided list of properties or YAML files
 * OS Environment Variables
@@ -32,6 +33,8 @@ ConveyorConfiguration.build("classpath:application.yml","/work/more.properties")
 Conveyor<Integer,Labels,Product> myConveyor = Conveyor.byName("my_conveyor");
 
 ```
+
+# Conveyor Configuration
 ## .properties format
 Configurator is compatible with Java's [Properties](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html) format with some extensions.
 * Preserving order of lines in the properties file
@@ -227,3 +230,4 @@ conveyor.conveyor_name.readyWhenAccepted = 2 com.aegisql.conveyor.config.harness
 conveyor.conveyor_name.readyWhenAccepted = com.aegisql.conveyor.config.harness.NameLabel.END
 
 ```
+# Persistence Configuration
