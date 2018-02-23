@@ -231,9 +231,9 @@ conveyor.conveyor_name.readyWhenAccepted = com.aegisql.conveyor.config.harness.N
 
 ```
 # Persistence Configuration
-## Conveyor .properties format
-
-### Format of the key.
+## Persistence .properties format
+Same as Persistence .properties format
+### Format of the persistence key.
 
 ## List of supported Persistence properties
 
