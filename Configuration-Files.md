@@ -11,6 +11,10 @@ It requires the following dependency in your project
 ```
 
 ### Initializing conveyors
+Conveyor configurator will read properties in the following order:
+* Provided list of properties or YAML files
+* OS Environment Variables
+* JVM system variables
 ```java
 //Optional: change default property prefix
 ConveyorConfiguration.PROPERTY_PREFIX = "conv";
