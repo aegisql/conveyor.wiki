@@ -89,7 +89,7 @@ conveyor:
 #List of supported properties
 
 #Names for time units must be compatible with Java's TimeUnits enum
-#Time units allows fraction
+#Time unit allows fraction
 #This is an example of default parameter
 conveyor.idleHeartBeat = 1.5 SECONDS
 conveyor.conveyor_name.defaultBuilderTimeout = 1 SECONDS
@@ -97,7 +97,12 @@ conveyor.conveyor_name.defaultBuilderTimeout = 1 SECONDS
 conveyor.conveyor_name.rejectUnexpireableCartsOlderThan = 10000
 
 #Optional. Default is AssemblingConveyor
+#If defined, this parameter overrides 'maxQueueSize'
 conveyor.conveyor_name.supplier = new com.aegisql.conveyor.AssemblingConveyor();
+#If maxQueueSize is defined, AssemblingConveyor instance with ArrayBlockingQueue will be created
+#If defined, this parameter overrides any custom 'supplier'
+#If your custom conveyor needs queue size initialization, do it with the 'supplier'
+conveyor.conveyor_name.maxQueueSize: 10000
 
 #Desirable parameter.
 #Conveyor must have a builder supplier by the time it is used.  
@@ -196,8 +201,22 @@ conveyor.b.dependency = a
 conveyor.conveyor.name.defaultBuilderTimeout = 1 SECONDS
 
 #User defined ResultConsumer for the CONFIGURATOR conveyor
-#To get access to the conveyor right after it created and initialized by provided parameters
-#Allows to customize conveyors in a way which is not covered by configurator itself. 
+#To get access to the conveyor right after it were created and initialized with provided parameters
+#Allows to customize conveyors in a way which is not covered by configurator itself.
 conveyor.conveyor_name.postInit = com.aegisql.conveyor.config.ConfigUtilsTest.conveyor_namePostCreation; //custom post-creation processor
+#Next param can be applied only as default.
+#conveyor.postFailure = <some ref or function>
+
+#Configurator provides limited support for JavaScript Functions
+#In place of Conveyor Functionsl interfaces
+conveyor.postFailure = function(bin){print('FAILED '+bin.key);}
+conveyor.conveyor.name.postInit = function(bin){print('CREATED CONVEYOR '+bin.product.getName());}
+
+#Readiness Tester
+#Optional number of times the label must be accepted before ready will fire.
+#Default is one
+#Can be combined with Readiness Evaluators. 
+conveyor.conveyor_name.readyWhenAccepted = 2 com.aegisql.conveyor.config.harness.NameLabel.FIRST,com.aegisql.conveyor.config.harness.NameLabel.LAST
+conveyor.conveyor_name.readyWhenAccepted = com.aegisql.conveyor.config.harness.NameLabel.END
 
 ```
