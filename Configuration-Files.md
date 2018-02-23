@@ -35,7 +35,7 @@ Conveyor<Integer,Labels,Product> myConveyor = Conveyor.byName("my_conveyor");
 ```
 
 # Conveyor Configuration
-## .properties format
+## Conveyor .properties format
 Configurator is compatible with Java's [Properties](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html) format with some extensions.
 * Preserving order of lines in the properties file
 * All properties that do not start with **conveyor.** are ignored. 
@@ -231,3 +231,11 @@ conveyor.conveyor_name.readyWhenAccepted = com.aegisql.conveyor.config.harness.N
 
 ```
 # Persistence Configuration
+## Conveyor .properties format
+
+### Format of the key.
+
+## List of supported Persistence properties
+
+```properties
+```
