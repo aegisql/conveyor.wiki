@@ -256,6 +256,30 @@ All other fields - name of the property
 So, minimal number of key parts is two. If key has only two parts, those properties are considered as defaults, and will be applied to all conveyors.
 
 ## Yaml Format
+Key structure for YAML property keys is similar to the Conveyor YAML keys.
+
+persistence can be added directly to the conveyor.persistence property, like in example below
+
+```yaml
+conveyor:
+  conv_name:
+    builderSupplier:  new com.aegisql.conveyor.config.harness.StringSupplier("c9-1");
+    defaultBuilderTimeout:  1 SECONDS
+    firstResultConsumer:  new com.aegisql.conveyor.consumers.result.LogResult()
+    firstScrapConsumer:  new com.aegisql.conveyor.consumers.scrap.LogScrap()
+    readyWhenAccepted:  
+      - com.aegisql.conveyor.config.harness.NameLabel.FIRST
+      - com.aegisql.conveyor.config.harness.NameLabel.LAST
+    persistence:
+      derby.conv_name.parts:
+        keyClass: java.lang.Integer
+        archiveStrategy:
+          path: ./
+          maxFileSize: 20KB
+          bucketSize: 50
+          zip: true
+
+```
 
 ## List of supported Persistence properties
 Check [current list](https://github.com/aegisql/conveyor/blob/master/conveyor-configurator/src/test/resources/persistence.properties)
