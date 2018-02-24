@@ -255,6 +255,8 @@ All other fields - name of the property
 
 So, minimal number of key parts is two. If key has only two parts, those properties are considered as defaults, and will be applied to all conveyors.
 
+## Yaml Format
+
 ## List of supported Persistence properties
 Check [current list](https://github.com/aegisql/conveyor/blob/master/conveyor-configurator/src/test/resources/persistence.properties)
 ```properties
