@@ -1471,7 +1471,14 @@ If you have to to guarantee uniqueness of an instance of Conveyor, or provide si
 ```java
 Conveyor<Integer,String,MyProduct> conveyor = Conveyor.byName("MyProductConveyor");
 ```
+Conveyor also provides "Lazy suppliers" for named conveyors. Lazy supplier can be obtained at ani time,
+regardless of, if corresponding conveyor already initiated or not. It makes instantiation of Conveyor easier.
 
+```java
+private Supplier<Conveyor> conveyorSupplier = Conveyor.lazySupplier("MyProductConveyor");
+...
+Conveyor<Integer,String,MyProduct> myProductConveyor = conveyorSupplier.get();
+```
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2016_
 
