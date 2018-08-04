@@ -1,7 +1,10 @@
 # Reactive Creational Framework
 
-## New!
-Conveyors and Derby Persistences now can be created from [configuration](https://github.com/aegisql/conveyor/wiki#configuration-files) stored in .properties and YAML files 
+## New in 1.3.13!
+* Lazy suppliers for Conveyor and Persistence.
+* Peek family of commands allows to access Product in near real time.
+* Memento mechanism allows to keep build state and later restore from it. 
+* Compaction mechanism for Persistence.
 
 ## Table Of Contents
 
