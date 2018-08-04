@@ -131,7 +131,7 @@ The project is relatively compact and should be easy to start using right out of
 
 ## Let's start
 
-Make sure you using Java 8
+Make sure you using Java 8 or higher
 
 If you use Maven - add this dependency:
 
