@@ -1372,6 +1372,13 @@ Setters:
 * defaultBuilderTimeoutMsec(long msec)
 * expirationPostponeTimeMsec(long msec)
 
+You can tell Conveyor to remove instance from the JMX visibility
+```java
+Conveyor.unRegister("myConveyor");
+```
+
+Note: If you unregister your conveyor, it also makes it invisible for byName resolution and Lazy Suppliers.
+
 ## Demo
 [Some Demos](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/test/java/com/aegisql/conveyor/demo)
 
@@ -1471,7 +1478,7 @@ If you have to to guarantee uniqueness of an instance of Conveyor, or provide si
 ```java
 Conveyor<Integer,String,MyProduct> conveyor = Conveyor.byName("MyProductConveyor");
 ```
-Conveyor also provides "Lazy suppliers" for named conveyors. Lazy supplier can be obtained at ani time,
+Conveyor also provides "Lazy suppliers" for named conveyors. Lazy supplier can be obtained at any time,
 regardless of, if corresponding conveyor already initiated or not. It makes instantiation of Conveyor easier.
 
 ```java
