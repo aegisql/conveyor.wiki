@@ -33,10 +33,11 @@
     * [Chaining conveyors](#chaining-conveyors)
     * [Caching](#caching)
     * [Delay Line](#delay-line)
-* [Scaling performance](#scaling-performance)
+* [Performance optimization](#performance-optimization)
     * [Scaling by key](#scaling-by-key)
     * [Scaling by Label](#scaling-by-label)
     * [Even more scaling](#even-more-scaling)
+    * [Priority management](#priority-management)
 * [Persistence](#persistence)
     * [Features](#features)
     * [Limitations](#limitations)
@@ -953,7 +954,7 @@ Some notes: If you decide to use the Building Framework as a caching tool and ke
 ```
 This example will order numbers incrementally in the result array list.
 
-## Scaling performance
+## Performance optimization
 [ParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/ParallelConveyor.java) launches several instances of the Conveyor. Each in its own thread. This allows to scale building on multi-core computers in cases when building takes significant time and causes significant growth of the input queue.
 
 You need to include this dependency in your project:
@@ -1165,6 +1166,17 @@ You can call acceptLabels several times, if you need. Once added labels cannot b
 
 ### Even more scaling
 You can combine  K an L balanced conveyors. In example above any of Assembling Conveyors can be replaced by a KBalancedParallelConveyor with corresponding parallelism factor.
+
+### Priority management
+To enable message priority support you must create AssemblingConveyor with the Priority Queue supplier. corresponding methods **priority(long priority)** were added to loaders.
+
+```java
+Conveyor<Integer,String,String> c = new AssemblingConveyor<>(BlockingPriorityQueue::new));
+...
+c.part().id(1).label("X").value("Y").priority(100).place();
+```
+
+Please note that setting priority will not guarantee, that certain message will be processed in front of another message. It affects only positioning of carts in the balancing input queue. Input queue can be empty most of the time, in this case, behavior of the conveyor will be undistinguishable from any non priority queue. But, if you have serious data accumulation in the input queue, e.g. you processing many slow messages, then setting up priority will help to place some carts before another and improve conveyor latency time. 
 
 ## Persistence
 Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
