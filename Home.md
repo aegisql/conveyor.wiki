@@ -1178,6 +1178,8 @@ c.part().id(1).label("X").value("Y").priority(100).place();
 
 Please note that setting priority will not guarantee, that certain message will be processed in front of another message. It affects only positioning of carts in the balancing input queue. Input queue can be empty most of the time, in this case, behavior of the conveyor will be undistinguishable from any non priority queue. But, if you have serious data accumulation in the input queue, e.g. you processing many slow messages, then setting up priority will help to place some carts before another and improve conveyor latency time. 
 
+Carts with same priority will be ordered by their actual creation timestamp.
+
 ## Persistence
 Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
 
