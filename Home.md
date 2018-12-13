@@ -77,7 +77,8 @@ _Previous versions_
 [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
 ## About Conveyor
-Conveyor is a scaleable asynchronous creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is more focused on data integrity and timing, than on data delivering mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. It is compact and has no dependencies.
+Conveyor is a scaleable asynchronous creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and timing, than on data transmittance mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier and straightforward task.
+It is compact and has minimal dependencies.
 
 Conveyor requires Java 8 or higher.
 
