@@ -104,9 +104,6 @@ Some reasons why developers can decide to use builders:
 * Lazy instantiation. You create the Product only when you need it from parts that available earlier.
 
 ## Reactive Builder
-
-Now imagine that you have to build more than one Product object (usually, much more than one), and that different building parts arrive asynchronously, from independent sources and parallel threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. Builder knows which parts have already arrived, but it cannot make any predictions about size, order and pace of other data. It has to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. 
-
 [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm around data flows. Some features of reactive systems were summarized by authors of the [Reactive Manifesto](https://www.reactivemanifesto.org). Properly designed reactive system is:
 
 * Responsive: The system responds in a timely manner if at all possible.
@@ -116,7 +113,7 @@ Now imagine that you have to build more than one Product object (usually, much m
 
 When a reactive approach is embedded in an Object Oriented programming language, such as Java, developers face certain [challenges](https://en.wikipedia.org/wiki/Reactive_programming#Interaction_with_Mutable_State) caused by conflicts between mutability of Java objects and pure functional nature of reactive expressions.
 
-Reactive Builder project, thus, is an attempt to create a framework that will take care about most of concerns developers face when trying to combine reactive non-blocking data flows and classic, familiar to all JAVA developers, object creating patterns. 
+Reactive Creational Framework project, thus, is an attempt to create a framework that will take care about most of concerns developers face when trying to combine reactive non-blocking data flows and classic, familiar to all Java developers, object creational patterns. Imagine that you have to build more than one Product object and that different building parts arrive asynchronously, from independent sources and parallel threads. It means that at every moment you have several instances of the Builder waiting for their parts in different state of incompletion. Builder knows which parts have already arrived, but it cannot make any predictions about size, order and pace of other data. It has to make a decision and build the Product as soon as all necessary parts became available or discard the build after certain awaiting time. 
 
 Here is an incomplete wish list for the Reactive Builder Framework
 
