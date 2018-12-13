@@ -175,7 +175,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 | **Persistence** | Ligt weight [PersistentConveyor](#persistence) package simplifies creation of resilient applications  |
-| **Configuration** | Comprehensive Conveyor configuration can be taken from property or YAML files. |
+| **Configuration** | Comprehensive [Conveyor configuration](https://github.com/aegisql/conveyor/wiki/1.---Configuration-Files) can be taken from property or YAML files. |
 
 ## Conveyor Configuration
 ### Instantiating the AssemblingConveyor
