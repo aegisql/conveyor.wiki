@@ -105,5 +105,37 @@ conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS)
 Detailed information about Consumers can be found in this [article](https://github.com/aegisql/conveyor/wiki/Consumers).
 
 # Get Loaders by Conveyor name
-
+```java
+If the only thing you need in some module - is a Loader, you can retrieve it directly by conveyor's name. Loaders have simple interfaces and you cannot break conveyor configuration by using it.
+PartLoader.byConveyorName("name");
+StaticPartLoader.byConveyorName("name");
+BuilderLoader.byConveyorName("name");
+CommandLoader.byConveyorName("name");
+FutureLoader.byConveyorName("name");
+ResultConsumerLoader.byConveyorName("name");
+ScrapConsumerLoader.byConveyorName("name");
+```
 # Lazy Loader suppliers
+Lazy supplier will keep a reference to the Conveyor for you. You can retrieve lazy Supplier before conveyor is created. 
+```java
+PartLoader.lazySupplier("name");
+PartLoader.lazySupplier("name").get();
+
+StaticPartLoader.lazySupplier("name");
+StaticPartLoader.lazySupplier("name").get();
+
+BuilderLoader.lazySupplier("name");
+BuilderLoader.lazySupplier("name").get();
+
+CommandLoader.lazySupplier("name");
+CommandLoader.lazySupplier("name").get();
+
+FutureLoader.lazySupplier("name");
+FutureLoader.lazySupplier("name").get();
+
+ResultConsumerLoader.lazySupplier("name");
+ResultConsumerLoader.lazySupplier("name").get();
+
+ScrapConsumerLoader.lazySupplier("name");
+ScrapConsumerLoader.lazySupplier("name").get();
+```
