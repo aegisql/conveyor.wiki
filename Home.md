@@ -12,7 +12,7 @@
 * [About Conveyor](#about-conveyor)
 * [Builders](#builders)
 * [Reactive Builder](#reactive-builder)
-* [Let's start](#lets-start)
+* [Let us begin](#let-us-begin)
 * [Check List](#check-list)
 * [Conveyor Configuration](#conveyor-configuration)
     * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
@@ -138,7 +138,7 @@ It is quite obvious that each Builder and its Building parts must possess some I
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
-## Let's start
+## Let us begin
 
 Make sure you using Java 8 or higher
 
