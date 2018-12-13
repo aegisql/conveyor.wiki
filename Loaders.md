@@ -105,8 +105,8 @@ conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS)
 Detailed information about Consumers can be found in this [article](https://github.com/aegisql/conveyor/wiki/Consumers).
 
 # Get Loaders by Conveyor name
-```java
 If the only thing you need in some module - is a Loader, you can retrieve it directly by conveyor's name. Loaders have simple interfaces and you cannot break conveyor configuration by using it.
+```java
 PartLoader.byConveyorName("name");
 StaticPartLoader.byConveyorName("name");
 BuilderLoader.byConveyorName("name");
