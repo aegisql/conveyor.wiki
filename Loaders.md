@@ -8,6 +8,8 @@ Table of Contents
      * [CommandLoader](#commandloader)
      * [ResultConsumerLoader](#resultconsumerloader)
      * [ScrapConsumerLoader](#scrapconsumerloader)
+* [Get Loaders by Conveyor name](#get-loaders-by-conveyor-name)
+* [Lazy Loader suppliers](#lazy-loader-suppliers)
 
 # Loaders
 
@@ -101,3 +103,7 @@ conveyor.part().id(123).label("FirstName").value("John").ttl(1,TimeUnit.SECONDS)
 * **set()** - Sets new default ScrapConsumer for the conveyor.
 
 Detailed information about Consumers can be found in this [article](https://github.com/aegisql/conveyor/wiki/Consumers).
+
+# Get Loaders by Conveyor name
+
+# Lazy Loader suppliers
