@@ -167,15 +167,15 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings, UUIDs or Integers make good keys. |
 | **Build steps labeling** | Create list of steps in which you can build the product. If your list has limited number of named steps, you most likely can create constant labels from it. If not, conveyor has solutions for fluent labels too. |
 | **Building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
-| **Mandatory and optional Building parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
-| **Define readiness algorithm** | How you know that your builder is ready to build the right product? In many cases you know that you can build the product when you have all building parts on your hands. |
-| **What is the time span of the build?** | This framework provides reach timing configuration. But even if you think you do not need it, defining some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
-| **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. |
+| **Mandatory, optional and default parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
+| **Define readiness algorithm** | Simple Predicate that returns true only when Builder is ready to build the Product. |
+| **What is the time span of the build?** | This framework provides reach timing configuration. Even if you think you do not need it, defining some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
+| **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. Conveyor will provide you mechanisms to handle errors. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
 | **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
-| **Do I re-invent the bicycle?** | Take a look at the provided Utility conveyor implementations. Most of utility conveyors are nothing but pre-configured AssemblingConveyors, and you can achieve the same result using your own configuration, but they probably can save you some time. |
 | **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
-| **Do I need a persistence for building parts?** | New [PersistentConveyor](#persistence) is now available. |
+| **Persistence** | Ligt weight [PersistentConveyor](#persistence) package simplifies creation of resilient applications  |
+| **Configuration** | Comprehensive Conveyor configuration can be taken from property or YAML files. |
 
 ## Conveyor Configuration
 ### Instantiating the AssemblingConveyor
