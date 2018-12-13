@@ -110,6 +110,8 @@ Some reasons why developers can decide to use builders:
 * **Resilient:** The system stays responsive in the face of failure. 
 * **Elastic:** The system stays responsive under varying workload. 
 * **Message Driven:** Reactive Systems rely on asynchronous message-passing to establish a boundary between components that ensures loose coupling, isolation and location transparency. 
+* **Maintainable** 
+* **Extensible** 
 
 When a reactive approach is embedded in an Object Oriented programming language, such as Java, developers face certain [challenges](https://en.wikipedia.org/wiki/Reactive_programming#Interaction_with_Mutable_State) caused by conflicts between mutability of Java objects and pure functional nature of reactive expressions.
 
