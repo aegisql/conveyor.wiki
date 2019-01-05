@@ -84,7 +84,7 @@ It is compact and has minimal dependencies.
 Conveyor requires Java 8 or higher.
 
 ## Aggregators
-Conveyor provides implementation to the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts.
+Conveyor provides implementation to the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions.
 
 ## Builders
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
