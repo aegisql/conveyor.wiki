@@ -1,4 +1,4 @@
-# Reactive Creational Framework
+# Reactive Aggregating and Creational Framework
 
 ## New in 1.3.15!
 * Improved Loaders
