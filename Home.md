@@ -171,7 +171,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **Step** | **Comment** |
 | --- | --- |
 | **What exactly we going to build?** | Define class of the **Product**. As soon as you know it, you know that your Builder must implement the Supplier&lt;Product&gt; interface. Then tell the conveyor how exactly it should create and initialize the Builder. |
-| **How we identify each build?** | Decide which class to use for the unique build IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings, UUIDs or Integers make good keys. |
+| **How we identify each build?** | Decide which class to use for the unique Correlation IDs. Good keys are **immutable**, **implement equals, hashCode** and **naturally comparable**. Strings, UUIDs or Integers make good keys. |
 | **Build steps labeling** | Create list of steps in which you can build the product. If your list has limited number of named steps, you most likely can create constant labels from it. If not, conveyor has solutions for fluent labels too. |
 | **Building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
 | **Mandatory, optional and default parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
