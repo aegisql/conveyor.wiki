@@ -67,7 +67,7 @@
 
 _NOTE:_
 
-_Current version is 1.3.x-SNAPSHOT_
+_Current version is 1.4.x-SNAPSHOT_
 
 _Previous versions_
 
