@@ -84,7 +84,7 @@ It is compact and has minimal dependencies.
 Conveyor requires Java 8 or higher.
 
 ## Aggregators
-Conveyor provides implementation to the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions.
+Conveyor provides implementation to the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data. And the best way to keep state in OOP is to use Creational Design Patterns, specifically...
 
 ## Builders
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
@@ -141,7 +141,7 @@ Here is an incomplete wish list for the Reactive Builder Framework
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/builder2.svg alt="Reactive Builder">
 
 We can expect some features from the Reactive Builder that will make it useful and convenient.
-It is quite obvious that each Builder and its Building parts must possess some ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not affect other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. i.e. if builder has not received all necessary data in certain period of time, then the process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for the application. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduced to absolute minimum.
+It is quite obvious that each Builder and its Building parts must possess some Correlation ID to bind incoming data with proper instance of the Builder. We can also expect that any failure or interruption in flow of some of the building parts should not affect other good data. Building process will have some well defined life span AKA Time To Live (TTL). There should be no memory leaks. i.e. if builder has not received all necessary data in certain period of time, then the process should be canceled and all allocated resources properly released. At the same time, user should be able to make his own decision what to do with incomplete builds and its building parts. Data should not be lost if they still have some value for the application. It should be relatively easy to scale the Build process. Also, dependency between reactive part and actual Builder implementation should be reduced to absolute minimum.
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
