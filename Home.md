@@ -50,7 +50,6 @@
 * [Other features](#other-features)
     * [Set thread name.](#set-thread-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
-    * [Synchronization](#synchronization)
     * [Conveyor failure](#conveyor-failure)
     * [Stopping Conveyor](#stopping-conveyor)
     * [Build interruption](#build-interruption)
@@ -1303,15 +1302,6 @@ int collectorSize = conveyor.getCollectorSize();
 //if all builders spire at the same time
 int delayedQueueSize = conveyor.getDelayedQueueSize();
 ```
-### Synchronization 
-Access to the Product Supplier in CachingConveyor can be synchronized 
-
-```java
-if( ! conveyor.isSynchronizeBuilder() ) {
-   conveyor.setSynchronizedBuilder( true );
-}
-```
-This affects only new Builds.
 
 ### Conveyor failure
 If Builder throws any Exception (Runtime or not), it will be removed from the conveyor and sent to the Scrap Consumer.
