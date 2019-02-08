@@ -1,5 +1,8 @@
 # Reactive Aggregating and Creational Framework
 
+## New in 1.4.0!
+* Coming soon!
+
 ## New in 1.3.15!
 * Improved Loaders
 
