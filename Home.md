@@ -1,14 +1,13 @@
 # Reactive Aggregating and Creational Framework
 
 ## New in 1.4.0!
-* Coming soon!
-
-## New in 1.3.15!
-* Improved Loaders
-
-## New in 1.3.14!
-* Added support for the Priority Queue
-* Process exceptions without terminating build
+* New and unstable release. Last stable version 1.3.15
+* Removed Deprecated Derby JDBC Persistence and Builder
+* Simplified and improved Archivers
+* Configurable JDBC engines in persistence for any database supporting JDBC
+* Pre-configured JDBC engines for derby (static and client), MySQL, Postgres and Sqlite
+* Configuration support for derby (static and client), MySQL, Postgres and Sqlite 
+* Bugfixes
 
 ## Table Of Contents
 
