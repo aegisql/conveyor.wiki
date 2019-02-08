@@ -156,7 +156,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.3.15</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 
@@ -772,7 +772,7 @@ Include configurator dependency into your project pom.xml
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-configurator</artifactId>
-  <version>1.3.15</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
@@ -978,7 +978,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.3.15</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 
@@ -1204,13 +1204,13 @@ You need to include these dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.3.15</version>
+  <version>1.4.0</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.3.15</version>
+  <version>1.4.0</version>
 </dependency>
 
 <dependency>
