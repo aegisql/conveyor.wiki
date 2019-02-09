@@ -1,7 +1,7 @@
 # Reactive Aggregating and Creational Framework
 
 ## New in 1.4.0!
-* New and unstable release. Last stable version 1.3.15
+* New and unstable release. Previous stable version 1.3.15
 * Removed Deprecated Derby JDBC Persistence and Builder
 * Simplified and improved Archivers
 * Configurable JDBC engines in persistence for any database supporting JDBC
