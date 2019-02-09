@@ -50,7 +50,7 @@
     * [Persistence Interface](#persistence-interface)
     * [Using Persistent Conveyor](#using-persistent-conveyor)
 * [Other features](#other-features)
-    * [Set thread name.](#set-thread-name)
+    * [Set conveyor name.](#set-conveyor-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
     * [Conveyor failure](#conveyor-failure)
     * [Stopping Conveyor](#stopping-conveyor)
@@ -79,7 +79,7 @@ _Previous versions_
 [1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
 
 ## About Conveyor
-Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and timing, than on data transmittance mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier and straightforward task.
+Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and timing, than on data transmition mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier and straightforward task.
 It is compact and has minimal dependencies.
 
 Conveyor requires Java 8 or higher.
@@ -768,6 +768,7 @@ Support for configuration files was added to version 1.3.10. It is not feature c
 [Configuration File Documentation](https://github.com/aegisql/conveyor/wiki/Configuration-Files)
 
 Include configurator dependency into your project pom.xml
+
 ```xml
 <dependency>
   <groupId>com.aegisql</groupId>
@@ -778,6 +779,7 @@ Include configurator dependency into your project pom.xml
 Now you can create and configure conveyors without writing a single line of code in Java
 
 Example: First, add to your property file lines. e.g. file name is application.yml
+
 ```yaml
 conveyor:
   my_conveyor:
@@ -798,10 +800,12 @@ conveyor:
           zip: true
 ```
 Then, use this code to initialize conveyors
+
 ```java
 ConveyorConfiguration.build("classpath:application.yml");
 ```
 Now, from any place of your code,
+
 ```java
 Conveyor<Integer,String,String> myConveyor = Conveyor.byName("my_conveyor");
 ...
@@ -1196,9 +1200,18 @@ Please note that setting priority will not guarantee, that certain message will 
 Carts with same priority will be ordered by their actual creation timestamp.
 
 ## Persistence
-Persistence feature is now available for beta testing. First implementation is backed-up by the [Apache Derby DB](http://db.apache.org/derby/) 
+Current Persistent is backed up by a JDBC supporting database. 
 
-You need to include these dependencies in your project:
+Pre-initialized persistence builders provided for
+* derby
+* derby-client
+* sqlite
+* mysql
+* postgres
+
+Other configurations can be created using provided API. Please contact the author if you are interested in any particular database. We'll try to include it into one of the next releases.
+
+You have to include these dependencies in your project:
 
 ```xml
 <dependency>
@@ -1213,17 +1226,13 @@ You need to include these dependencies in your project:
   <version>1.4.0</version>
 </dependency>
 
-<dependency>
-   <groupId>org.apache.derby</groupId>
-   <artifactId>derby</artifactId>
-   <version>10.13.1.1</version>
-</dependency>
-
 ```
+You also must provide dependency for the JDBS driver for the database you have chosen.
+
 ### Features
 
 * Works with all existing Conveyors
-* Data stored in the persistence as byte arrays. If no data converter defined, data expected to be [Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html)
+* Data stored in the persistence as byte arrays (BLOB). If no data converter defined, data expected to be [Serializable](https://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html)
 * Effective converters provoded for all common Java classes, such as Strings, Numbers, arrays, Collections and Maps of common classes.
 * User can provide his own data converters for complex data structures. 
 * Automatic and manual Acknowledge process
@@ -1242,18 +1251,19 @@ You need to include these dependencies in your project:
 
 ### Persistence Interface
 
-First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. The only implementation for it is now backed up by the [Apache Derby DB](http://db.apache.org/derby/). Example below shows how you can do it. 
+First, you need to create and configure an instance of the [Persistence](https://github.com/aegisql/conveyor/blob/master/conveyor-persistence/conveyor-persistence-core/src/main/java/com/aegisql/conveyor/persistence/core/Persistence.java) interface. Example below shows how you can do it. 
 
 ```java
-Persistence<Integer> persitence = DerbyPersistence
-          .forKeyClass(Integer.class)
-          .schema("userConv")
-          .partTable("user")
-          .completedLogTable("user_completed")
-          .labelConverter(UserBuilderEvents.class)
-          .build();
+Persistence<Integer> persitence = JdbcPersistenceBuilder
+	.presetInitializer("derby", Integer.class)
+	.autoInit(true);
+    .schema("userConv")
+    .partTable("user")
+    .completedLogTable("user_completed")
+    .labelConverter(UserBuilderEvents.class)
+    .build();
 ```
-Here you can also set parameters for Derby DB connection, data encryption, size and time for the archiving batch, archiving strategy. For now, three archiving strategies implemented. Doing nothing (rely on external process for archiving), delete completed build data, keep completed build data, but mark them with "archived" flag in the same part's table.
+Here you can also set parameters for DB connection, data encryption, size and time for the archiving batch, archiving strategy. For now, three archiving strategies implemented. Doing nothing (rely on external process for archiving), delete completed build data, keep completed build data, but mark them with "archived" flag in the same part's table.
 
 ### Using Persistent Conveyor
 
@@ -1267,17 +1277,23 @@ With Persistence
 
 ```java
 PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = 
+    new PersistentConveyor(persistence, conv);
+```
+or
+
+```java
+PersistentConveyor<Integer, UserBuilderEvents, User> persistentConv = 
     new PersistentConveyor(persistence, AssemblingConveyor::new);
 ```
 
 ## Other features.
 
-### Set thread name.
+### Set conveyor name.
 
 ```java
 conveyor.setName("Person Builder Conveyor");
 ```
-Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided. JMX also will show this name as the MBean name.
+This name will be also assigned to the Thread, where conveyor is executed and MBean with conveyor details. Clear thread name helps to read thread dumps and it can be included in the Log output. ParallelConveyor will add actual thread number to the name you provided. Knowing conveyor name is mandatory if you plan to access conveyor by it's name.
 
 ### Check conveyor health status and basic metrics
 
