@@ -1,5 +1,12 @@
 # Reactive Aggregating and Creational Framework
 
+## New in 1.4.1
+* Added Persistence Engine for MariaDB
+* Ordering configuration for Conveyor restore from Persistence (No ordering, By ID, By Priority and then by ID)
+* Add additional fields to the PARTS table; can be used to create unique indexes
+* Create secondary unique indexes on existing and added fields
+* Bugfixes
+
 ## New in 1.4.0!
 * New and unstable release. Previous stable version 1.3.15
 * Removed Deprecated Derby JDBC Persistence and Builder
