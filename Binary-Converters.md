@@ -17,7 +17,7 @@ public class IntegerToStringConverter implements ObjectConverter<Integer,String>
 	}
 	@Override
 	public Integer fromPersistence(String p) {
-		return valueOf(p);
+		return Integer.valueOf(p);
 	}
 	@Override
 	public String conversionHint() {
