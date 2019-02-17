@@ -1212,6 +1212,7 @@ Current Persistent is backed up by a JDBC supporting database.
 Pre-initialized persistence builders provided for
 * derby
 * derby-client
+* derby-memory (1.4.2)
 * sqlite
 * mysql
 * postgres
