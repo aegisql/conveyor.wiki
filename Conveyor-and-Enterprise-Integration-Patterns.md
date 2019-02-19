@@ -2,11 +2,10 @@ Conveyor provides implementation to the [Enterprise Integration](https://www.ent
 
 | Pattern | Overview | Solution |
 | ------- | -------- | -------- |
-| File Transfer | How can I integrate multiple applications so that they work together and can exchange information? |  |
-| Shared Database | How can I integrate multiple applications so that they work together and can exchange information? |  |
-| Remote Procedure Invocation | How can I integrate multiple applications so that they work together and can exchange information? |  |
-| Messaging | How can I integrate multiple applications so that they work together and can exchange information? |  |
-| ------- | -------- | -------- |
+| [File Transfer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html) | How can I integrate multiple applications so that they work together and can exchange information? |  |
+| [Shared Database](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SharedDataBaseIntegration.html) | How can I integrate multiple applications so that they work together and can exchange information? |  |
+| [Remote Procedure Invocation](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EncapsulatedSynchronousIntegration.html) | How can I integrate multiple applications so that they work together and can exchange information? |  |
+|[Messaging](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html) | How can I integrate multiple applications so that they work together and can exchange information? |  |
 |  |  |  |
 |  |  |  |
 |  |  |
