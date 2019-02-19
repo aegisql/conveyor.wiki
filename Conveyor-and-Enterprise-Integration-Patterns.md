@@ -3,11 +3,11 @@ Conveyor provides implementation to the [Enterprise Integration](https://www.ent
 | Pattern | Overview | Solution |
 | ------- | -------- | -------- |
 | File Transfer | How can I integrate multiple applications so that they work together and can exchange information? |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| Shared Database | How can I integrate multiple applications so that they work together and can exchange information? |  |
+| Remote Procedure Invocation | How can I integrate multiple applications so that they work together and can exchange information? |  |
+| Messaging | How can I integrate multiple applications so that they work together and can exchange information? |  |
+|  |  |  |
+|  |  |  |
 |  |  |
 |  |  |
 |  |  |
