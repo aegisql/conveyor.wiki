@@ -44,6 +44,24 @@ How can multiple messaging systems be connected so that messages available on on
 What is an architecture that enables separate applications to work together, but in a decoupled fashion such that applications can be easily added or removed without affecting the others?
 
 # Message Construction
+## [Command Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html)
+How can messaging be used to invoke a procedure in another application?
+## [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html)
+How can messaging be used to transfer data between applications?
+## [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html)
+How can messaging be used to transmit events from one application to another?
+## [Request-Reply](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html)
+When an application sends a message, how can it get a response from the receiver?
+## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
+How does a replier know where to send the reply?
+## [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html)
+How does a requestor that has received a reply know which request this is the reply for?
+## [Message Sequence](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html)
+How can messaging transmit an arbitrarily large amount of data?
+## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
+How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
+## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
+How can a message’s data format be designed to allow for possible future changes?
 
 # Message Routing
 
