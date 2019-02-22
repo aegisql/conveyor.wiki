@@ -90,8 +90,16 @@ How do we route a message through multiple processing steps when the required st
 How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
 
 # Message Transformation
-## []()
-
+## [Envelope Wrapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html)
+How can existing systems participate in a messaging exchange that places specific requirements on the message format, such as message header fields or encryption?
+## [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
+How do we communicate with another system if the message originator does not have all the required data items available?
+## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
+How do you simplify dealing with a large message, when you are interested only in a few data items?
+## [Claim Check](https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html)
+How can we reduce the data volume of message sent across the system without sacrificing information content?
+## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
+How do you process messages that are semantically equivalent, but arrive in a different format?
 
 # Messaging Endpoints
 ## []()
