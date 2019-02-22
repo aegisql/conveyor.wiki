@@ -66,6 +66,7 @@ How can a message’s data format be designed to allow for possible future chang
 
 # Message Routing
 
+
 # Message Transformation
 
 # Messaging Endpoints
