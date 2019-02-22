@@ -63,12 +63,40 @@ How can messaging transmit an arbitrarily large amount of data?
 How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
 How can a message’s data format be designed to allow for possible future changes?
-
 # Message Routing
-
+## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
+How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
+## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
+How can a component avoid receiving uninteresting messages?
+## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
+How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
+## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
+How do we route a message to a list of dynamically specified recipients?
+## [Splitter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html)
+How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
+## [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
+How do we combine the results of individual, but related messages so that they can be processed as a whole?
+## [Resequencer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html)
+How can we get a stream of related but out-of-sequence messages back into the correct order?
+## [Composed Message Processor](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DistributionAggregate.html)
+How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?
+## [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
+How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?
+## [Routing Slip](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html)
+How do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?
+## [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
+How do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?
+## [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html)
+How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
 
 # Message Transformation
+## []()
+
 
 # Messaging Endpoints
+## []()
+
 
 # System Management
+## []()
+
