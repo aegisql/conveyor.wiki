@@ -102,8 +102,28 @@ How can we reduce the data volume of message sent across the system without sacr
 How do you process messages that are semantically equivalent, but arrive in a different format?
 
 # Messaging Endpoints
-## []()
-
+## [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
+How do you encapsulate access to the messaging system from the rest of the application?
+## [Messaging Mapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingMapper.html)
+How do you move data between domain objects and the messaging infrastructure while keeping the two independent of each other?
+## [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html)
+How can a client control its transactions with the messaging system?
+## [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html)
+How can an application consume a message when the application is ready?
+## [Event-Driven Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html)
+How can an application automatically consume messages as they become available?
+## [Competing Consumers](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html)
+How can a messaging client process multiple messages concurrently?
+## [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
+How can multiple consumers on a single channel coordinate their message processing?
+## [Selective Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html)
+How can a message consumer select which messages it wishes to receive?
+## [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
+How can a subscriber avoid missing messages while it’s not listening for them?
+## [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html)
+How can a message receiver deal with duplicate messages?
+## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
+How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
 # System Management
 ## []()
