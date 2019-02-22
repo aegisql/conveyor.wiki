@@ -126,5 +126,20 @@ How can a message receiver deal with duplicate messages?
 How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
 # System Management
-## []()
+## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
+How can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?
+## [Detour](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Detour.html)
+How can you route a message through intermediate steps to perform validation, testing or debugging functions?
+## [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html)
+How do you inspect messages that travel on a point-to-point channel?
+## [Message History](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html)
+How can we effectively analyze and debug the flow of messages in a loosely coupled system?
+## [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html)
+How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
+## [Smart Proxy](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html)
+How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
+## [Test Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html)
+What happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?
+## [Channel Purger](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelPurger.html)
+How can you keep 'left-over' messages on a channel from disturbing tests or running systems?
 
