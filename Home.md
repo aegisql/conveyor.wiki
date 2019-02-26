@@ -155,7 +155,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.4.1</version>
+  <version>1.4.2</version>
 </dependency>
 ```
 
@@ -772,7 +772,7 @@ Include configurator dependency into your project pom.xml
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-configurator</artifactId>
-  <version>1.4.1</version>
+  <version>1.4.2</version>
 </dependency>
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
@@ -981,7 +981,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.4.1</version>
+  <version>1.4.2</version>
 </dependency>
 ```
 
@@ -1204,7 +1204,7 @@ Current Persistent is backed up by a JDBC supporting database.
 Pre-initialized persistence builders provided for
 * derby
 * derby-client
-* derby-memory (1.4.2)
+* derby-memory
 * sqlite
 * mysql
 * postgres
@@ -1217,13 +1217,13 @@ You have to include these dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.4.1</version>
+  <version>1.4.2</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.4.1</version>
+  <version>1.4.2</version>
 </dependency>
 
 ```
