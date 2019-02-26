@@ -52,7 +52,7 @@
     * [Set conveyor name.](#set-conveyor-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
     * [Conveyor failure](#conveyor-failure)
-    * [Suspending Conveyor](#suspending_conveyor)
+    * [Suspending Conveyor](#suspending-conveyor)
     * [Stopping Conveyor](#stopping-conveyor)
     * [Build interruption](#build-interruption)
     * [JMX](#jmx)
