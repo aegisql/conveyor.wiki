@@ -1208,71 +1208,70 @@ abstract class AbstractConcatBuilder implements Supplier<String> {
 ```
 Version 1: Joins first with second
 ```java
-class StringConcatBuilder1 extends AbstractConcatBuilder {
-	@Override
-	public String get() {
-		return first+del+second;
+class StringConcatBuilder1 extends AbstractConcatBuilder { 
+    @Override
+    public String get() {
+	    return first+del+second; 
     }
 }
 ```
 Version 2: Joins second with first
 ```java
-class StringConcatBuilder1 extends AbstractConcatBuilder {
-	@Override
-	public String get() {
-		return second+del+first;
+class StringConcatBuilder1 extends AbstractConcatBuilder { 
+    @Override
+    public String get() { 
+        return second+del+first; 
     }
 }
 ```
 A-B testing will be in applying different delimiters: A - space " "; B - hyphen "-" 
 ```java
-		// place results here
-		ResultMap<Integer, String> results = new ResultMap<>();
-		//V1,A
-		SimpleConveyor<Integer, String> c1 = new SimpleConveyor<>(StringConcatBuilder1::new);
-		//V1,B
-		SimpleConveyor<Integer, String> c2 = new SimpleConveyor<>(StringConcatBuilder2::new);
-		//V2,A
-		SimpleConveyor<Integer, String> c3 = new SimpleConveyor<>(StringConcatBuilder1::new);
-		//V2,B
-		SimpleConveyor<Integer, String> c4 = new SimpleConveyor<>(StringConcatBuilder2::new);
-		//assign predicates
-		ConveyorAcceptor<Integer, String, String> t1 = new ConveyorAcceptor<>(c1);
-		t1.expectsValue("version", 1).expectsValue("abtest", "A");
-		ConveyorAcceptor<Integer, String, String> t2 = new ConveyorAcceptor<>(c2);
-		t2.expectsValue("version", 2).expectsValue("abtest", "A");
-		ConveyorAcceptor<Integer, String, String> t3 = new ConveyorAcceptor<>(c3);
-		t3.expectsValue("version", 1).expectsValue("abtest", "B");
-		ConveyorAcceptor<Integer, String, String> t4 = new ConveyorAcceptor<>(c4);
-		t4.expectsValue("version", 2).expectsValue("abtest", "B");
-		// wrap conveyors with PBalancedParallelConveyor
-		PBalancedParallelConveyor<Integer, String, String> pbc = new PBalancedParallelConveyor<>(t1,t2,t3,t4);
-		pbc.setName("testPConveyorDouble");
-		pbc.setReadinessEvaluator(Conveyor.getTesterFor(pbc).accepted("first", "second"));
-		pbc.resultConsumer(results).set();
-		// Obtain and set up loaders
-		StaticPartLoader<String> delLoader = pbc.staticPart().label("del");
-		PartLoader<Integer, String> v1Loader = pbc.part().addProperty("version", 1);
-		PartLoader<Integer, String> v2Loader = pbc.part().addProperty("version", 2);
-		// load constants
-		delLoader.addProperty("version", 1).addProperty("abtest","A").value(" ").place();
-		delLoader.addProperty("version", 1).addProperty("abtest","B").value("-").place();
-		delLoader.addProperty("version", 2).addProperty("abtest","A").value(" ").place();
-		delLoader.addProperty("version", 2).addProperty("abtest","B").value("-").place();
-		// load data and metadata
-		v1Loader.id(1).label("first").addProperty("abtest","A").value("A").place();
-		v2Loader.id(2).label("first").addProperty("abtest","A").value("X").place();
-		v1Loader.id(1).label("second").addProperty("abtest","A").value("B").place();
-		v2Loader.id(2).label("second").addProperty("abtest","A").value("Y").place();
+// place results here
+ResultMap<Integer, String> results = new ResultMap<>();
+//V1,A
+SimpleConveyor<Integer, String> c1 = new SimpleConveyor<>(StringConcatBuilder1::new);
+//V1,B
+SimpleConveyor<Integer, String> c2 = new SimpleConveyor<>(StringConcatBuilder2::new);
+//V2,A
+SimpleConveyor<Integer, String> c3 = new SimpleConveyor<>(StringConcatBuilder1::new);
+//V2,B
+SimpleConveyor<Integer, String> c4 = new SimpleConveyor<>(StringConcatBuilder2::new);
+//assign predicates
+ConveyorAcceptor<Integer, String, String> t1 = new ConveyorAcceptor<>(c1);
+t1.expectsValue("version", 1).expectsValue("abtest", "A");
+ConveyorAcceptor<Integer, String, String> t2 = new ConveyorAcceptor<>(c2);
+t2.expectsValue("version", 2).expectsValue("abtest", "A");
+ConveyorAcceptor<Integer, String, String> t3 = new ConveyorAcceptor<>(c3);
+t3.expectsValue("version", 1).expectsValue("abtest", "B");
+ConveyorAcceptor<Integer, String, String> t4 = new ConveyorAcceptor<>(c4);
+t4.expectsValue("version", 2).expectsValue("abtest", "B");
+// wrap conveyors with PBalancedParallelConveyor
+PBalancedParallelConveyor<Integer, String, String> pbc = new PBalancedParallelConveyor<>(t1,t2,t3,t4);
+pbc.setName("testPConveyorDouble");
+pbc.setReadinessEvaluator(Conveyor.getTesterFor(pbc).accepted("first", "second"));
+pbc.resultConsumer(results).set();
+// Obtain and set up loaders
+StaticPartLoader<String> delLoader = pbc.staticPart().label("del");
+PartLoader<Integer, String> v1Loader = pbc.part().addProperty("version", 1);
+PartLoader<Integer, String> v2Loader = pbc.part().addProperty("version", 2);
+// load constants
+delLoader.addProperty("version", 1).addProperty("abtest","A").value(" ").place();
+delLoader.addProperty("version", 1).addProperty("abtest","B").value("-").place();
+delLoader.addProperty("version", 2).addProperty("abtest","A").value(" ").place();
+delLoader.addProperty("version", 2).addProperty("abtest","B").value("-").place();
+// load data and metadata
+v1Loader.id(1).label("first").addProperty("abtest","A").value("A").place();
+v2Loader.id(2).label("first").addProperty("abtest","A").value("X").place();
+v1Loader.id(1).label("second").addProperty("abtest","A").value("B").place();
+v2Loader.id(2).label("second").addProperty("abtest","A").value("Y").place();
 
-		v1Loader.id(3).label("first").addProperty("abtest","B").value("W").place();
-		v2Loader.id(4).label("first").addProperty("abtest","B").value("R").place();
-		v1Loader.id(3).label("second").addProperty("abtest","B").value("S").place();
-		v2Loader.id(4).label("second").addProperty("abtest","B").value("T").place();
-		// wait and stop
-		pbc.completeAndStop().join();
-		System.out.println(results);
-
+v1Loader.id(3).label("first").addProperty("abtest","B").value("W").place();
+v2Loader.id(4).label("first").addProperty("abtest","B").value("R").place();
+v1Loader.id(3).label("second").addProperty("abtest","B").value("S").place();
+v2Loader.id(4).label("second").addProperty("abtest","B").value("T").place();
+// wait and stop
+pbc.completeAndStop().join();
+System.out.println(results);
 ```
 ### Priority management
 To enable message priority support you must create AssemblingConveyor with the Priority Queue supplier. corresponding methods **priority(long priority)** were added to loaders.
