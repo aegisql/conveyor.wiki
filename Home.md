@@ -1337,7 +1337,9 @@ To continue running, use the resume() method
 ```java
 conveyor.resume();
 ```
-Both methods are asynchronous. If you want to make sure, that conveyor is in suspended mode and not processing anything, use the suspend command
+Both methods are asynchronous. They also available can be called via JMX. Boolean flag isSuspended shows current status. 
+
+If you want to make sure, that conveyor is in suspended mode and not processing anything, use the suspend command
 instead. Th command returns completable future, so you can synchronize your code with conveyor being idle.
 
 ```java
