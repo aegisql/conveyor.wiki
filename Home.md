@@ -1423,6 +1423,8 @@ Operations:
 * interrupt
 * stop
 * completeAndStop
+* suspend
+* resume
 * rejectUnexpireableCartsOlderThanMsec(long msec)
 
 Setters:
