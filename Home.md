@@ -1,20 +1,12 @@
 # Reactive Aggregating and Creational Framework
 
-## New in 1.4.1
-* Added Persistence Engine for MariaDB
-* Ordering configuration for Conveyor restore from Persistence (No ordering, By ID, By Priority and then by ID)
-* Add additional fields to the PARTS table; can be used to create unique indexes
-* Create secondary unique indexes on existing and added fields
+## New in 1.4.2
+* Suspend/resume running conveyor
+* Suspend command with Future
+* derby-memory engine
+* P-Balanced conveyor
 * Bugfixes
-
-## New in 1.4.0!
-* New and unstable release. Previous stable version 1.3.15
-* Removed Deprecated Derby JDBC Persistence and Builder
-* Simplified and improved Archivers
-* Configurable JDBC engines in persistence for any database supporting JDBC
-* Pre-configured JDBC engines for derby (static and client), MySQL, Postgres and Sqlite
-* Configuration support for derby (static and client), MySQL, Postgres and Sqlite 
-* Bugfixes
+* Improved test coverage
 
 ## Table Of Contents
 
