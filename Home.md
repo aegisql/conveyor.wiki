@@ -52,6 +52,7 @@
     * [Set conveyor name.](#set-conveyor-name)
     * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
     * [Conveyor failure](#conveyor-failure)
+    * [Suspending Conveyor](#suspending_conveyor)
     * [Stopping Conveyor](#stopping-conveyor)
     * [Build interruption](#build-interruption)
     * [JMX](#jmx)
@@ -1326,8 +1327,26 @@ If Builder throws any Exception (Runtime or not), it will be removed from the co
 
 However, if Builder throws an Error, the conveyor will stop! All remaining unfinished builds will be sent to the Scrap Consumer. Method isRunning() will start returning false. <u>Conveyor cannot recover from this condition</u>. You will have to create a new instance of it.
 
+### Suspending Conveyor
+If you want to temporarily suspend reading from the input queue, you can use the suspend() method. It will not affect any currently processed
+data or commands. 
+```java
+conveyor.suspend();
+```
+To continue running, use the resume() method
+```java
+conveyor.resume();
+```
+Both methods are asynchronous. If you want to make sure, that conveyor is in suspended mode and not processing anything, use the suspend command
+instead. Th command returns completable future, so you can synchronize your code with conveyor being idle.
+
+```java
+CompletableFuture<Boolean> suspendFuture = conveyor.command().suspend();
+```
+
+
 ### Stopping Conveyor
-You can also call method stop() explicitly.
+You can stop conveyor by calling method stop() explicitly.
 
 ```java
 conveyor.stop();
