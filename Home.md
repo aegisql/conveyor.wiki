@@ -4,7 +4,7 @@
 * Suspend/resume running conveyor
 * Suspend command with Future
 * derby-memory persistence engine
-* P-Balanced conveyor
+* Metadata-driven P-Balanced conveyor
 * Bugfixes
 * Improved test coverage
 
