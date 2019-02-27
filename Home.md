@@ -3,7 +3,7 @@
 ## New in 1.4.2
 * Suspend/resume running conveyor
 * Suspend command with Future
-* derby-memory engine
+* derby-memory persistence engine
 * P-Balanced conveyor
 * Bugfixes
 * Improved test coverage
