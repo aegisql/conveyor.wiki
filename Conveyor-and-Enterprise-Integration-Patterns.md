@@ -183,7 +183,7 @@ Conveyor provides implementation to the [Enterprise Integration](https://www.ent
 ## [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html)
 > How can a client control its transactions with the messaging system?
 ## [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html)
-How can an application consume a message when the application is ready?
+> How can an application consume a message when the application is ready?
 ## [Event-Driven Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html)
 > How can an application automatically consume messages as they become available?
 ## [Competing Consumers](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html)
