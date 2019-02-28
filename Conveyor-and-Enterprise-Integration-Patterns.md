@@ -120,99 +120,99 @@ Conveyor provides implementation to the [Enterprise Integration](https://www.ent
 
 # Message Construction
 ## [Command Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html)
-How can messaging be used to invoke a procedure in another application?
+> How can messaging be used to invoke a procedure in another application?
 ## [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html)
-How can messaging be used to transfer data between applications?
+> How can messaging be used to transfer data between applications?
 ## [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html)
-How can messaging be used to transmit events from one application to another?
+> How can messaging be used to transmit events from one application to another?
 ## [Request-Reply](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html)
-When an application sends a message, how can it get a response from the receiver?
+> When an application sends a message, how can it get a response from the receiver?
 ## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
-How does a replier know where to send the reply?
+> How does a replier know where to send the reply?
 ## [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html)
-How does a requestor that has received a reply know which request this is the reply for?
+> How does a requestor that has received a reply know which request this is the reply for?
 ## [Message Sequence](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html)
-How can messaging transmit an arbitrarily large amount of data?
+> How can messaging transmit an arbitrarily large amount of data?
 ## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
-How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
+> How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
-How can a message’s data format be designed to allow for possible future changes?
+> How can a message’s data format be designed to allow for possible future changes?
 # Message Routing
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
-How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
+> How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
 ## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
-How can a component avoid receiving uninteresting messages?
+> How can a component avoid receiving uninteresting messages?
 ## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
-How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
+> How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
-How do we route a message to a list of dynamically specified recipients?
+> How do we route a message to a list of dynamically specified recipients?
 ## [Splitter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html)
-How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
+> How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
 ## [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
-How do we combine the results of individual, but related messages so that they can be processed as a whole?
+> How do we combine the results of individual, but related messages so that they can be processed as a whole?
 ## [Resequencer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html)
-How can we get a stream of related but out-of-sequence messages back into the correct order?
+> How can we get a stream of related but out-of-sequence messages back into the correct order?
 ## [Composed Message Processor](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DistributionAggregate.html)
-How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?
+> How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?
 ## [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
-How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?
+> How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?
 ## [Routing Slip](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html)
-How do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?
+> How do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?
 ## [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
-How do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?
+> How do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?
 ## [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html)
-How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
+> How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
 
 # Message Transformation
 ## [Envelope Wrapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html)
-How can existing systems participate in a messaging exchange that places specific requirements on the message format, such as message header fields or encryption?
+> How can existing systems participate in a messaging exchange that places specific requirements on the message format, such as message header fields or encryption?
 ## [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
-How do we communicate with another system if the message originator does not have all the required data items available?
+> How do we communicate with another system if the message originator does not have all the required data items available?
 ## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
-How do you simplify dealing with a large message, when you are interested only in a few data items?
+> How do you simplify dealing with a large message, when you are interested only in a few data items?
 ## [Claim Check](https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html)
-How can we reduce the data volume of message sent across the system without sacrificing information content?
+> How can we reduce the data volume of message sent across the system without sacrificing information content?
 ## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
-How do you process messages that are semantically equivalent, but arrive in a different format?
+> How do you process messages that are semantically equivalent, but arrive in a different format?
 
 # Messaging Endpoints
 ## [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
-How do you encapsulate access to the messaging system from the rest of the application?
+> How do you encapsulate access to the messaging system from the rest of the application?
 ## [Messaging Mapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingMapper.html)
-How do you move data between domain objects and the messaging infrastructure while keeping the two independent of each other?
+> How do you move data between domain objects and the messaging infrastructure while keeping the two independent of each other?
 ## [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html)
-How can a client control its transactions with the messaging system?
+> How can a client control its transactions with the messaging system?
 ## [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html)
 How can an application consume a message when the application is ready?
 ## [Event-Driven Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html)
-How can an application automatically consume messages as they become available?
+> How can an application automatically consume messages as they become available?
 ## [Competing Consumers](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html)
-How can a messaging client process multiple messages concurrently?
+> How can a messaging client process multiple messages concurrently?
 ## [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
-How can multiple consumers on a single channel coordinate their message processing?
+> How can multiple consumers on a single channel coordinate their message processing?
 ## [Selective Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html)
-How can a message consumer select which messages it wishes to receive?
+> How can a message consumer select which messages it wishes to receive?
 ## [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
-How can a subscriber avoid missing messages while it’s not listening for them?
+> How can a subscriber avoid missing messages while it’s not listening for them?
 ## [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html)
-How can a message receiver deal with duplicate messages?
+> How can a message receiver deal with duplicate messages?
 ## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
-How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
+> How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
 # System Management
 ## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
-How can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?
+> How can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?
 ## [Detour](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Detour.html)
-How can you route a message through intermediate steps to perform validation, testing or debugging functions?
+> How can you route a message through intermediate steps to perform validation, testing or debugging functions?
 ## [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html)
-How do you inspect messages that travel on a point-to-point channel?
+> How do you inspect messages that travel on a point-to-point channel?
 ## [Message History](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html)
-How can we effectively analyze and debug the flow of messages in a loosely coupled system?
+> How can we effectively analyze and debug the flow of messages in a loosely coupled system?
 ## [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html)
-How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
+> How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
 ## [Smart Proxy](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html)
-How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
+> How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
 ## [Test Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html)
-What happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?
+> What happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?
 ## [Channel Purger](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelPurger.html)
-How can you keep 'left-over' messages on a channel from disturbing tests or running systems?
+> How can you keep 'left-over' messages on a channel from disturbing tests or running systems?
