@@ -180,9 +180,15 @@ It will not affect the product, since it contains only normalized data.
 conveyor.part().id(1).label("DATE_ISO").value("2008-09-15T15:53:00").set();
 conveyor.part().id(2).label("DATE_UNIX_DATE").value("Wed Feb 27 22:36:53 EST 2019").set();
 ```
-2) If option one becomes too messy because of number of methods you have to override abd labels to support,
+if you use Smart Labels and different data formats represented by different classes, you can group semantically close 
+parts under the same label using its "intercept" method
+```java
+SmartLabel<Builder> label = SmartLabel.of(Builder::setDateIsoString);
+label = label.intercept(Date.class,Builder::setDate)
+```
+2) If option one becomes too messy because of number of methods you have to override and labels to support,
 create different implementation for the entire builder. Put common data consumers in abstract implementation,
-and all differences in separate classes. In this case, semantically equivalent messages can stay inder the same label.  
+and all differences in separate classes. In this case, semantically equivalent messages can stay under the same label.  
 
 ```java
 conveyor.build().id(3).supplier(BuilderVersion1::new).create();
