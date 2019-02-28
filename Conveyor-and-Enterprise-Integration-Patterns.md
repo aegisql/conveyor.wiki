@@ -180,6 +180,35 @@ It will not affect the product, since it contains only normalized data.
 conveyor.part().id(1).label("DATE_ISO").value("2008-09-15T15:53:00").set();
 conveyor.part().id(2).label("DATE_UNIX_DATE").value("Wed Feb 27 22:36:53 EST 2019").set();
 ```
+2) If option one becomes too messy because of number of methods you have to override abd labels to support,
+create different implementation for the entire builder. Put common data consumers in abstract implementation,
+and all differences in separate classes. In this case, semantically equivalent messages can stay inder the same label.  
+
+```java
+conveyor.build().id(3).supplier(BuilderVersion1::new).create();
+conveyor.build().id(4).supplier(BuilderVersion2::new).create();
+...
+conveyor.part().id(3).label("DATE").value("2008-09-15T15:53:00").set();
+conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").set();
+```
+3) If creating new build instance explicitly complicates things too much, create separate conveyors for each type
+and group them with the PBalancedParallelConveyor. You must provide format version property with each message
+```java
+AssemblingConveyor<Integer, String, Product> c1 = new AssemblingConveyor<>();
+AssemblingConveyor<Integer, String, Product> c2 = new AssemblingConveyor<>();
+c1.setBuilderSupplier(BuilderVersion1::new);
+c2.setBuilderSupplier(BuilderVersion2::new);
+ConveyorAcceptor<Integer, String, Product> t1 = new ConveyorAcceptor<>(c1);
+t1.expectsValue("version", "iso");
+ConveyorAcceptor<Integer, String, Product> t2 = new ConveyorAcceptor<>(c2);
+t2.expectsValue("version", "unix_date");
+PBalancedParallelConveyor<Integer, String, String> conveyor = new PBalancedParallelConveyor<>(t1,t2);
+
+...
+conveyor.part().id(3).label("DATE").value("2008-09-15T15:53:00").addProperty("version", "iso").set();
+conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addProperty("version", "unix_date").set();
+
+```
 
 # Messaging Endpoints
 ## [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
