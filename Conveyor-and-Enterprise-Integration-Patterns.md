@@ -174,6 +174,12 @@ Conveyor provides implementation to the [Enterprise Integration](https://www.ent
 > How can we reduce the data volume of message sent across the system without sacrificing information content?
 ## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
 > How do you process messages that are semantically equivalent, but arrive in a different format?
+1) Use different labels and builder consumer methods for data in different formats. 
+It will not affect the product, since it contains only normalized data.
+```java
+conveyor.part().id(1).label("DATE_ISO").value("2008-09-15T15:53:00").set();
+conveyor.part().id(2).label("DATE_UNIX_DATE").value("Wed Feb 27 22:36:53 EST 2019").set();
+```
 
 # Messaging Endpoints
 ## [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
