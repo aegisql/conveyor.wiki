@@ -183,8 +183,12 @@ conveyor.part().id(2).label("DATE_UNIX_DATE").value("Wed Feb 27 22:36:53 EST 201
 if you use Smart Labels and different data formats represented by different classes, you can group semantically close 
 parts under the same label using its "intercept" method
 ```java
-SmartLabel<Builder> label = SmartLabel.of(Builder::setDateIsoString);
-label = label.intercept(Date.class,Builder::setDate)
+SmartLabel<Builder> DATE = SmartLabel.of(Builder::setDateIsoString);
+DATE = DATE.intercept(Date.class,Builder::setDate)
+...
+conveyor.part().id(1).label(DATE).value("2008-09-15T15:53:00").set();
+conveyor.part().id(2).label(DATE).value(new Date()).set();
+
 ```
 2) If option one becomes too messy because of number of methods you have to override and labels to support,
 create different implementation for the entire builder. Put common data consumers in abstract implementation,
