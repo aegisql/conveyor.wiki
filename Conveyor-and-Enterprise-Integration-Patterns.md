@@ -109,8 +109,20 @@ provides you schema-less maintenance free (almost) solution out of the box.
 
 ## [Remote Procedure Invocation](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EncapsulatedSynchronousIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
+
+Remote procedure invocation usually associated with synchronous calls. Although conveyor allows you to synchronize with its 
+output, its not the main way to use it. However, some tasks can be performed better with the conveyor. One of the problems with 
+remote call is, that sometimes you have to pass all data in one very bulky piece, and then receive back huge result. 
+Conveyors placed as a buffer on the input and output on both sides can solve some of these problems. It can parametrize call asynchronously with manageable 
+chunks of data, repeat few times, if necessary, response can be persisted and task runner can be released from obligation of sending it back to
+the client. Result can be split in smaller pieces and re-assembled before return.
+
 ## [Messaging](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
+
+Conveyor is totally ready for messaging! Its input and output is not blocking, unless you explicitly decide to synchronize with it.
+Yes, you can do both! Special data container, called "CART" holds all users data and metadata, priority, full time management and Future of the data part. 
+All this can be transferred to the next stages without loosing any context, both on success or failure.
 
 # Messaging Systems
 ## [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
