@@ -124,6 +124,8 @@ Conveyor is totally ready for messaging! Its input and output is not blocking, u
 Yes, you can do both! Special data container, called "CART" holds all users data and metadata, priority, full time management and Future of the data part. 
 All this can be transferred to the next stages without loosing any context, both on success or failure.
 
+Most integration patterns here deal with messaging. I will provide more details in the xt sections.
+
 # Messaging Systems
 ## [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
 > How does one application communicate with another using messaging?
