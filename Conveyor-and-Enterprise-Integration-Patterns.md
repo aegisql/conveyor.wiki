@@ -75,8 +75,28 @@
 # Introduction
 Conveyor provides implementation to the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's far beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. This article shows how conveyors can be used in application to other Enterprise Integration Patterns and styles
 # Integration Styles
+Conveyors can be useful with all Integration Styles.
 ## [File Transfer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
+
+Although file transfer is arguably the oldest and simplest method of integration, doing it right can be a challenge.
+You should be able to control such things as manageable file size, both in absolute numbers and number of records in each file.
+Closing file, and opening a new one when limits are reached. You may want to control content of the file by grouping data in it
+base on multiple and variable requirements. e.g. all data for the previous hour, or, data for the same transaction should be placed in one file.
+As opposite, on the recipient's side, it may happen that different parts of the same data can be found in different files. Mostly
+it happens with the log files. So, you need a mechanism to combine those records properly. What to do if some records in the file are corrupted?
+What if data format varies from file to file, even from record to record in it? And many other concerns. 
+
+All of them can be address by using Conveyors. Some of the useful features.
+* Batch conveyors. Open conveyor with ID uniquely representing opened files and send data to it. Readiness of the batch, its timeout strategy
+ can be explicitly defined and managed in run time.
+* Think about Conveyor Persistence. SQLite database (one of supported) produces one file per schema. So, you can easily transfer it, when the job is done, and open on the other side. 
+Conveyor persistence is schema-less. All data will be restored for you automatically.
+* Process multiple data formats using different builders or conveyors
+* Control broken records and notify about found issues by defining ScrapConsumer
+* Send notification from the ResultConsumer when file is closed and ready to be sent to recipient.
+* Add post processing tasks, as encrypting or compressing data by forwarding task to other conveyors.
+
 ## [Shared Database](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SharedDataBaseIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
 ## [Remote Procedure Invocation](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EncapsulatedSynchronousIntegration.html)
