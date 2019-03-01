@@ -94,11 +94,19 @@ All of them can be address by using Conveyors. Some of the useful features.
 Conveyor persistence is schema-less. All data will be restored for you automatically.
 * Process multiple data formats using different builders or conveyors
 * Control broken records and notify about found issues by defining ScrapConsumer
-* Send notification from the ResultConsumer when file is closed and ready to be sent to recipient.
+* Send notification from the ResultConsumer when file is closed and ready to be sent to recipients.
 * Add post processing tasks, as encrypting or compressing data by forwarding task to other conveyors.
 
 ## [Shared Database](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SharedDataBaseIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
+
+* Like in case of the File Transfer pattern, Conveyor can be a great intellectual buffer between database and your data stream. 
+Processing, validating  and normalizing data, preparing batches, notifying about issues or specific data events, holding data if you need once in a while re-connect
+your database, aggregate data to minimize updates, and so on.
+* With conveyor persistence you can eliminated some of the tasks usually solved by shared database completely. Specifically,
+if the only reason you want to use database is to store temporarily incoming data for reliability, then conveyor persistence
+provides you schema-less maintenance free (almost) solution out of the box.    
+
 ## [Remote Procedure Invocation](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EncapsulatedSynchronousIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
 ## [Messaging](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html)
