@@ -82,10 +82,10 @@ Conveyors can be useful with all Integration Styles.
 Although file transfer is arguably the oldest and simplest method of integration, doing it right can be a challenge.
 You should be able to control such things as manageable file size, both in absolute numbers and number of records in each file.
 Closing file, and opening a new one when limits are reached. You may want to control content of the file by grouping data in it
-base on multiple and variable requirements. e.g. all data for the previous hour, or, data for the same transaction should be placed in one file.
+based on multiple and variable requirements. e.g. 'all data for the previous hour', or, 'data for the same transaction should be placed in one file'.
 As opposite, on the recipient's side, it may happen that different parts of the same data can be found in different files. Mostly
 it happens with the log files. So, you need a mechanism to combine those records properly. What to do if some records in the file are corrupted?
-What if data format varies from file to file, even from record to record in it? And many other concerns. 
+What if data format varies from file to file, even from record to record? And many other concerns. 
 
 All of them can be address by using Conveyors. Some of the useful features.
 * Batch conveyors. Open conveyor with ID uniquely representing opened files and send data to it. Readiness of the batch, its timeout strategy
