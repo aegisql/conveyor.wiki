@@ -321,6 +321,12 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 > How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
 ## [Smart Proxy](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html)
 > How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
+
+Use conveyor cart properties to keep result destination.
+```java
+conveyor.part().id(1).label("test").value(100).addProperty("return_to","conveyor_a").place();
+```
+
 ## [Test Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html)
 > What happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?
 
