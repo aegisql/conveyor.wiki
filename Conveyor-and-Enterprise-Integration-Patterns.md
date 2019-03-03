@@ -205,8 +205,9 @@ If you need more flexibility, use LabeledValueConsumer interface.
 ## [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html)
 > How can messaging be used to transmit events from one application to another?
 
-If message addressed to all active builds in the conveyor, use multikey predicate instead of ID, when you sent the part
+If message has to be addressed to all active builds in the conveyor, use multikey predicate instead of ID, when you sent the part
 ```java
+//This will send value to all active builds
 convetor.part().foreach().label("event").value("FINISHED").place();
 //or, for subset of builds
 convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").place();
