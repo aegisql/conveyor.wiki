@@ -185,10 +185,33 @@ Carts are serializable.
 # Message Construction
 ## [Command Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html)
 > How can messaging be used to invoke a procedure in another application?
+
+Create SmartLabel wrapping Runnable closure.
+```java
+SmartLabel commandLabel = SmartLabel.of("commandLabel",()->{/*Do something*/});
+```
+
 ## [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html)
 > How can messaging be used to transfer data between applications?
+
+Every document or part of it passed to the conveyor must be identified by two parameters:
+* id or matching predicate
+* label identifying type of the part 
+
+For builds with well defined list of building parts it is recommenden to use SmartLables.
+If you need more flexibility, use LabeledValueConsumer interface.
+
+
 ## [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html)
 > How can messaging be used to transmit events from one application to another?
+
+If message addressed to all active builds in the conveyor, use multikey predicate instead of ID, when you sent the part
+```java
+convetor.part().foreach().label("event").value("FINISHED").place();
+//or, for subset of builds
+convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").place();
+``` 
+
 ## [Request-Reply](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html)
 > When an application sends a message, how can it get a response from the receiver?
 ## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
