@@ -129,8 +129,26 @@ Most integration patterns here deal with messaging. I will provide more details 
 # Messaging Systems
 ## [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
 > How does one application communicate with another using messaging?
+
+Conveyor is not a messaging system per se. However, you can think about it as about intra-process message channel.
+Every conveyor has a name and can be accessed by this name from any part of your application. Its capacity and throughput 
+can be scaled according to your needs. 
+ 
 ## [Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Message.html)
 > How can two applications connected by a message channel exchange a piece of information?
+
+Conveyor keeps data in containers called CARTS. Carts require that each message must be identified by number of parameters:
+* id - correlation identifier, in terms of this pattern language
+* label - identifier of the building part
+* creation time.
+* expiration time
+* priority of the message, in case it has to compete with other messages in the input queue
+* properties - map of named metadata objects 
+
+Additionally, carts can be used to deliver commands - special types of messages to manage the conveyor.
+
+Carts are serializable.
+
 ## [Pipes and Filters](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html)
 > How can we perform complex processing on a message while maintaining independence and flexibility?
 ## [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html)
@@ -139,6 +157,10 @@ Most integration patterns here deal with messaging. I will provide more details 
 > How can systems using different data formats communicate with each other using messaging?
 ## [Message Endpoint](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageEndpoint.html)
 > How does an application connect to a messaging channel to send and receive messages?
+
+* Asynchronous immutable part loaders is a perfect end point for the messaging input. 
+* ResultConsumer - connect it to asynchronous outgoing message channel.
+* ScrapConsumer - connect it to asynchronous outgoing error channel.
 
 # Messaging Channels
 ## [Point-to-Point Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html)
@@ -301,5 +323,50 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 > How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
 ## [Test Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TestMessage.html)
 > What happens, though, if a component is actively processing messages, but garbles outgoing messages due to an internal fault?
+
+Conveyor has multiple tools to control its health status
+* Detailed logging at TRACE or DEBUG level
+* JMX provides basic statistics about successful and failed builds.
+* You can add yor own filters in front of the input queue.
+```java
+conveyor.addCartBeforePlacementValidator(cart->{
+    // do something with the cart
+    // if you throw any exception here, cart will be rejected and passed to ScrapConsumer
+})
+```
+* Result and Scrap consumers can be chained, so you can collect your own information about results of failures
+without disturbing actual recipient
+* Use metadata (properties) to help identify test message
+```java
+ResultConsumer<Integer,String> mainConsumer = bin->{
+    //do something with the result
+};
+ResultConsumer<Integer,String> testingConsumer = bin->{
+    //do something with test
+}
+//only for test_message
+testingConsumer = testingConsumer.filter(bin-> Objects.nonNull(bin.properties.containsKey("test_messge")));
+
+conveyor.first(tetConsumer).andThen(mainConsumer).set();
+
+conveyor.part()
+   .id(100)
+   .label("report")
+   .value("balance = $100.00")
+   .addProperty("test_message",true).place();
+
+``` 
+* Finally, right before build is completely evicted from the conveyor, you can be notified about the Acknowledge event
+```java
+conveyor.addBeforeKeyEvictionAction(acknowledgeStatus->{
+    //
+})
+```
+Note that Result and Scrap consumers, before-placement filters and Acknowledge events have access to properties metadata 
+
 ## [Channel Purger](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelPurger.html)
 > How can you keep 'left-over' messages on a channel from disturbing tests or running systems?
+
+When conveyor is stopped, all remaining messages in the input queue and all unfinished builds will be passed to Scrap Consumers.
+Stopped conveyor will immediately start rejecting any new incoming messages. Stopped conveyor cannot be restored.
+You have to create new instance of conveyor, if you want to restore the channel.  
