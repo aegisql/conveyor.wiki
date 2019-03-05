@@ -291,7 +291,7 @@ conveyor
     .id(1000)
     .label(LABEL)
     .value("value")
-    .ttl(Furation.ofMillis(10000))
+    .ttl(Duration.ofMillis(10000))
     .addProperty("version",1)
     .priority(1)
     .place();
@@ -302,8 +302,16 @@ are serializable too.
 
 ## [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
 > How do we communicate with another system if the message originator does not have all the required data items available?
+
+Conveyor is a perfect tool to build the Content Enricher. From the builder code you can trigger multiple enrichment requests.
+Container will hold data for you until they all collected, will provide reasonable defaults if some of them not available,
+or will report about found issues. After all, it will gracefully clean up after itself.
+
 ## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
 > How do you simplify dealing with a large message, when you are interested only in a few data items?
+
+Extract and keep in the builder only data you need.
+
 ## [Claim Check](https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html)
 > How can we reduce the data volume of message sent across the system without sacrificing information content?
 ## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
