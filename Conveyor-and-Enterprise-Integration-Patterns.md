@@ -359,8 +359,24 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 # System Management
 ## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
 > How can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?
+
+Conveyors easy to control. They accessible by their names from any part your code. 
+Basic management commands available via JMX. Builds can be parametrized by using static parts for new builds, 
+and placement predicates for active builds. You can interrupt or cancel existing builds, dynamically change
+default result and scrap consumers, timeout settings, and many other things.  
+
 ## [Detour](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Detour.html)
 > How can you route a message through intermediate steps to perform validation, testing or debugging functions?
+
+Parametrize builder to do all additional functionality for you. Manage it via static or regular labeled values.
+```java
+conveyor.staticPart().label("LOG_LEVEL").value(Logger.ERROR).place();
+...
+//then, later, for a specific build, increase log level
+conveyor.part().id(100).label("LOG_LEVEL").value(Logger.DEBUG).place();
+
+```
+
 ## [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html)
 > How do you inspect messages that travel on a point-to-point channel?
 
