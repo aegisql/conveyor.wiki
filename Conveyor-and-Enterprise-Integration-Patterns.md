@@ -198,9 +198,33 @@ Every document or part of it passed to the conveyor must be identified by two pa
 * id or matching predicate
 * label identifying type of the part 
 
-For builds with well defined list of building parts it is recommenden to use SmartLables.
-If you need more flexibility, use LabeledValueConsumer interface.
+```java
+conveyor.part().id(1000).label("static").value(100).place();
+conveyor.part().foreach().label("static").value(100).place();
+```
 
+
+For builds with well defined list of building parts it is recommended to use SmartLables.
+If you need more flexibility, use LabeledValueConsumer functional interface.
+
+Example showing usage of regular expressions to match string labels
+```java
+LabeledValueConsumer<String, String, StringBuilder> lvc = (l,v,b) -> {
+	System.out.println("default action "+b+":"+v);
+};
+StringBuilder sb = new StringBuilder();
+lvc = lvc.<String>match("a+", v->{
+	System.out.println("appending:"+v);
+	sb.append(v.toLowerCase());			
+});
+```
+
+
+
+static parts require only label. They will be applied automatically to all newly created builds
+```java
+conveyor.staticPart().label("static").value(100).place();
+```
 
 ## [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html)
 > How can messaging be used to transmit events from one application to another?
