@@ -310,10 +310,15 @@ or will report about found issues. After all, it will gracefully clean up after 
 ## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
 > How do you simplify dealing with a large message, when you are interested only in a few data items?
 
-Extract and keep in the builder only data you need.
+Extract and keep in the builder only data you need. Pass reduced data forward, if necessary. Note, that if conveyor wrapped
+in Persistence, it will keep full message.
 
 ## [Claim Check](https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html)
 > How can we reduce the data volume of message sent across the system without sacrificing information content?
+
+Restore the build from persistence created at the Content Filter stage, but, with different type or configuration
+of the Builder class. Such that instead of clipping information, it will be fully aggregated.
+
 ## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
 > How do you process messages that are semantically equivalent, but arrive in a different format?
 1) Use different labels and builder consumer methods for data in different formats. 
