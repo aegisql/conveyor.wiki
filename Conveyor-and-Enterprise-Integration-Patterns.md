@@ -278,6 +278,28 @@ convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").plac
 # Message Transformation
 ## [Envelope Wrapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html)
 > How can existing systems participate in a messaging exchange that places specific requirements on the message format, such as message header fields or encryption?
+
+Conveyors accept data wrapped ino a special container called Cart. This container, obviously, can hold users data, but, 
+it also usually contains correlation ID of the build, label, expected time span for the piece of data, creation time, properties, and
+priority. Carts also used to deliver special types of data. Such as, commands, builder suppliers and futures.
+
+In most cases you do not have to work with Carts directly. Conveyors provide convenient factories called Loaders.
+Loaders immutable and support chaneable DLS for loading data. Example:
+```java
+conveyor
+    .part()
+    .id(1000)
+    .label(LABEL)
+    .value("value")
+    .ttl(Furation.ofMillis(10000))
+    .addProperty("version",1)
+    .priority(1)
+    .place();
+```
+
+Carts are serializable, but, if you want to serialize them, make sure that IDs, labels, parts and properties you use
+are serializable too.
+
 ## [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
 > How do we communicate with another system if the message originator does not have all the required data items available?
 ## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
