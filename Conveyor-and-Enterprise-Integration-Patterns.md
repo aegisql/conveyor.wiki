@@ -363,9 +363,26 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 > How can you route a message through intermediate steps to perform validation, testing or debugging functions?
 ## [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html)
 > How do you inspect messages that travel on a point-to-point channel?
+
+Add any number of placement validators. 
+If you need asynchronous processing, put the cart in some other conveyor.
+```java
+conveyor.addCartBeforePlacementValidator(cart->{
+    wire_tap_conveyor.place(cart);
+});
+```
+
 ## [Message History](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html)
 > How can we effectively analyze and debug the flow of messages in a loosely coupled system?
+
+You can use Conveyor Persistence to keep message history. 
+
 ## [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html)
+
+If you need to store a duplicate of a message you can use second conveyor - persistent or not. 
+Storage conveyor has the same ID and Labels as the main one, but, its builder, readiness algorithm
+and timeout settings serve different purpose. 
+
 > How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
 ## [Smart Proxy](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html)
 > How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
@@ -424,3 +441,6 @@ Note that Result and Scrap consumers, before-placement filters and Acknowledge e
 When conveyor is stopped, all remaining messages in the input queue and all unfinished builds will be passed to Scrap Consumers.
 Stopped conveyor will immediately start rejecting any new incoming messages. Stopped conveyor cannot be restored.
 You have to create new instance of conveyor, if you want to restore the channel.  
+```java
+conveyor.stop();
+```
