@@ -243,6 +243,24 @@ convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").plac
 > How does a replier know where to send the reply?
 ## [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html)
 > How does a requestor that has received a reply know which request this is the reply for?
+
+Conveyors require correlation identifiers to place building parts properly. ID or KEY backed up by
+a Hash Map, so, requirements for conveyor identifiers are the same as for Hash Maps in Java.
+They must have good hash method, implement equals, and, optionally, if you plan to keep huge amounts
+of data in the conveyor, they should be naturally sortable. To keep carts serializable, IDs must be serializable too.
+Good classes for IDs are
+* Numeric (Integer, Long, etc)
+* Strings or reasonable length
+* UUIDs
+* Enumerated Types (for some specific type of builds with IDs that can by recycled)
+
+Of course, you can create your own class for IDs following above recommendations.
+
+ID (key) is available at any stage of data processing. Cart->placement filter->Result or Scrap consumer->Acknowledge event
+
+Builder itself, however, does not have access to this information. If you think builder should be aware about its own ID,
+pass ID as a regular part. 
+
 ## [Message Sequence](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html)
 > How can messaging transmit an arbitrarily large amount of data?
 ## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
