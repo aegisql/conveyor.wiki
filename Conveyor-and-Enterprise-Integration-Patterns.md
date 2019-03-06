@@ -239,6 +239,20 @@ convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").plac
 
 ## [Request-Reply](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RequestReply.html)
 > When an application sends a message, how can it get a response from the receiver?
+
+Use second conveyor to keep response asynchronously. Example of the ResultConsumer:
+```java
+res->{
+    responseConveyor.part()
+       .id(res.key)
+       .label(RESULT)
+       .value(res.product)
+       .addProperties(res.properties)
+       .ttl(res.remainingDelayMsec,TimeUnit.MILLISECONDS)
+       .place();
+}
+```
+
 ## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
 > How does a replier know where to send the reply?
 
