@@ -313,6 +313,27 @@ conveyor.part()
 
 ## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
 > How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
+
+Conveyor has extremely flexible and detailed life span controls. You can control:
+* Absolute Expiration time
+* TTL, counted from the beginning of the event. (see next)
+* Max age for the cart
+Time can be controlled from:
+* Conveyor engine, ad default TTL for all builds
+* From the message source. First message creating the build also sets its expiration time
+* From the builder, which in this case must implement the Expireable interface
+Start time can be:
+* captured at the moment the build is created
+* Inherited from the previous stages, or even provided by client explicitly, so expiration time can be
+calculated with greater precision.
+When timeout happens, conveyor can try to execute some special piece of code, and, immediately after that,
+evaluate readiness of the object. It allows to increase yielld of good results for products with optional 
+parts.
+
+Expiration time can be re-scheduled using special command or configuration of the builder. E.g. when you
+want to prolong session life time for active users, and evict sessions on timeout for others.
+
+
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
 > How can a message’s data format be designed to allow for possible future changes?
 # Message Routing
