@@ -241,6 +241,18 @@ convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").plac
 > When an application sends a message, how can it get a response from the receiver?
 ## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
 > How does a replier know where to send the reply?
+
+Keep return address in the Cart properties.
+```java
+conveyor.part().id(100).label(REPORT).value("Balance=$100.01").addProperty("mailTO","client@address.com")
+```
+then, from the resultConsumer you can have access to this information in the properties Map
+```java
+res->{
+    emailClient.sendAsynchronously(res.properties.get("mailTO"),"Report",res.product);
+}
+```
+
 ## [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html)
 > How does a requestor that has received a reply know which request this is the reply for?
 
