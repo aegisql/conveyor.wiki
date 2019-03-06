@@ -295,6 +295,22 @@ pass ID as a regular part.
 
 ## [Message Sequence](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSequence.html)
 > How can messaging transmit an arbitrarily large amount of data?
+
+Use conveyor key as sequence ID and Label as position identifier. In most cases builds have known and limited number
+of parts. But, for cases like that you can use the LabeledValueConsumer interface.
+```java
+LabeledValueConsumer<Integer,List<String>,LongListBuilder> lvc = (pos, list, builder) {
+    builder.insertAt(pos,list);
+}
+conveyor.setDefaultCartConsumer(lvc);
+...
+conveyor.part()
+    .id(100)
+    .label(3)
+    .value(values)
+    .place();
+``` 
+
 ## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
 > How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
