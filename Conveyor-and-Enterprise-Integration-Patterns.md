@@ -244,12 +244,18 @@ convetor.part().foreach(id -> id < 100000).label("event").value("FINISHED").plac
 
 Keep return address in the Cart properties.
 ```java
-conveyor.part().id(100).label(REPORT).value("Balance=$100.01").addProperty("mailTO","client@address.com")
+conveyor.part()
+    .id(100)
+    .label(REPORT)
+    .value("Balance=$100.01")
+    .addProperty("mailTO","client@address.com")
+    .place();
 ```
 then, from the resultConsumer you can have access to this information in the properties Map
 ```java
 res->{
-    emailClient.sendAsynchronously(res.properties.get("mailTO"),"Report",res.product);
+    emailClient.sendAsynchronously(
+            res.properties.get("mailTO"),"Report",res.product);
 }
 ```
 
