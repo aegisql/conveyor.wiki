@@ -151,14 +151,26 @@ Carts are serializable.
 
 ## [Pipes and Filters](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html)
 > How can we perform complex processing on a message while maintaining independence and flexibility?
+
+Use chained Scalar conveyors for every processing step you wold like to perform.
+
 ## [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html)
 > How can you decouple individual processing steps so that messages can be passed to different filters depending on a set of conditions?
+
+Family of Parallel Conveyors allows to to route messages based on their ID, Label, Properties, and their combination,
+or, you can always customize it to your own needs.
+
 ## [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html)
 > How can systems using different data formats communicate with each other using messaging?
+
+Use different builders for different output formats. If product classes are compatible, you can use the same conveyor.
+If not, create and configure conveyor for every product type and route messages accordingly.  
+
 ## [Message Endpoint](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageEndpoint.html)
 > How does an application connect to a messaging channel to send and receive messages?
 
-* Asynchronous immutable part loaders is a perfect end point for the messaging input. 
+* Asynchronous immutable part loaders is a perfect end point for the messaging input.
+* Cart is a serializable container, supporting meta-data, priorities and time management for messages. 
 * ResultConsumer - connect it to asynchronous outgoing message channel.
 * ScrapConsumer - connect it to asynchronous outgoing error channel.
 
