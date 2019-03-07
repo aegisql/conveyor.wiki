@@ -156,48 +156,51 @@ Use chained Scalar conveyors for every processing step you wold like to perform.
 
 Builders
 ```java
-class ToLower extends ScalarConvertingBuilder<String,String> {
-    public String get() {
-        return scalar.toLowerCase();
-    }
+abstract class ScalarHolder<T,R> implements Testing, Supplier<R> {
+	T value; 
+	@Override
+	public boolean test() {
+		return true; //Scalar conveyors immediately ready after receiving any labeled message
+	}
 }
 
-class ToSet extends ScalarConvertingBuilder<String, Set<String>> {
-    public Set<String> get() {
-        return Arrays.stream(scalar.split("\\s+")).collect(Collectors.toSet());
-    }
+class ToLower extends ScalarHolder<String,String> {
+	public String get() {
+		return value.toLowerCase();
+	}
+}
+
+class ToSet extends ScalarHolder<String, Set<String>> {
+	public Set<String> get() {
+		return Arrays.stream(value.split("\\s+")).collect(Collectors.toSet());
+	}
 }
 ```
 Conveyors and usage example
 ```java
-ResultMap<Integer,Set<String>> res = new ResultMap<>();
-
-ScalarConvertingConveyor<Integer, String, String> toLower 
-    = new ScalarConvertingConveyor<>();
-toLower.setBuilderSupplier(ToLower::new);
+SimpleConveyor<Integer, String> toLower = new SimpleConveyor<>(ToLower::new);
 toLower.setName("toLower");
 
-ScalarConvertingConveyor<Integer, String, Set<String>> toSet 
-    = new ScalarConvertingConveyor<>();
-toSet.setBuilderSupplier(ToSet::new);
+SimpleConveyor<Integer, Set<String>> toSet = new SimpleConveyor<>(ToSet::new);
 toSet.setName("toSet");
-toSet.resultConsumer(res).andThen(LogResult.stdOut(toSet)).set();
+toSet.resultConsumer(LogResult.debug(toSet)).set();
 
-ForwardResult.from(toLower).to(toSet).bind();
+ForwardResult.from(toLower).to(toSet).label("value").bind();
 
-CompletableFuture<Set<String>> future = toSet.build().id(1).createFuture();
 toLower
-    .part()
-    .id(1)
-    .value("to Be Or not TO be")
-    .ttl(Duration.ofMillis(1000))
-    .place();
-future.join();
+	.part()
+	.ttl(Duration.ofMillis(1000))
+	.id(1)
+	.label("value")
+	.value("to Be Or not TO be")
+	.place();
+toLower.completeAndStop().join();
+toSet.completeAndStop();
 ```
-Output:
+Output: (slightly reduced)
 ```text
-DEBUG:109 [toLower] - Forward RESULT from toLower to toSet ProductBin [key=1, product=to be or not to be, remainingDelayMsec=986, status=READY, properties={}]
-ProductBin [key=1, product=[not, be, or, to], remainingDelayMsec=0, status=READY, properties={FORWARDED=toLower}]
+DEBUG:108 [toLower] - Forward value from toLower to toSet ProductBin [key=1, product='to be or not to be', expirationTime=1551987825866, status=READY, properties={}]
+DEBUG:76 [toSet] - ProductBin [key=1, product='[not, be, or, to]', expirationTime=1551987825866, status=READY, properties={FORWARDED=toLower}]
 ```
 
 ## [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html)
@@ -308,7 +311,7 @@ res->{
        .label(RESULT)
        .value(res.product)
        .addProperties(res.properties)
-       .ttl(res.remainingDelayMsec,TimeUnit.MILLISECONDS)
+       .ttl(res.expirationTime,TimeUnit.MILLISECONDS)
        .place();
 }
 ```
