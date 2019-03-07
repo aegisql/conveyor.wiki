@@ -172,11 +172,13 @@ Conveyors and usage example
 ```java
 ResultMap<Integer,Set<String>> res = new ResultMap<>();
 
-ScalarConvertingConveyor<Integer, String, String> toLower = new ScalarConvertingConveyor<>();
+ScalarConvertingConveyor<Integer, String, String> toLower 
+    = new ScalarConvertingConveyor<>();
 toLower.setBuilderSupplier(ToLower::new);
 toLower.setName("toLower");
 
-ScalarConvertingConveyor<Integer, String, Set<String>> toSet = new ScalarConvertingConveyor<>();
+ScalarConvertingConveyor<Integer, String, Set<String>> toSet 
+    = new ScalarConvertingConveyor<>();
 toSet.setBuilderSupplier(ToSet::new);
 toSet.setName("toSet");
 toSet.resultConsumer(res).set();
@@ -184,7 +186,12 @@ toSet.resultConsumer(res).set();
 ForwardResult.from(toLower).to(toSet).bind();
 
 CompletableFuture<Set<String>> future = toSet.build().id(1).createFuture();
-toLower.part().id(1).value("to Be Or not TO be").ttl(Duration.ofMillis(1000)).place();
+toLower
+    .part()
+    .id(1)
+    .value("to Be Or not TO be")
+    .ttl(Duration.ofMillis(1000))
+    .place();
 future.join();
 System.err.println(res);
 ```
@@ -199,6 +206,8 @@ ResultMap {{1=[not, be, or, to]}}
 
 Family of Parallel Conveyors allows to to route messages based on their ID, Label, Properties, and their combination,
 or, you can always customize it to your own needs.
+
+
 
 ## [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html)
 > How can systems using different data formats communicate with each other using messaging?
