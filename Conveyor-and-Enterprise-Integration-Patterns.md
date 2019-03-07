@@ -424,6 +424,38 @@ want to prolong session life time for active users, and evict sessions on timeou
 
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
 > How can a message’s data format be designed to allow for possible future changes?
+
+How you can tell the conveyor that data have certain format? It depends on depth of difference between data.
+* Use different Labels/Setters for the same ProductSupplier (Builder)  
+* Use different builder implementations (probably, keeping the same set of labels)
+* Use property metadata to keep format indicator
+* Combine it all in a way you like more
+
+If your data represented by very different classes, then you probably just have to process them differently.
+Implement different setters for each class label them differently, or use filtering capabilities of the SmartLabel interface.
+e.g. XML and Json libraries keep similar entities in their own classes.
+```java
+Document xmlDoc = builder.parse(input);
+conveyor.part().id(10).label("XML_DOC").value(xmlDoc).place();
+...
+JSONObject jsonDoc = new JSONParser().parse(input);
+conveyor.part().id(100).label("JSON_DOC").value(jsonDoc).place();
+``` 
+What if all you have is a String object? You do not want to modify it in any way, but, you can add property
+with format indicator to your message
+```java
+String doc = request.getBody();
+conveyor
+    .part()
+    .id(10)
+    .label("DOC")
+    .addProperty("CONTENT-TYPE",request.getHeader("Content-Type"))
+    .value(doc)
+    .place();
+```
+You can then use the PBalancedParallelConveyor to route the massage based on their CONTENT-TYPE properties.
+
+
 # Message Routing
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
 > How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
