@@ -154,6 +154,46 @@ Carts are serializable.
 
 Use chained Scalar conveyors for every processing step you wold like to perform.
 
+Builders
+```java
+class ToLower extends ScalarConvertingBuilder<String,String> {
+    public String get() {
+        return scalar.toLowerCase();
+    }
+}
+
+class ToSet extends ScalarConvertingBuilder<String, Set<String>> {
+    public Set<String> get() {
+        return Arrays.stream(scalar.split("\\s+")).collect(Collectors.toSet());
+    }
+}
+```
+Conveyors and usage example
+```java
+ResultMap<Integer,Set<String>> res = new ResultMap<>();
+
+ScalarConvertingConveyor<Integer, String, String> toLower = new ScalarConvertingConveyor<>();
+toLower.setBuilderSupplier(ToLower::new);
+toLower.setName("toLower");
+
+ScalarConvertingConveyor<Integer, String, Set<String>> toSet = new ScalarConvertingConveyor<>();
+toSet.setBuilderSupplier(ToSet::new);
+toSet.setName("toSet");
+toSet.resultConsumer(res).set();
+
+ForwardResult.from(toLower).to(toSet).bind();
+
+CompletableFuture<Set<String>> future = toSet.build().id(1).createFuture();
+toLower.part().id(1).value("to Be Or not TO be").ttl(Duration.ofMillis(1000)).place();
+future.join();
+System.err.println(res);
+```
+Output:
+```text
+DEBUG:109 [toLower] - Forward RESULT from toLower to toSet ProductBin [key=1, product=to be or not to be, remainingDelayMsec=986, status=READY, properties={}]
+ResultMap {{1=[not, be, or, to]}}
+```
+
 ## [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html)
 > How can you decouple individual processing steps so that messages can be passed to different filters depending on a set of conditions?
 
