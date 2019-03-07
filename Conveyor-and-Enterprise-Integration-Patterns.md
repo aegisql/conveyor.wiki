@@ -259,6 +259,20 @@ Create SmartLabel wrapping Runnable closure.
 SmartLabel commandLabel = SmartLabel.of("commandLabel",()->{/*Do something*/});
 ```
 
+Don'y mix this with conveyor commands - special type of messages to manage conveyors and builds.
+Conveyor commands have higher priority, comparing to regular messages, and can not be suspended.
+
+With conveyor commands you can:
+* create builds
+* cancel builds
+* force build timeout
+* re-schedule build (change its expiration time)
+* check if build with corresponding key exists
+* force evaluation of the get() method of the supplier and return the product future 
+* create a memento wrapper for the build in progress, that can be later...
+* restore build from existing memento object with all metadata.
+* suspend conveyor - command returns future, which is completed when conveyors completes current processing.
+
 ## [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html)
 > How can messaging be used to transfer data between applications?
 
@@ -316,11 +330,14 @@ res->{
        .label(RESULT)
        .value(res.product)
        .addProperties(res.properties)
-       .ttl(res.expirationTime,TimeUnit.MILLISECONDS)
+       .expirationTime(res.expirationTime)
        .place();
 }
 ```
-
+Or, you can just use a helper result consumer, provided by the library:
+```java
+ForwardResult.from(sourceConveyor).to(responseConveyor).label(RESULT).bind();
+```
 ## [Return Address](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ReturnAddress.html)
 > How does a replier know where to send the reply?
 
