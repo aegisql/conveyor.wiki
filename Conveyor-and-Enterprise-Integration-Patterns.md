@@ -181,7 +181,7 @@ ScalarConvertingConveyor<Integer, String, Set<String>> toSet
     = new ScalarConvertingConveyor<>();
 toSet.setBuilderSupplier(ToSet::new);
 toSet.setName("toSet");
-toSet.resultConsumer(res).set();
+toSet.resultConsumer(res).andThen(LogResult.stdOut(toSet)).set();
 
 ForwardResult.from(toLower).to(toSet).bind();
 
@@ -193,12 +193,11 @@ toLower
     .ttl(Duration.ofMillis(1000))
     .place();
 future.join();
-System.err.println(res);
 ```
 Output:
 ```text
 DEBUG:109 [toLower] - Forward RESULT from toLower to toSet ProductBin [key=1, product=to be or not to be, remainingDelayMsec=986, status=READY, properties={}]
-ResultMap {{1=[not, be, or, to]}}
+ProductBin [key=1, product=[not, be, or, to], remainingDelayMsec=0, status=READY, properties={FORWARDED=toLower}]
 ```
 
 ## [Message Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageRouter.html)
