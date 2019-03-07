@@ -160,7 +160,8 @@ abstract class ScalarHolder<T,R> implements Testing, Supplier<R> {
 	T value; 
 	@Override
 	public boolean test() {
-		return true; //Scalar conveyors immediately ready after receiving any labeled message
+		return true; // Scalar conveyors immediately ready
+		             // after receiving any labeled message
 	}
 }
 
@@ -172,16 +173,20 @@ class ToLower extends ScalarHolder<String,String> {
 
 class ToSet extends ScalarHolder<String, Set<String>> {
 	public Set<String> get() {
-		return Arrays.stream(value.split("\\s+")).collect(Collectors.toSet());
+		return Arrays
+		    .stream(value.split("\\s+"))
+		    .collect(Collectors.toSet());
 	}
 }
 ```
 Conveyors and usage example
 ```java
-SimpleConveyor<Integer, String> toLower = new SimpleConveyor<>(ToLower::new);
+SimpleConveyor<Integer, String> toLower 
+    = new SimpleConveyor<>(ToLower::new);
 toLower.setName("toLower");
 
-SimpleConveyor<Integer, Set<String>> toSet = new SimpleConveyor<>(ToSet::new);
+SimpleConveyor<Integer, Set<String>> toSet 
+    = new SimpleConveyor<>(ToSet::new);
 toSet.setName("toSet");
 toSet.resultConsumer(LogResult.debug(toSet)).set();
 
@@ -194,10 +199,8 @@ toLower
 	.label("value")
 	.value("to Be Or not TO be")
 	.place();
-toLower.completeAndStop().join();
-toSet.completeAndStop();
 ```
-Output: (slightly reduced)
+Output:
 ```text
 DEBUG:108 [toLower] - Forward value from toLower to toSet ProductBin [key=1, product='to be or not to be', expirationTime=1551987825866, status=READY, properties={}]
 DEBUG:76 [toSet] - ProductBin [key=1, product='[not, be, or, to]', expirationTime=1551987825866, status=READY, properties={FORWARDED=toLower}]
