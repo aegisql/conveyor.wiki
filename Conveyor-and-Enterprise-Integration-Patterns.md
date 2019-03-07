@@ -459,6 +459,9 @@ You can then use the PBalancedParallelConveyor to route the massage based on the
 # Message Routing
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
 > How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
+
+
+
 ## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
 > How can a component avoid receiving uninteresting messages?
 ## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
@@ -469,8 +472,59 @@ You can then use the PBalancedParallelConveyor to route the massage based on the
 > How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
 ## [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
 > How do we combine the results of individual, but related messages so that they can be processed as a whole?
+
+Conveyor fully implements the Aggregator pattern. To aggregate parts in a whole Product you need
+* Correlation ID to identify which part belongs to which product
+* Labels to mark and name parts
+* Builder for the Product, implementing Supplier<? extends Product> or Product get(); method
+* Time span of parts and entire build
+* Readiness algorithm
+* Timeout action
+* Destination for results (Result Consumer)
+* Destination for broken parts or builds (Scrap Consumer)
+
 ## [Resequencer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html)
 > How can we get a stream of related but out-of-sequence messages back into the correct order?
+
+Use Numeric labels to pass sequence order and LabeledValueConsumer to place the data into a right order;
+```java
+class ListBuilder implements Supplier<Collection<String>>, Testing {
+    Map<Integer,String> data;
+    boolean ready = false;
+    public ListBuilder() {
+        data = new TreeMap<>();
+    }
+    @Override
+    public Collection<String> get() {
+        return data.values();
+    }
+    @Override
+    public boolean test() {
+        return ready;
+    }
+}
+```
+Usage:
+```java
+AssemblingConveyor<Integer,Integer,Collection<String>> sortingConveyor = new AssemblingConveyor<>();
+LabeledValueConsumer<Integer,String,ListBuilder> labeledValueConsumer = (l,s,b)->{
+    b.data.put(l,s);
+};
+labeledValueConsumer = labeledValueConsumer.when(-1,(b,s)->{b.ready = true;});
+sortingConveyor.setDefaultCartConsumer(labeledValueConsumer);
+sortingConveyor.setName("resequencer");
+sortingConveyor.setBuilderSupplier(ListBuilder::new);
+sortingConveyor.resultConsumer(LogResult.debug(sortingConveyor)).set();
+
+sortingConveyor.part().id(1).label(2).value("two").place();
+sortingConveyor.part().id(1).label(1).value("one").place();
+sortingConveyor.part().id(1).label(3).value("three").place();
+sortingConveyor.part().id(1).label(-1).place().join();
+```
+Output:
+```text
+DEBUG:76 [resequencer] - ProductBin [key=1, product='[one, two, three]', unexpireable, status=READY, properties={}]
+```
 ## [Composed Message Processor](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DistributionAggregate.html)
 > How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?
 ## [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
