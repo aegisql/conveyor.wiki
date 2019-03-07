@@ -154,6 +154,8 @@ Carts are serializable.
 
 Use chained Scalar conveyors for every processing step you wold like to perform.
 
+Example: Find all unique words in some text
+
 Builders
 ```java
 abstract class ScalarHolder<T,R> implements Testing, Supplier<R> {
@@ -164,13 +166,13 @@ abstract class ScalarHolder<T,R> implements Testing, Supplier<R> {
 		             // after receiving any labeled message
 	}
 }
-
+// First, convert text to lower case
 class ToLower extends ScalarHolder<String,String> {
 	public String get() {
 		return value.toLowerCase();
 	}
 }
-
+// Second, tokenize the text and put tokens in a set
 class ToSet extends ScalarHolder<String, Set<String>> {
 	public Set<String> get() {
 		return Arrays
@@ -189,9 +191,9 @@ SimpleConveyor<Integer, Set<String>> toSet
     = new SimpleConveyor<>(ToSet::new);
 toSet.setName("toSet");
 toSet.resultConsumer(LogResult.debug(toSet)).set();
-
+// Set up forwarding
 ForwardResult.from(toLower).to(toSet).label("value").bind();
-
+// Send message to the first conveyor
 toLower
 	.part()
 	.ttl(Duration.ofMillis(1000))
@@ -200,7 +202,7 @@ toLower
 	.value("to Be Or not TO be")
 	.place();
 ```
-Output:
+Output: Check the transformation
 ```text
 DEBUG:108 [toLower] - Forward value from toLower to toSet ProductBin [key=1, product='to be or not to be', expirationTime=1551987825866, status=READY, properties={}]
 DEBUG:76 [toSet] - ProductBin [key=1, product='[not, be, or, to]', expirationTime=1551987825866, status=READY, properties={FORWARDED=toLower}]
