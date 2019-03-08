@@ -656,8 +656,10 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
 Essential part of the Conveyor technology is - implement one ore more Builders for the Product. This means, you can use and test builders
-absolutely independently from any messaging, including conveyors themselves. There is only one requirement for the Builders.
-They must implement Supplier<? extends Product> interface.
+absolutely independently from any messaging, including conveyors themselves. 
+
+And vice versa, if you already implemented some kind of builders for your products, then you almost ready to start using conveyors!
+There is only one requirement for the Builders. They must implement Supplier<? extends Product> interface.
 
 # System Management
 ## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
