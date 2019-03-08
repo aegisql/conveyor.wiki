@@ -655,6 +655,10 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 ## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
+Essential part of the Conveyor technology is - implement one ore more Builders for the Product. This means, you can use and test builders
+absolutely independently from any messaging, including conveyors themselves. There is only one requirement for the Builders.
+They must implement Supplier<? extends Product> interface.
+
 # System Management
 ## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
 > How can we effectively administer a messaging system that is distributed across multiple platforms and a wide geographic area?
