@@ -72,6 +72,8 @@
       * [Test Message](#test-message)
       * [Channel Purger](#channel-purger)
 
+*Public Draft. Please send your comments and feedback to [aegisql@gmail.com](mailto:aegisql@gmail.com)*
+
 # Introduction
 Conveyor provides implementation to the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's far beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. This article shows how conveyors can be used in application to other Enterprise Integration Patterns and styles
 # Integration Styles
