@@ -506,11 +506,12 @@ class ListBuilder implements Supplier<Collection<String>>, Testing {
 ```
 Usage:
 ```java
+Integer READY = -1;
 AssemblingConveyor<Integer,Integer,Collection<String>> sortingConveyor = new AssemblingConveyor<>();
-LabeledValueConsumer<Integer,String,ListBuilder> labeledValueConsumer = (l,s,b)->{
-    b.data.put(l,s);
+LabeledValueConsumer<Integer,String,ListBuilder> labeledValueConsumer = (pos,val,listBuilder)->{
+    listBuilder.data.put(pos,val);
 };
-labeledValueConsumer = labeledValueConsumer.when(-1,(b,s)->{b.ready = true;});
+labeledValueConsumer = labeledValueConsumer.when(READY,(listBuilder,s)->{listBuilder.ready = true;});
 sortingConveyor.setDefaultCartConsumer(labeledValueConsumer);
 sortingConveyor.setName("resequencer");
 sortingConveyor.setBuilderSupplier(ListBuilder::new);
