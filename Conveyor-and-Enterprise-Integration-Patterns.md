@@ -670,8 +670,8 @@ Option one does not work in some cases. For example, if you build some kind of b
 many times in any order. Nobody wants any of those messages being processed more than once.
 The solution here is to mark every message with some unique ID. Conveyor should be able to recognize messages that were processed 
 already. One of possible solutions is provided by the conveyor Persistence.
-* You should add a unique property to any part yo send. e.g. TRANSACTION_ID
-* Instruct persistence to create a unique index on this property, or combination of it with some other mesage attributes
+* You should add a unique property to any part you send. e.g. TRANSACTION_ID
+* Instruct persistence to create a unique index on this property, or combination of it with some other message attributes
 
 Example:
 
@@ -688,7 +688,7 @@ class BalanceBuilder implements Supplier<Double> {
     }
     public void withdraw(Double m) {
         if(m > summ) {
-            throw new KeepRunningConveyorException("Withdraw of "+m+" rejected. Balance is low");
+            throw new KeepRunningConveyorException("Withdraw of $"+m+" rejected. Balance is low");
         }
         summ -= m;
     }
@@ -768,7 +768,32 @@ ResultReference [250.0]
 ```
 
 
-3) Builds with side effects. 
+3) Builds with side effects.
+
+In some cases you need to do something with the results, that required access to some external resource.
+It can be a database, service on the internet, even writing into a file. And you don't want to do it twice.
+In general, this problem cannot be solved, because, there would always be a tiny gap between the moment 
+you addressed your external resource, successfully or not, does not matter, and the moment you applied
+acknowledge to ensure completeness of transaction.
+
+What you can do, you can build a system that will be able discover situation with potential unfinished transaction
+and allow you to implement some kind of reconciliation algorithm or protocol. For that, you have yo create
+a builder with slightly higher involvement in the message processing, than just simple aggregating parts and 
+building a result. 
+* Reserve special messages to mark beginning and end of transactional events.
+* Make loader to own persistent conveyor and correlation ID available to the build. just send them as any other parts.
+* Before starting sensitive operation, send "STARTED" message to itself with higher priority than regular events.
+* After finishing operation, send "COMPLETED" message to itself with priority higher than "STARTED" message.
+* Tell persistent conveyor to restore builds with high priority messages first. Thus, all "COMPLETED" messages
+will be processed first, and builds will know, they do't have to do anything else. It is possible, that one message per
+conveyor will receive "STARTED" message first. It will means that crash happened somewhere between your action and 
+saving the "COMPLETED" message. This is a potential issue. What you do i this case depends completely on the task.
+It can be something simple, like checking if target file or record in database exist, or ot may require making a phone call
+to your client and ask him to check if some events happened. In any case, this is something tou can deal with and control.
+
+ 
+
+
 
 ## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
