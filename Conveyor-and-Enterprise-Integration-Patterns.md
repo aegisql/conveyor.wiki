@@ -634,22 +634,72 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 # Messaging Endpoints
 ## [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
 > How do you encapsulate access to the messaging system from the rest of the application?
+
+When conveyor is configured and running, client should almost never touch these configurations. In most cases client should
+only put parts in it. I strongly recommend to use Part Loaders. They immutable and safe.
+```java
+PartLoader<Integer,OrderOperations> orders = PartLoader.byConveyorName("orders")
+...
+
+orders.id(1),label(CANCEL_ORDER).place();
+```
+
 ## [Messaging Mapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingMapper.html)
 > How do you move data between domain objects and the messaging infrastructure while keeping the two independent of each other?
+
+Conveyors explicitly separate Product class from its builder. All messages always delivered to the builder, and builder
+knows at which moment and how to build the product. This explicit separation allows to build extremely flexible systems.
+You can always have more than one builder for the same domain Object, and chose the one you need based on available
+metadata. 
+
 ## [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html)
 > How can a client control its transactions with the messaging system?
+
+By implementing transactional builder, supporting START/COMPLETE/ROLLBACK messages. Builder should be able to keep
+two sets of data. One current, and one duplicate, which is created on the START command. When COMPLETE message received,
+new dataset becomes current. On ROLLBACK all changes should be just deleted. 
+Parts should be alwats places in the new dataset, while get() methods must take data only from the current dataset. 
+Use Persistence if your messaging system does not support it.
+
 ## [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html)
 > How can an application consume a message when the application is ready?
+
+Conveyor is a polling consumer. It is constantly waiting for new messages in its input queue. 
+
 ## [Event-Driven Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html)
 > How can an application automatically consume messages as they become available?
+
+Conveyors are asynchronous receivers. They take a message and put it into input queue, then notify processing inner
+thread that message is available. Synchronization payoff is low, and overall throughput of conveyors is very high.
+If input data flow is getting out of control, you can add occasional synchronization to check status of the input queue
+or limits on its size.
+
 ## [Competing Consumers](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html)
 > How can a messaging client process multiple messages concurrently?
+
+Use Parallel Conveyors. They can balance traffic by correlation ID, labels or Cart properties. 
+
 ## [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
 > How can multiple consumers on a single channel coordinate their message processing?
 ## [Selective Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html)
 > How can a message consumer select which messages it wishes to receive?
+
+ResultConsumer and ScrapConsumer are flexible functional interfaces. Their default methods, such as
+```java
+consumer.andThen(otherConsumer);
+```  
+or filtering
+```java
+consumer.filterStatus(status->Status.TIMED_OUT==status);
+```
+and others, allow to build selective consumers from simple methods.
+
 ## [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 > How can a subscriber avoid missing messages while it’s not listening for them?
+
+Use Persistence. It uses write-before-placement strategy. Once message stored in the persistence database,
+it will be delivered, even if you had to re-start your system.
+
 ## [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html)
 > How can a message receiver deal with duplicate messages?
 
@@ -766,8 +816,6 @@ ScrapBin [DATA_REJECTED key=1: Site Processor failed; BuildingSite [builder=Ackn
 ScrapBin [KEEP_RUNNING_EXCEPTION key=1: Site Processor failed. Keep running; PART [key=1, value=500.0, label=WITHDRAW, expirationTime=0, properties={#CART_ID=1552103002000000004, #TIMESTAMP=1135628706524376, 1552103002000000004=#CART_ID, TRANSACTION_ID=4}] error=Withdraw of 500.0 rejected. Balance is low]
 ResultReference [250.0]
 ```
-
-
 3) Builds with side effects.
 
 In some cases you need to do something with the results, that required access to some external resource.
@@ -830,7 +878,6 @@ conveyor.staticPart().label("LOG_LEVEL").value(Logger.ERROR).place();
 ...
 //then, later, for a specific build, increase log level
 conveyor.part().id(100).label("LOG_LEVEL").value(Logger.DEBUG).place();
-
 ```
 
 ## [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html)
@@ -847,7 +894,8 @@ conveyor.addCartBeforePlacementValidator(cart->{
 ## [Message History](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageHistory.html)
 > How can we effectively analyze and debug the flow of messages in a loosely coupled system?
 
-You can use Conveyor Persistence to keep message history. 
+You can use Conveyor Persistence to keep message history permanently. Explicit control of expiration time and 
+flexible archiving strategies will help to keep size of conveyor database manageable.
 
 ## [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html)
 
