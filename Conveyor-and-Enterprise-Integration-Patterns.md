@@ -652,6 +652,124 @@ conveyor.part().id(4).label("DATE").value("Wed Feb 27 22:36:53 EST 2019").addPro
 > How can a subscriber avoid missing messages while it’s not listening for them?
 ## [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html)
 > How can a message receiver deal with duplicate messages?
+
+Dealing with duplicate messages is a tough question, and conveyor can help you to find right approach.
+
+1) Simple aggregator with no side effects. 
+
+This is a simple case. However, duplicate message can be a sign of some issue in the system.
+The only question you have ask yourself, how should you treat duplicated parts? Here some options. 
+* accept and update the value every time it arrived
+* accept only first, ignore others
+* accept first and reject others. KeepRunningConveyorException thrown from the setter of the builder
+will pass rejected cart to the Scrap Consumer, but, the build itself will keep running. 
+
+2) Summator with no side effects.
+
+Option one does not work in some cases. For example, if you build some kind of budget, you can put and withdraw money from it
+many times in any order. Nobody wants any of those messages being processed more than once.
+The solution here is to mark every message with some unique ID. Conveyor should be able to recognize messages that were processed 
+already. One of possible solutions is provided by the conveyor Persistence.
+* You should add a unique property to any part yo send. e.g. TRANSACTION_ID
+* Instruct persistence to create a unique index on this property, or combination of it with some other mesage attributes
+
+Example:
+
+Builder and operations
+```java
+class BalanceBuilder implements Supplier<Double> {
+    Double summ = 0.00;
+    @Override
+	public Double get() {
+        return summ;
+    }
+    public void add(Double m) {
+        summ += m;
+    }
+    public void withdraw(Double m) {
+        if(m > summ) {
+            throw new KeepRunningConveyorException("Withdraw of "+m+" rejected. Balance is low");
+        }
+        summ -= m;
+    }
+}
+
+enum BALANCE_OPERATION implements SmartLabel<BalanceBuilder>{
+    ADD{{ setter = (bb,val)->bb.add((Double)val); }},
+	WITHDRAW{{ setter = (bb,val)->bb.withdraw((Double)val); }},
+	CLOSE{{ setter = (bb,val)->{}; }};
+    BiConsumer<BalanceBuilder, Object> setter;
+    @Override
+	public BiConsumer<BalanceBuilder, Object> get() {
+        return setter;
+    }
+}
+```
+Usage:
+```java
+LastResultReference<Integer,Double> result = new LastResultReference();
+
+JdbcPersistenceBuilder<Integer> jpb = JdbcPersistenceBuilder.presetInitializer("mysql", Integer.class)
+		.autoInit(true)
+		.partTable("BALANCE")
+		.completedLogTable("BALANCE_LOG")
+		.user("root")
+		.addField(Long.class, "TRANSACTION_ID")
+		.addUniqueFields("TRANSACTION_ID");
+
+AssemblingConveyor<Integer, BALANCE_OPERATION, Double> balance = new AssemblingConveyor<>();
+
+PersistentConveyor<Integer, BALANCE_OPERATION, Double> persistentBalance = jpb.build().wrapConveyor(balance);
+persistentBalance.setReadinessEvaluator(Conveyor.getTesterFor(balance).accepted(BALANCE_OPERATION.CLOSE));
+persistentBalance.setBuilderSupplier(BalanceBuilder::new);
+persistentBalance.resultConsumer(result).set();
+persistentBalance.scrapConsumer(LogScrap.stdErr(balance)).set();
+
+PartLoader<Integer, BALANCE_OPERATION> loader = persistentBalance
+		.part()
+		.id(1);
+
+loader
+		.label(BALANCE_OPERATION.ADD)
+		.value(100.00)
+		.addProperty("TRANSACTION_ID",1)
+		.place();
+loader
+		.label(BALANCE_OPERATION.ADD)
+		.value(100.00)
+		.addProperty("TRANSACTION_ID",1) //duplicate
+		.place();
+loader
+		.label(BALANCE_OPERATION.ADD)
+		.value(200.00)
+		.addProperty("TRANSACTION_ID",2)
+		.place();
+loader
+		.label(BALANCE_OPERATION.WITHDRAW)
+		.value(50.00)
+		.addProperty("TRANSACTION_ID",3)
+		.place();
+loader
+		.label(BALANCE_OPERATION.WITHDRAW)
+		.value(500.00) //over the limit
+		.addProperty("TRANSACTION_ID",4)
+		.place();
+loader
+		.label(BALANCE_OPERATION.CLOSE)
+		.addProperty("TRANSACTION_ID",5)
+		.place().join();
+System.out.println(result);
+```
+Output:
+```text
+ScrapBin [DATA_REJECTED key=1: Site Processor failed; BuildingSite [builder=AcknowledgeBuilder [persistence=MYSQL Persistence [schema=null partsTable=BALANCE completedTable=BALANCE_LOG archiveStrategy=DELETE encryption=OFF], cartIds=[1552103002000000000], forward=AssemblingConveyor [name=Persistent<AssemblingConveyor 15>, thread=15], complete=false], initialCart=PART [key=1, value=PART [key=1, value=100.0, label=ADD, expirationTime=0, properties={#CART_ID=1552103002000000000, #TIMESTAMP=1135628495694494, TRANSACTION_ID=1, 1552103002000000000=#CART_ID}], label=CART, expirationTime=0, properties={TRANSACTION_ID=1}], acceptCount=3, builderCreated=1552103002069, builderExpiration=9223372036854775807, status=INVALID, delay=9223370484751773533, lastError=com.aegisql.conveyor.persistence.core.PersistenceException: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry '1' for key 'BALANCE_TRANSACTION_ID_IDX', eventHistory={CART=1, MIN_COMPACT=1, MODE=1}] error=java.sql.SQLIntegrityConstraintViolationException: Duplicate entry '1' for key 'BALANCE_TRANSACTION_ID_IDX']
+ScrapBin [KEEP_RUNNING_EXCEPTION key=1: Site Processor failed. Keep running; PART [key=1, value=500.0, label=WITHDRAW, expirationTime=0, properties={#CART_ID=1552103002000000004, #TIMESTAMP=1135628706524376, 1552103002000000004=#CART_ID, TRANSACTION_ID=4}] error=Withdraw of 500.0 rejected. Balance is low]
+ResultReference [250.0]
+```
+
+
+3) Builds with side effects. 
+
 ## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
