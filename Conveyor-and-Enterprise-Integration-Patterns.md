@@ -776,24 +776,30 @@ In general, this problem cannot be solved, because, there would always be a tiny
 you addressed your external resource, successfully or not, does not matter, and the moment you applied
 acknowledge to ensure completeness of transaction.
 
-What you can do, you can build a system that will be able discover situation with potential unfinished transaction
-and allow you to implement some kind of reconciliation algorithm or protocol. For that, you have yo create
+What you can do, you can build a system that will be able to discover situations with potentialy unfinished transactions
+and allow you to implement some kind of reconciliation algorithm or protocol. For that, you have to create
 a builder with slightly higher involvement in the message processing, than just simple aggregating parts and 
 building a result. 
 * Reserve special messages to mark beginning and end of transactional events.
-* Make loader to own persistent conveyor and correlation ID available to the build. just send them as any other parts.
+* Keep order of events inside the builder.
+* Take a part loader from persistent conveyor, along with the correlation ID and send them to the build as regular parts.
+Builder, of course, must be able to hold this additional information.
 * Before starting sensitive operation, send "STARTED" message to itself with higher priority than regular events.
 * After finishing operation, send "COMPLETED" message to itself with priority higher than "STARTED" message.
 * Tell persistent conveyor to restore builds with high priority messages first. Thus, all "COMPLETED" messages
-will be processed first, and builds will know, they do't have to do anything else. It is possible, that one message per
+will be processed before other events, and builds will know, they do't have to do anything else. It is possible, that one message per
 conveyor will receive "STARTED" message first. It will means that crash happened somewhere between your action and 
-saving the "COMPLETED" message. This is a potential issue. What you do i this case depends completely on the task.
-It can be something simple, like checking if target file or record in database exist, or ot may require making a phone call
-to your client and ask him to check if some events happened. In any case, this is something tou can deal with and control.
-
- 
-
-
+persisting the "COMPLETED" message. This is a potential issue. What you should do in this case depends completely on the task.
+It can be something simple, like checking if target file or record in database exists, or ot may require making a phone call
+to your client and ask him to check if some events happened or not. In any case, this is something you can deal with and control.
+```java
+Persistence<Integer> p = JdbcPersistenceBuilder
+    .presetInitializer("derby", Integer.class)
+    .autoInit(true)
+    .setArchived()
+    .restoreOrder(RestoreOrder.BY_PRIORITY_AND_ID) //put higher priority first
+    .build();
+```
 
 ## [Service Activator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingAdapter.html)
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
@@ -803,6 +809,8 @@ absolutely independently from any messaging, including conveyors themselves.
 
 And vice versa, if you already implemented some kind of builders for your products, then you almost ready to start using conveyors!
 There is only one requirement for the Builders. They must implement Supplier<? extends Product> interface.
+
+Builder - is a very potent creational design pattern. It has very few limitations and can be adopted to almost any situation.
 
 # System Management
 ## [Control Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ControlBus.html)
