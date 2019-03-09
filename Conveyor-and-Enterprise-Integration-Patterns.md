@@ -696,11 +696,11 @@ class BalanceBuilder implements Supplier<Double> {
 
 enum BALANCE_OPERATION implements SmartLabel<BalanceBuilder>{
     ADD{{ setter = (bb,val)->bb.add((Double)val); }},
-	WITHDRAW{{ setter = (bb,val)->bb.withdraw((Double)val); }},
-	CLOSE{{ setter = (bb,val)->{}; }};
+    WITHDRAW{{ setter = (bb,val)->bb.withdraw((Double)val); }},
+    CLOSE{{ setter = (bb,val)->{}; }};
     BiConsumer<BalanceBuilder, Object> setter;
     @Override
-	public BiConsumer<BalanceBuilder, Object> get() {
+    public BiConsumer<BalanceBuilder, Object> get() { 
         return setter;
     }
 }
