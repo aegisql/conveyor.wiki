@@ -681,6 +681,13 @@ Use Parallel Conveyors. They can balance traffic by correlation ID, labels or Ca
 
 ## [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
 > How can multiple consumers on a single channel coordinate their message processing?
+
+Use Parallel Conveyors. They can balance traffic by correlation ID, labels or Cart properties.
+
+If you need to build a dispatcher at the conveyor output, use ResultConsumer Functional interface filtering
+to process output matching some criteria separately.
+
+
 ## [Selective Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html)
 > How can a message consumer select which messages it wishes to receive?
 
