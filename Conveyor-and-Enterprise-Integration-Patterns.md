@@ -286,10 +286,20 @@ scheduler, called Delayed Conveyor, which can be useful in some circumstances.
 
 ## [Channel Adapter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html)
 > How can you connect an application to the messaging system so that it can send and receive messages?
+
+Data Loaders, Result and Scrap consumers, form a layer of ADAPTERS between your application and conveyor. 
+
 ## [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html)
 > How can multiple messaging systems be connected so that messages available on one are also available on the others?
+
+Conveyor makes a perfect message transformer. Since all metadata are always preserved, at the output you can
+not only transform your target product from one Class to another, but you also can change format of the correlation ID,
+labels, keep or modify timing settings or edit properties, then forward resulting message to the second channel.
+
 ## [Message Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBus.html)
 > What is an architecture that enables separate applications to work together, but in a decoupled fashion such that applications can be easily added or removed without affecting the others?
+
+Conveyors work WITH message bus, but they also form a message buss inside your application.
 
 # Message Construction
 ## [Command Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html)
