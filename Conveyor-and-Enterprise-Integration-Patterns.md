@@ -532,9 +532,7 @@ but, as you can see from definition, routing is nothing but "placing" message in
 This is how parallel and persistent conveyors work. They implement the Conveyor interface and then re-define placement lambdas for loaders.
 
 It is also possible, that combination of existing conveyors, that provide routing by ID, Labels and Properties will be enough for most 
-of practical tasks.
- 
- 
+of practical tasks. 
 
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
 > How do we route a message to a list of dynamically specified recipients?
@@ -606,14 +604,40 @@ DEBUG:76 [resequencer] - ProductBin [key=1, product='[one, two, three]', unexpir
 ```
 ## [Composed Message Processor](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DistributionAggregate.html)
 > How can you maintain the overall message flow when processing a message consisting of multiple elements, each of which may require different processing?
+
+Use LBalancedParellelConveyor.
+
+Label-balanced conveyor will route messages according their labels, and then aggregate them all in one common result.
+
+
 ## [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 > How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?
+
+Scatter-Gather is easy to implement with the conveyor.
+* It implements the Aggregator pattern directly
+* Has flexible timeout support
+* Flexible readiness algorithm that can be customized for any task
+* You can provide default answers, in case some of the recipients have not provided any answer or timed out.
+
 ## [Routing Slip](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html)
 > How do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?
+
+Keep routing slip with the cart properties, preserve it at every step. 
+You can even enrich it with additional details and steps, if necessary. 
+
 ## [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
 > How do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?
+
+Implement Process Manager as a conveyor Builder, forwarding new messages to other conveyors. Its readiness algorithm
+should take into account all completed, uncompleted and pending steps. Builder can keep all intermediate data, settings, defaults
+and timeout algorithm. 
+
 ## [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html)
 > How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
+
+Simple Scalar Conveyor, placed at the input stream of your message bus can be used as a message broker. It should do minimal data
+transformation. Just enough to decide where to place a message; take care about such things as correlation IDs, labeling, 
+message metadata, e.g. return addresses, expiration time and priorities.
 
 # Message Transformation
 ## [Envelope Wrapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html)
