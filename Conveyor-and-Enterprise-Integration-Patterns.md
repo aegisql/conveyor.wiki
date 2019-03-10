@@ -236,7 +236,7 @@ If not, create and configure conveyor for every product type and route messages 
 ## [Point-to-Point Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html)
 > How can the caller be sure that exactly one receiver will receive the document or perform the call?
 
-Conveyor in its basic form, processing only one kind of labels is a pint-to-point channel. Even when it does not do
+Conveyor in its basic form, processing only one kind of labels is a point-to-point channel. Even when it does not do
 anything with data, it still can be very useful because of its flexible timing controls, data and error handling.
 For example, you can create a conveyor only gathering basic traffic statistics and include it into processing pipeline.
    
