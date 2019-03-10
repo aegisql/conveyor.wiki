@@ -520,8 +520,27 @@ queries using regular APIs for required routing information. In case of this exa
 
 ## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
 > How can a component avoid receiving uninteresting messages?
+
+Use cart properties to keep filtering metadata.
+
 ## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
 > How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
+
+Rethink how the conveyor can be used. Imagine conveyor holding other conveyors, where correlation ID is actually a destination conveyor name.
+Each channel can be individually parametrized and process input messages, until it closed. As a value, in this case you have to pass
+data wrapped into a Cart contained. This is probably the only case when I would recommend to do it.
+```java
+Cart<Integer,String,AccountOperation> cart = new ShoppingCart<>(100,"Update Address",AccountOperation.UPDATE);
+
+router
+    .part()
+    .id("ACCOUNT_OPERATIONS")
+    .label(DATA)
+    .value(cart)
+    .place();
+
+```
+
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
 > How do we route a message to a list of dynamically specified recipients?
 
