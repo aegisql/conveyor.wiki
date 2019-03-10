@@ -246,8 +246,8 @@ For example, you can create a conveyor only gathering basic traffic statistics a
 
 It is possible to change result/scrap consumers dynamically, adding more forwarding as it needed.
 
-It is even possible to define individual result consumer for some builds, which can be vary useful for test message tracing
-and will not disturb other messaged.
+It is even possible to define individual result consumer for some builds, which can be very useful for test message tracing
+and will not disturb other consumers.
 
 ## [Datatype Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html)
 > How can the application send a data item such that the receiver will know how to process it?
