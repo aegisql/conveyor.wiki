@@ -520,8 +520,16 @@ You can then use the PBalancedParallelConveyor to route the massage based on the
 > How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
 > How do we route a message to a list of dynamically specified recipients?
+
+Pass recipient list in the cart properties. They will be preserved until your build is ready, and passed to
+ResultConsumer. Or to scrapConsumer, if build failed and you have to notify recipients about failure.
+
 ## [Splitter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html)
 > How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
+
+Conveyor is a perfect aggregator for split messages. Just label each part, so that builder will later know how to assemble 
+tem in one product. 
+
 ## [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
 > How do we combine the results of individual, but related messages so that they can be processed as a whole?
 
