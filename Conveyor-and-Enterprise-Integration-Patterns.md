@@ -299,7 +299,8 @@ labels, keep or modify timing settings or edit properties, then forward resultin
 ## [Message Bus](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBus.html)
 > What is an architecture that enables separate applications to work together, but in a decoupled fashion such that applications can be easily added or removed without affecting the others?
 
-Conveyors work WITH message bus, but they also form a message buss inside your application.
+Conveyors work WITH message bus, but they also form a message bus network inside your application. 
+Whenever you want to pass results somewhere asynchronously and forget. 
 
 # Message Construction
 ## [Command Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html)
