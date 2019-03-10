@@ -239,8 +239,25 @@ If not, create and configure conveyor for every product type and route messages 
 > How can the sender broadcast an event to all interested receivers?
 ## [Datatype Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html)
 > How can the application send a data item such that the receiver will know how to process it?
+
+* Each conveyor knows Class of the builder it should use. It can be individual for each set of data that needs to be processed
+* Each part has a label, which binds this part to certain builder APIs
+* Smart Labels can aggregate multiple consumers dor different types of data. Usually to process different classes that
+represent same or very close entities, e.g. Date and Instant types for current timestamp. 
+
 ## [Invalid Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/InvalidMessageChannel.html)
 > How can a messaging receiver gracefully handle receiving a message that makes no sense?
+
+* Add additional filter before cart placement. Cart will be passed to the ScrapConsumer. 
+* Throw an exception from the builder's setter. Build will be canceled and all data passed to the ScrapConsumer.
+* Throw KeepRunningConveyorException from the builder's setter. Build wil NOT be canceled, but, rejected data will be passed
+to the ScrapConsumer.
+
+Example: Conveyor allows to send null values, but they can be unacceptable in your case:
+```java
+conveyor.addCartBeforePlacementValidator(cart->Objects.requireNonNull(cart.getValue(),"Empty value in "+cart));
+``` 
+
 ## [Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
 > What will the messaging system do with a message it cannot deliver?
 ## [Guaranteed Delivery](https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html)
