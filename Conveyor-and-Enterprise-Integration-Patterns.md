@@ -526,20 +526,15 @@ Use cart properties to keep filtering metadata.
 ## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
 > How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
 
-Rethink how the conveyor can be used. Imagine conveyor holding other conveyors, where correlation ID is actually a destination conveyor name.
-Each channel can be individually parametrized and process input messages, until it closed. As a value, in this case you have to pass
-data wrapped into a Cart contained. This is probably the only case when I would recommend to do it.
-```java
-Cart<Integer,String,AccountOperation> cart = new ShoppingCart<>(100,"Update Address",AccountOperation.UPDATE);
+Loaders usually obtained from instances of their conveyors, but, they can be also instantiated via pretty complex
+constructors, which require to define a "placing" lambda. In current version there is no direct support for routing, 
+but, as you can see from definition, routing is nothing but "placing" message into a right instance of the conveyor.
+This is how parallel and persistent conveyors work. They implement the Conveyor interface and then re-define placement lambdas for loaders.
 
-router
-    .part()
-    .id("ACCOUNT_OPERATIONS")
-    .label(DATA)
-    .value(cart)
-    .place();
-
-```
+It is also possible, that combination of existing conveyors, that provide routing by ID, Labels and Properties will be enough for most 
+of practical tasks.
+ 
+ 
 
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
 > How do we route a message to a list of dynamically specified recipients?
