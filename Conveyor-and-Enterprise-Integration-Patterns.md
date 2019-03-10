@@ -260,8 +260,18 @@ conveyor.addCartBeforePlacementValidator(cart->Objects.requireNonNull(cart.getVa
 
 ## [Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html)
 > What will the messaging system do with a message it cannot deliver?
+
+They will be passed to the scrap consumer. You can send messages to alternative route from there, if necessary, or just report an issue.
+Default ScrapConsumer is an Error log.
+
 ## [Guaranteed Delivery](https://www.enterpriseintegrationpatterns.com/patterns/messaging/GuaranteedMessaging.html)
 > How can the sender make sure that a message will be delivered, even if the messaging system fails?
+
+* Use persistence to make sure data will not be lost even if you have to restart your system.
+* Shift expiration time and implement retry on timeout action. Do it until succeed or exceed max number of attempts
+* Re-route output to alternative path, where results can wait until your main channel is fixed. There is a simple
+scheduler, called Delayed Conveyor, which can be useful in some circumstances.
+
 ## [Channel Adapter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html)
 > How can you connect an application to the messaging system so that it can send and receive messages?
 ## [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html)
