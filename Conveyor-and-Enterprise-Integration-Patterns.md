@@ -512,7 +512,11 @@ You can then use the PBalancedParallelConveyor to route the massage based on the
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
 > How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
 
-
+It is always better, if routing information is available as some metadata available to the client. Then he can put it in the
+message properties. Sometimes, however, this information is enclosed into body of the data. For example, you receive some XML
+or JSON document as text, and somwhere inside it there is a field called "dataType"", containing description of the type.
+In this case you can build a transforming scalar conveyor, that takes one type, and transforms it into another, that can be later
+queries using regular APIs for required routing information. In case of this example, String --> Document or JSONObject 
 
 ## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
 > How can a component avoid receiving uninteresting messages?
