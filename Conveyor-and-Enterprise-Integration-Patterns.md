@@ -234,9 +234,21 @@ If not, create and configure conveyor for every product type and route messages 
 
 # Messaging Channels
 ## [Point-to-Point Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html)
-> How can the caller be sure that exactly one receiver will receive the document or perform the call? 
+> How can the caller be sure that exactly one receiver will receive the document or perform the call?
+
+Conveyor in its basic form, processing only one kind of labels is a pint-to-point channel. Even when it does not do
+anything with data, it still can be very useful because of its flexible timing controls, data and error handling.
+For example, you can create a conveyor only gathering basic traffic statistics and include it into processing pipeline.
+   
+
 ## [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html)
 > How can the sender broadcast an event to all interested receivers?
+
+It is possible to change result/scrap consumers dynamically, adding more forwarding as it needed.
+
+It is even possible to define individual result consumer for some builds, which can be vary useful for test message tracing
+and will not disturb other messaged.
+
 ## [Datatype Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DatatypeChannel.html)
 > How can the application send a data item such that the receiver will know how to process it?
 
