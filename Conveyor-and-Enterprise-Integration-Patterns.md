@@ -1,3 +1,6 @@
+# Conveyors and Enterprise Integration Patterns
+## Cookbook
+
    * [Introduction](#introduction)
    * [Integration Styles](#integration-styles)
       * [File Transfer](#file-transfer)
@@ -75,38 +78,49 @@
 *Public Draft. Please send your comments and feedback to [aegisql@gmail.com](mailto:aegisql@gmail.com)*
 
 # Introduction
-Conveyor provides implementation to the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's far beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. It can be used in any stand-alone application, or combined with other Integration solutions. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. This article shows how conveyors can be used in application to other Enterprise Integration Patterns and styles
+Conveyor provides implementation of the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), 
+but it go's far beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. 
+It can be used in any stand-alone application on JVM platform, or combined with other Integration solutions, playing role of a "missing link".
+Aggregator in the Integration world is responsible of keeping state in a changing stream of data, and then provide some 
+"aggregated" result, when it's ready. 
+
+This article shows how to use conveyors with all Enterprise Integration Patterns and styles. It does not substitute documentation.
+Some patterns described with detailed examples. Others - just discussion of approaches that can be used.
+
 # Integration Styles
 Conveyors can be useful with all Integration Styles.
 ## [File Transfer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
 
 Although file transfer is arguably the oldest and simplest method of integration, doing it right can be a challenge.
-You should be able to control such things as manageable file size, both in absolute numbers and number of records in each file.
+You should be able to control such things as keeping manageable file size, both in absolute numbers and max number of records in each file.
 Closing file, and opening a new one when limits are reached. You may want to control content of the file by grouping data in it
 based on multiple and variable requirements. e.g. 'all data for the previous hour', or, 'data for the same transaction should be placed in one file'.
 As opposite, on the recipient's side, it may happen that different parts of the same data can be found in different files. Mostly
 it happens with the log files. So, you need a mechanism to combine those records properly. What to do if some records in the file are corrupted?
 What if data format varies from file to file, even from record to record? And many other concerns. 
 
-All of them can be address by using Conveyors. Some of the useful features.
-* Batch conveyors. Open conveyor with ID uniquely representing opened files and send data to it. Readiness of the batch, its timeout strategy
+Many of them can be address by using Conveyors. Some of the useful features.
+* Batch conveyors. Send records with ID uniquely representing opened files. Labels can be used to establish different processing
+algorithms for different types of data, or parametrize batch. Readiness of the batch, its timeout strategy
  can be explicitly defined and managed in run time.
-* Think about Conveyor Persistence. SQLite database (one of supported) produces one file per schema. So, you can easily transfer it, when the job is done, and open on the other side. 
+* Think about Conveyor Persistence. SQLite database (one of supported) produces one file per schema. 
+So, you can easily transfer it, when the job is done, and open on the recipient side. 
 Conveyor persistence is schema-less. All data will be restored for you automatically.
 * Process multiple data formats using different builders or conveyors
-* Control broken records and notify about found issues by defining ScrapConsumer
-* Send notification from the ResultConsumer when file is closed and ready to be sent to recipients.
-* Add post processing tasks, as encrypting or compressing data by forwarding task to other conveyors.
+* Control broken records and notify about found issues by defining ScrapConsumers
+* Send notification from the ResultConsumer when file is closed and ready to be sent to or downloaded by recipients.
+Metadata properties supported by conveyors will hold all destination addresses.  
+* Use conveyors to set up post processing tasks , e.g. removing files after receiving confirmation messages from recipients.
 
 ## [Shared Database](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SharedDataBaseIntegration.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
 
 * Like in case of the File Transfer pattern, Conveyor can be a great intellectual buffer between database and your data stream. 
-Processing, validating  and normalizing data, preparing batches, notifying about issues or specific data events, holding data if you need once in a while re-connect
-your database, aggregate data to minimize updates, and so on.
-* With conveyor persistence you can eliminated some of the tasks usually solved by shared database completely. Specifically,
-if the only reason you want to use database is to store temporarily incoming data for reliability, then conveyor persistence
+Processing, validating  and normalizing data, preparing batches, notifying about issues or specific data events, 
+holding data, if you need once in a while restart your database, aggregate data to minimize updates, and so on.
+* With conveyor persistence you can completely eliminated some of the tasks, that usually solved by shared databases.
+Specifically, if the only reason you want to use database is to store temporarily incoming data for reliability, then conveyor persistence
 provides you schema-less maintenance free (almost) solution out of the box.    
 
 ## [Remote Procedure Invocation](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EncapsulatedSynchronousIntegration.html)
@@ -114,10 +128,11 @@ provides you schema-less maintenance free (almost) solution out of the box.
 
 Remote procedure invocation usually associated with synchronous calls. Although conveyor allows you to synchronize with its 
 output, its not the main way to use it. However, some tasks can be performed better with the conveyor. One of the problems with 
-remote call is, that sometimes you have to pass all data in one very bulky piece, and then receive back huge result. 
-Conveyors placed as a buffer on the input and output on both sides can solve some of these problems. It can parametrize call asynchronously with manageable 
-chunks of data, repeat few times, if necessary, response can be persisted and task runner can be released from obligation of sending it back to
-the client. Result can be split in smaller pieces and re-assembled before return.
+remote call is, that sometimes you have to pass all data in one very bulky piece, and/or receive back huge result. 
+Conveyors placed as a buffer on the input and output on both sides can solve some of these problems. 
+Conveyors can parametrize call asynchronously with manageable chunks of data, repeat few times, if necessary, 
+response can be persisted and task runner can be released from obligation of sending it back to
+the client. Result can be split in smaller pieces and re-assembled on the client's side.
 
 ## [Messaging](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Messaging.html)
 > How can I integrate multiple applications so that they work together and can exchange information?
