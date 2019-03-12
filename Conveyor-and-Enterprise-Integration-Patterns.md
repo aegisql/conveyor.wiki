@@ -138,10 +138,11 @@ the client. Result can be split in smaller pieces and re-assembled on the client
 > How can I integrate multiple applications so that they work together and can exchange information?
 
 Conveyor is totally ready for messaging! Its input and output is not blocking, unless you explicitly decide to synchronize with it.
-Yes, you can do both! Special data container, called "CART" holds all users data and metadata, priority, full time management and Future of the data part. 
+Yes, you can do both! Special data container, called "CART" holds all users data and metadata, priority, 
+full time management and Future of the data part. 
 All this can be transferred to the next stages without loosing any context, both on success or failure.
 
-Most integration patterns here deal with messaging. I will provide more details in the xt sections.
+Most integration patterns here deal with messaging. You will find more details in the next sections.
 
 # Messaging Systems
 ## [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
