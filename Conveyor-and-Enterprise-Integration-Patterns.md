@@ -545,29 +545,30 @@ You can then use the PBalancedParallelConveyor to route the massage based on the
 
 # Message Routing
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
-> How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across multiple physical systems?
+> How do we handle a situation where the implementation of a single logical function (e.g., inventory check) is spread across 
+multiple physical systems?
 
-It is always better, if routing information is available as some metadata available to the client. Then he can put it in the
+If routing information is available in a form of as some metadata, then client can put it in the
 message properties. Sometimes, however, this information is enclosed into body of the data. For example, you receive some XML
-or JSON document as text, and somwhere inside it there is a field called "dataType"", containing description of the type.
+or JSON document as text, and somewhere inside it there is a field called "dataType"", containing name of the class.
 In this case you can build a transforming scalar conveyor, that takes one type, and transforms it into another, that can be later
-queries using regular APIs for required routing information. In case of this example, String --> Document or JSONObject 
+queries using regular APIs for required routing information. In case of this example, String --> Document or JSONObject --> Domain Object 
 
 ## [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html)
 > How can a component avoid receiving uninteresting messages?
 
-Use cart properties to keep filtering metadata.
+Use cart properties to keep filtering metadata. Reject carts or re-route according to available information.
 
 ## [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
 > How can you avoid the dependency of the router on all possible destinations while maintaining its efficiency?
 
-Loaders usually obtained from instances of their conveyors, but, they can be also instantiated via pretty complex
-constructors, which require to define a "placing" lambda. In current version there is no direct support for routing, 
-but, as you can see from definition, routing is nothing but "placing" message into a right instance of the conveyor.
+Loaders usually obtained from instances of their conveyors, but, they can be also instantiated explicitly with pretty complex
+constructors, requiring to define "placing" lambdas. In current version there is no direct support for routing, 
+but, as you can see from definition, routing is nothing but "placing" data into a right instance of conveyor.
 This is how parallel and persistent conveyors work. They implement the Conveyor interface and then re-define placement lambdas for loaders.
 
-It is also possible, that combination of existing conveyors, that provide routing by ID, Labels and Properties will be enough for most 
-of practical tasks. 
+It is very likely, that combination of existing conveyors, that provide routing by ID, Labels and Properties will be enough for most 
+of your practical tasks. 
 
 ## [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html)
 > How do we route a message to a list of dynamically specified recipients?
@@ -579,18 +580,18 @@ ResultConsumer. Or to scrapConsumer, if build failed and you have to notify reci
 > How can we process a message if it contains multiple elements, each of which may have to be processed in a different way?
 
 Conveyor is a perfect aggregator for split messages. Just label each part, so that builder will later know how to assemble 
-tem in one product. 
+them in one product. 
 
 ## [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html)
 > How do we combine the results of individual, but related messages so that they can be processed as a whole?
 
-Conveyor fully implements the Aggregator pattern. To aggregate parts in a whole Product you need
+Conveyor fully implements the Aggregator pattern. To aggregate parts in a whole Product you need:
 * Correlation ID to identify which part belongs to which product
 * Labels to mark and name parts
 * Builder for the Product, implementing Supplier<? extends Product> or Product get(); method
-* Time span of parts and entire build
-* Readiness algorithm
-* Timeout action
+* Time span of parts and entire build, when you need it
+* Readiness algorithm. Some popular readiness algorithms provided.
+* Timeout action, if applicable
 * Destination for results (Result Consumer)
 * Destination for broken parts or builds (Scrap Consumer)
 
@@ -600,11 +601,8 @@ Conveyor fully implements the Aggregator pattern. To aggregate parts in a whole 
 Use Numeric labels to pass sequence order and LabeledValueConsumer to place the data into a right order;
 ```java
 class ListBuilder implements Supplier<Collection<String>>, Testing {
-    Map<Integer,String> data;
+    Map<Integer,String> data = new TreeMap<>();
     boolean ready = false;
-    public ListBuilder() {
-        data = new TreeMap<>();
-    }
     @Override
     public Collection<String> get() {
         return data.values();
@@ -644,7 +642,6 @@ Use LBalancedParellelConveyor.
 
 Label-balanced conveyor will route messages according their labels, and then aggregate them all in one common result.
 
-
 ## [Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
 > How do you maintain the overall message flow when a message needs to be sent to multiple recipients, each of which may send a reply?
 
@@ -658,14 +655,14 @@ Scatter-Gather is easy to implement with the conveyor.
 > How do we route a message consecutively through a series of processing steps when the sequence of steps is not known at design-time and may vary for each message?
 
 Keep routing slip with the cart properties, preserve it at every step. 
-You can even enrich it with additional details and steps, if necessary. 
+You can even enrich it with additional details at the end of every step, if necessary. 
 
 ## [Process Manager](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ProcessManager.html)
 > How do we route a message through multiple processing steps when the required steps may not be known at design-time and may not be sequential?
 
-Implement Process Manager as a conveyor Builder, forwarding new messages to other conveyors. Its readiness algorithm
-should take into account all completed, uncompleted and pending steps. Builder can keep all intermediate data, settings, defaults
-and timeout algorithm. 
+Implement Process Manager as a conveyor Builder; build and forward new messages to child conveyors. Its readiness algorithm
+should take into account all completed, uncompleted and pending steps. Managing Builder can keep all intermediate data, settings, defaults
+and timeout algorithm.
 
 ## [Message Broker](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageBroker.html)
 > How can you decouple the destination of a message from the sender and maintain central control over the flow of messages?
