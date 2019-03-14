@@ -476,26 +476,33 @@ conveyor.part()
     .place();
 ``` 
 
+If order is not important you can use any label. Readiness algorithm will depend on who possesses information about number 
+of parts. If number of parts known in the beginning of aggregation, you cam initialize builder with this information. If 
+exact number of parts is unknown in the beginning, but you know when the last chunk of data is sent, you can notify builder
+with a special message indicating end of the sequence.
+
 ## [Message Expiration](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageExpiration.html)
-> How can a sender indicate when a message should be considered stale and thus shouldn’t be processed?
+> How can a sender indicate when a message should be considered stale and thus shouldn't be processed?
 
 Conveyor has extremely flexible and detailed life span controls. You can control:
-* Absolute Expiration time
+* No expiration time
+* Absolute Expiration time 
 * TTL, counted from the beginning of the event. (see next)
 * Max age for the cart
 
 Time can be controlled from:
-* Conveyor engine, ad default TTL for all builds
+* Conveyor engine, as default TTL for all builds
 * From the message source. First message creating the build also sets its expiration time
 * From the builder, which in this case must implement the Expireable interface
 
 Start time can be:
+* captured at the moment the cart is created
 * captured at the moment the build is created
-* Inherited from the previous stages, or even provided by client explicitly, so expiration time can be
-calculated with greater precision.
+* Inherited from the previous stages
+* Provided by client explicitly, so expiration time can be calculated with greater precision.
 
 When timeout happens, conveyor can try to execute some special piece of code, and, immediately after that,
-evaluate readiness of the object. It allows to increase yielld of good results for products with optional 
+evaluate readiness of the object. It allows to increase yield of good results for products with optional 
 parts.
 
 Expiration time can be re-scheduled using special command or configuration of the builder. E.g. when you
@@ -505,10 +512,11 @@ want to prolong session life time for active users, and evict sessions on timeou
 ## [Format Indicator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/FormatIndicator.html)
 > How can a message’s data format be designed to allow for possible future changes?
 
-How you can tell the conveyor that data have certain format? It depends on depth of difference between data.
+How you can tell the conveyor that data have certain format? It depends on depth of difference between data
+and your preferences.
 * Use different Labels/Setters for the same ProductSupplier (Builder)  
 * Use different builder implementations (probably, keeping the same set of labels)
-* Use property metadata to keep format indicator
+* Use property metadata to keep format indicator. It will allow you to convert or route the result according to it format.
 * Combine it all in a way you like more
 
 If your data represented by very different classes, then you probably just have to process them differently.
@@ -534,7 +542,6 @@ conveyor
     .place();
 ```
 You can then use the PBalancedParallelConveyor to route the massage based on their CONTENT-TYPE properties.
-
 
 # Message Routing
 ## [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
