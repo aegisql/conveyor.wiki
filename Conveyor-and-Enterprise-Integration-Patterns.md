@@ -673,11 +673,13 @@ message metadata, e.g. return addresses, expiration time and priorities.
 
 # Message Transformation
 ## [Envelope Wrapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EnvelopeWrapper.html)
-> How can existing systems participate in a messaging exchange that places specific requirements on the message format, such as message header fields or encryption?
+> How can existing systems participate in a messaging exchange that places specific requirements on the message format,
+ such as message header fields or encryption?
 
 Conveyors accept data wrapped ino a special container called Cart. This container, obviously, can hold users data, but, 
-it also usually contains correlation ID of the build, label, expected time span for the piece of data, creation time, properties, and
-priority. Carts also used to deliver special types of data. Such as, commands, builder suppliers and futures.
+it also usually contains correlation ID of the build, label, expected time span for the build or specific piece of data,
+creation time, properties, and priority. Carts can also be used to deliver special types of data. 
+Such as, conveyor commands, builder suppliers and futures.
 
 In most cases you do not have to work with Carts directly. Conveyors provide convenient factories called Loaders.
 Loaders immutable and support chaneable DLS for loading data. Example:
@@ -692,6 +694,16 @@ conveyor
     .priority(1)
     .place();
 ```
+Identical code with cart will look like:
+```java
+Map<String,Object> properties = new HashMap<>();
+properties.put("version",1);
+Cart<Integer,?,String> cart = new ShoppingCart(1000,"value",LABEL,currentTime,expirationTime,properties,LoadType.PART,1);
+conveypr.place(cart);
+```
+I show how to use it, in case you need to implement your own conveyor accessing its low level features. As you can see,
+Loaders are much easier to use.
+
 
 Carts are serializable, but, if you want to serialize them, make sure that IDs, labels, parts and properties you use
 are serializable too.
@@ -699,9 +711,16 @@ are serializable too.
 ## [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
 > How do we communicate with another system if the message originator does not have all the required data items available?
 
-Conveyor is a perfect tool to build the Content Enricher. From the builder code you can trigger multiple enrichment requests.
+Conveyor is a perfect tool to build the Content Enricher. From the builder code you can trigger multiple asynchronous enrichment requests.
 Container will hold data for you until they all collected, will provide reasonable defaults if some of them not available,
 or will report about found issues. After all, it will gracefully clean up after itself.
+
+One of the convenient ways to provide defaults is to use static parts. Static parts use the same labels as regular parts, 
+but, they don't hace correlation IDs. Instead, they applied to all newly created builds.
+```java
+conveyor.staticPart().label("MAX_VALUE").value(100).place();
+```
+You can change or delete static part at any time. 
 
 ## [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html)
 > How do you simplify dealing with a large message, when you are interested only in a few data items?
@@ -712,7 +731,7 @@ in Persistence, it will keep full message.
 ## [Claim Check](https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html)
 > How can we reduce the data volume of message sent across the system without sacrificing information content?
 
-Restore the build from persistence created at the Content Filter stage, but, with different type or configuration
+Restore the build from persistence created at the previous Content Filter stage, but, with different type or configuration
 of the Builder class. Such that instead of clipping information, it will be fully aggregated.
 
 ## [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html)
@@ -726,7 +745,7 @@ conveyor.part().id(2).label("DATE_UNIX_DATE").value("Wed Feb 27 22:36:53 EST 201
 if you use Smart Labels and different data formats represented by different classes, you can group semantically close 
 parts under the same label using its "intercept" method
 ```java
-SmartLabel<Builder> DATE = SmartLabel.of(Builder::setDateIsoString);
+SmartLabel<Builder> DATE = SmartLabel.of("DATE",Builder::setDateIsoString);
 DATE = DATE.intercept(Date.class,Builder::setDate)
 ...
 conveyor.part().id(1).label(DATE).value("2008-09-15T15:53:00").set();
@@ -735,7 +754,9 @@ conveyor.part().id(2).label(DATE).value(new Date()).set();
 ```
 2) If option one becomes too messy because of number of methods you have to override and labels to support,
 create different implementation for the entire builder. Put common data consumers in abstract implementation,
-and all differences in separate classes. In this case, semantically equivalent messages can stay under the same label.  
+and all differences in descendant classes. In this case, semantically equivalent messages can stay under the same label.
+If you use more than one Builders with the same conveyor, default BuilderSupplier cannot be used. You have to provide
+builder for each build explicitly. 
 
 ```java
 conveyor.build().id(3).supplier(BuilderVersion1::new).create();
@@ -779,7 +800,7 @@ orders.id(1),label(CANCEL_ORDER).place();
 ## [Messaging Mapper](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingMapper.html)
 > How do you move data between domain objects and the messaging infrastructure while keeping the two independent of each other?
 
-Conveyors explicitly separate Product class from its builder. All messages always delivered to the builder, and builder
+Conveyors explicitly separate Product class from its Builder. All messages always delivered to the Builder, and Builder
 knows at which moment and how to build the product. This explicit separation allows to build extremely flexible systems.
 You can always have more than one builder for the same domain Object, and chose the one you need based on available
 metadata. 
@@ -788,20 +809,21 @@ metadata.
 > How can a client control its transactions with the messaging system?
 
 By implementing transactional builder, supporting START/COMPLETE/ROLLBACK messages. Builder should be able to keep
-two sets of data. One current, and one duplicate, which is created on the START command. When COMPLETE message received,
-new dataset becomes current. On ROLLBACK all changes should be just deleted. 
-Parts should be alwats places in the new dataset, while get() methods must take data only from the current dataset. 
+two sets of data. One current, and one work, which is copied from current set on START command. When COMPLETE message received,
+work dataset becomes current. On ROLLBACK whole work set should be just deleted.
+Parts should be always places in the work dataset, while get() methods must take data only from the current dataset. 
 Use Persistence if your messaging system does not support it.
 
 ## [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html)
 > How can an application consume a message when the application is ready?
 
-Conveyor is a polling consumer. It is constantly waiting for new messages in its input queue. 
+Conveyor is a polling consumer. It is constantly waiting for new messages in its input queue. It can be temporarily 
+suspended, if you need it, and then resume the data flow. 
 
 ## [Event-Driven Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventDrivenConsumer.html)
 > How can an application automatically consume messages as they become available?
 
-Conveyors are asynchronous receivers. They take a message and put it into input queue, then notify processing inner
+Conveyors are asynchronous receivers. They take a message and put it into input queue, then notify inner processing
 thread that message is available. Synchronization payoff is low, and overall throughput of conveyors is very high.
 If input data flow is getting out of control, you can add occasional synchronization to check status of the input queue
 or limits on its size.
@@ -809,16 +831,15 @@ or limits on its size.
 ## [Competing Consumers](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html)
 > How can a messaging client process multiple messages concurrently?
 
-Use Parallel Conveyors. They can balance traffic by correlation ID, labels or Cart properties. 
+Use Parallel Conveyors. They can balance traffic by correlation ID, Labels or Cart properties. 
 
 ## [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
 > How can multiple consumers on a single channel coordinate their message processing?
 
-Use Parallel Conveyors. They can balance traffic by correlation ID, labels or Cart properties.
+Use Parallel Conveyors. They can balance traffic by correlation ID, Labels or Cart properties.
 
 If you need to build a dispatcher at the conveyor output, use ResultConsumer Functional interface filtering
 to process output matching some criteria separately.
-
 
 ## [Selective Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageSelector.html)
 > How can a message consumer select which messages it wishes to receive?
@@ -831,7 +852,7 @@ or filtering
 ```java
 consumer.filterStatus(status->Status.TIMED_OUT==status);
 ```
-and others, allow to build selective consumers from simple methods.
+and others, allow to build selective consumers from more simple Consumers.
 
 ## [Durable Subscriber](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DurableSubscription.html)
 > How can a subscriber avoid missing messages while it’s not listening for them?
@@ -852,6 +873,8 @@ The only question you have ask yourself, how should you treat duplicated parts? 
 * accept only first, ignore others
 * accept first and reject others. KeepRunningConveyorException thrown from the setter of the builder
 will pass rejected cart to the Scrap Consumer, but, the build itself will keep running. 
+* accept first and reject others. Exception thrown from the setter of the builder will terminate the build.
+Obviously, something went wrong. 
 
 2) Summator with no side effects.
 
@@ -958,24 +981,28 @@ ResultReference [250.0]
 3) Builds with side effects.
 
 In some cases you need to do something with the results, that required access to some external resource.
-It can be a database, service on the internet, even writing into a file. And you don't want to do it twice.
+It can be a database, service on the internet, even writing into a file, which is usually considered as a reliable operation.
+And you don't want to do it twice.
 In general, this problem cannot be solved, because, there would always be a tiny gap between the moment 
 you addressed your external resource, successfully or not, does not matter, and the moment you applied
-acknowledge to ensure completeness of transaction.
+acknowledge to ensure completeness of transaction. Your system can crash right in the middle.
 
-What you can do, you can build a system that will be able to discover situations with potentialy unfinished transactions
+What you can do, you can build a system that will be able to discover situations with potentially unfinished transactions
 and allow you to implement some kind of reconciliation algorithm or protocol. For that, you have to create
 a builder with slightly higher involvement in the message processing, than just simple aggregating parts and 
 building a result. 
-* Reserve special messages to mark beginning and end of transactional events.
+* Reserve special messages to mark beginning and end of unsafe events.
 * Keep order of events inside the builder.
-* Take a part loader from persistent conveyor, along with the correlation ID and send them to the build as regular parts.
-Builder, of course, must be able to hold this additional information.
+* Take a part loader from persistent conveyor and send it to the build as a regular part.
+Builder, of course, must be able to hold this additional information. Since Loader for the same conveyor never changes, you 
+can use Static Part to keep it for all builds.
+* Builder should know its correlation ID. It should be sent to builder as any other part, but, before the "unsafe" part.
+Good idea is to send ID as a first message, which will alo initialize the build.
 * Before starting sensitive operation, send "STARTED" message to itself with higher priority than regular events.
-* After finishing operation, send "COMPLETED" message to itself with priority higher than "STARTED" message.
-* Tell persistent conveyor to restore builds with high priority messages first. Thus, all "COMPLETED" messages
+* After finishing operation, send "COMPLETED" message to itself with priority even higher than "STARTED" message.
+* Configure persistent conveyor to restore builds with high priority messages first. Thus, all "COMPLETED" messages
 will be processed before other events, and builds will know, they do't have to do anything else. It is possible, that one message per
-conveyor will receive "STARTED" message first. It will means that crash happened somewhere between your action and 
+conveyor will receive "STARTED" message first. It means that crash happened somewhere between your action and 
 persisting the "COMPLETED" message. This is a potential issue. What you should do in this case depends completely on the task.
 It can be something simple, like checking if target file or record in database exists, or ot may require making a phone call
 to your client and ask him to check if some events happened or not. In any case, this is something you can deal with and control.
@@ -984,7 +1011,7 @@ Persistence<Integer> p = JdbcPersistenceBuilder
     .presetInitializer("derby", Integer.class)
     .autoInit(true)
     .setArchived()
-    .restoreOrder(RestoreOrder.BY_PRIORITY_AND_ID) //put higher priority first
+    .restoreOrder(RestoreOrder.BY_PRIORITY_AND_ID) //put higher priority parts first
     .build();
 ```
 
@@ -992,7 +1019,7 @@ Persistence<Integer> p = JdbcPersistenceBuilder
 > How can an application design a service to be invoked both via various messaging technologies and via non-messaging techniques?
 
 Essential part of the Conveyor technology is - implement one ore more Builders for the Product. This means, you can use and test builders
-absolutely independently from any messaging, including conveyors themselves. 
+absolutely independently from any messaging, including conveyors themselves. Conveyor labels is nothing but named builder API!
 
 And vice versa, if you already implemented some kind of builders for your products, then you almost ready to start using conveyors!
 There is only one requirement for the Builders. They must implement Supplier<? extends Product> interface.
@@ -1006,7 +1033,7 @@ Builder - is a very potent creational design pattern. It has very few limitation
 Conveyors easy to control. They accessible by their names from any part your code. 
 Basic management commands available via JMX. Builds can be parametrized by using static parts for new builds, 
 and placement predicates for active builds. You can interrupt or cancel existing builds, dynamically change
-default result and scrap consumers, timeout settings, and many other things.  
+default result and scrap consumers, timeout settings, and many other things.
 
 ## [Detour](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Detour.html)
 > How can you route a message through intermediate steps to perform validation, testing or debugging functions?
@@ -1037,12 +1064,12 @@ You can use Conveyor Persistence to keep message history permanently. Explicit c
 flexible archiving strategies will help to keep size of conveyor database manageable.
 
 ## [Message Store](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageStore.html)
+> How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
 
 If you need to store a duplicate of a message you can use second conveyor - persistent or not. 
 Storage conveyor has the same ID and Labels as the main one, but, its builder, readiness algorithm
 and timeout settings serve different purpose. 
 
-> How can we report against message information without disturbing the loosely coupled and transient nature of a messaging system?
 ## [Smart Proxy](https://www.enterpriseintegrationpatterns.com/patterns/messaging/SmartProxy.html)
 > How can you track messages on a service that publishes reply messages to the Return Address specified by the requestor?
 
@@ -1056,6 +1083,7 @@ conveyor.part().id(1).label("test").value(100).addProperty("return_to","conveyor
 
 Conveyor has multiple tools to control its health status
 * Detailed logging at TRACE or DEBUG level
+* In case of failure, precise failure status is available.
 * JMX provides basic statistics about successful and failed builds.
 * You can add yor own filters in front of the input queue.
 ```java
@@ -1086,10 +1114,10 @@ conveyor.part()
    .addProperty("test_message",true).place();
 
 ``` 
-* Finally, right before build is completely evicted from the conveyor, you can be notified about the Acknowledge event
+* Finally, right before build is completely evicted from the conveyor, you can specify the Acknowledge event
 ```java
 conveyor.addBeforeKeyEvictionAction(acknowledgeStatus->{
-    //
+    //do something on acknowledge
 })
 ```
 Note that Result and Scrap consumers, before-placement filters and Acknowledge events have access to properties metadata 
