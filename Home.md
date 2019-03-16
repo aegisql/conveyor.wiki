@@ -178,12 +178,12 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **Build steps labeling** | Create list of steps in which you can build the product. If your list has limited number of named steps, you most likely can create constant labels from it. If not, conveyor has solutions for fluent labels too. |
 | **Building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
 | **Mandatory, optional and default parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
-| **Define readiness algorithm** | Simple Predicate that returns true only when Builder is ready to build the Product. |
+| **Define readiness algorithm** | A Predicate that returns true only when Builder is ready to build the Product. Some frequent readiness cases provided by the framework|
 | **What is the time span of the build?** | This framework provides reach timing configuration. Even if you think you do not need it, defining some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
 | **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. Conveyor will provide you mechanisms to handle errors. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
-| **What do I do with the result?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
-| **How do I scale the performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
+| **What do I do with results?** | Do you need synchronous or asynchronous access to the result? Use CompletableFuture&lt;Product&gt; for synchronous and ResultConsumer for asynchronous result access. |
+| **How do I scale performance?** | Use ParallelConveyor. Should it be balanced by key, or by label, or combination of both? Really, the LAST thing to worry about. Make it work first, then you will know how to scale. |
 | **Persistence** | Ligt weight [PersistentConveyor](#persistence) package simplifies creation of resilient applications  |
 | **Configuration** | Comprehensive [Conveyor configuration](https://github.com/aegisql/conveyor/wiki/1.---Configuration-Files) can be taken from property or YAML files. |
 
