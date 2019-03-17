@@ -71,6 +71,8 @@
 
 _NOTE:_
 
+_This documentation might not reflect all current changes and features._
+
 _Current version is 1.4.x-SNAPSHOT_
 
 ## About Conveyor
