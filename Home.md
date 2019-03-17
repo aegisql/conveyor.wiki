@@ -82,6 +82,7 @@ How do you know you need the Conveyor?
 * You need to aggregate, group, and/or transform data from independent sources with unpredictable order
 * You need detailed time management for all building parts and the final result
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
+* You want to be reactive and have all above mentioned features in a non blocking manner.
 
 Lets review few examples where conveyors can be useful:
 
