@@ -97,15 +97,15 @@ You have to group log records by certain event and order them by time. Multiple 
 
 Task with very strict timeout requirements. Usually, user expects answer in below one second interval.
 You send parallel search requests to multiple data sources, and aggregate responses in one.
-If some of the sources take too much time, you send response on timeout with results you collected from faster supplies.
+If some of the sources take too much time to finish, you send response on timeout with all results you have collected from faster supplies.
 
 **Report building**
 
-Similar to searching in multiple sources, but, instead of strict timing out it requires persistence in obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping data from other sources. If it has to give up, clear error path should be defined.
+Similar to searching in multiple sources, but, instead of strict timing out it requires persistence on obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping data from other sources. If it has to give up then clear error path should be defined.
 
 **Exactly one event**
 
-Sometimes, processing the same event twice is unacceptable. Payments with credit cards or implementing any accumulators of data require that every request must be processed exactly one time.
+Sometimes, processing the same event twice is unacceptable. Payments with credit cards or implementing any accumulators of data and statistics require that every request must be processed exactly one time.
 
 ## Requirements
 Conveyor requires Java 8 or higher.
