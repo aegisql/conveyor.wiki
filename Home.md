@@ -99,7 +99,7 @@ There is a reason why log aggregators are so popular. With the conveyor you prob
 
 Task with very strict timeout requirements. Usually, user expects an answer in below one second interval.
 You send parallel search requests to multiple data sources, and combine responses in one.
-If some of the sources take too much time to finish, you send response on timeout with all results you have collected from faster supplies.
+If some of the sources take too much time, you send response on timeout with all results you have collected from faster supplies.
 
 **Report building**
 
