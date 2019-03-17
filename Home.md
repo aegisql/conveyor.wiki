@@ -113,8 +113,8 @@ Sometimes processing the same event twice is unacceptable. Payments with credit 
 Conveyor requires Java 8 or higher.
 
 ## Aggregators
-Conveyor provides implementation of the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. You can find more details in this [Article](https://github.com/aegisql/conveyor/wiki/Conveyor-and-Enterprise-Integration-Patterns)
-Conveyors can be used in stand-alone applications, or part of distributed Integration systems. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. The the best way to keep state in OOP and to produce results from it is to use Creational Design Patterns, specifically...
+Conveyor provides implementation of the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. You can find more details in this [Article](https://github.com/aegisql/conveyor/wiki/Conveyor-and-Enterprise-Integration-Patterns).
+Conveyors can be used in stand-alone applications, or in distributed Integration systems. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. The the best way to keep state in OOP and to produce results from it is to use Creational Design Patterns, specifically...
 
 ## Builders
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
