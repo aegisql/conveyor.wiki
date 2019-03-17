@@ -91,7 +91,7 @@ Auction service aggregates bids from many participants and has time span defined
 
 **Log aggregator**
 
-You have to group log records by certain event. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
+You have to group log records by certain event and order them by time. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
 
 **Searching in multiple sources**
 
