@@ -11,6 +11,8 @@
 ## Table Of Contents
 
 * [About Conveyor](#about-conveyor)
+* [Quick Example](#quick-example)
+* [Requirements](#requirements)
 * [Aggregators](#aggregators)
 * [Builders](#builders)
 * [Reactive Builder](#reactive-builder)
@@ -71,18 +73,28 @@ _NOTE:_
 
 _Current version is 1.4.x-SNAPSHOT_
 
-_Previous versions_
-
-[1.2.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.2.x).
-
-[1.1.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.1.x).
-
-[1.0.x](https://github.com/aegisql/conveyor/wiki/Reactive-Builder-Framework-1.0.x).
-
 ## About Conveyor
 Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier and straightforward task.
 It is compact and has minimal dependencies.
 
+## Quick Example
+How do you know you need the Conveyor?
+* You need to aggregate, group, and/or transform data from independent sources with unpredictable order
+* You need detailed time management for all building parts and the final result
+* You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
+
+Lets consider a quick example: **Simple Internet Auction** 
+All starts when seller puts up to auction some item. Seller sets initial bid and decides how long the auction will last. Additionally, seller can set up the highest price. Bidder who agree to pay this price wins immediately and auction completes. Also, seller has right to cancel the auction at any moment.
+
+Bidders see the item and start send their offers. They don't see each other, but they can see the current highest bid. When somebody over-bids the winner, the former winner should be notified once, so he or she has a chance to raise.
+
+When time comes to the end of auction negotiation can become really hot! It is not fair, if somebody set his bid at the last second. So, if it really happened, auction expiration time should be shifted for a few minutes, so that other can decide if they want to raise.
+
+At every moment bidders and seller should see the highest bid in nearly real time. 
+
+When auction is complete.
+
+## Requirements
 Conveyor requires Java 8 or higher.
 
 ## Aggregators
@@ -109,7 +121,7 @@ Some reasons why developers can decide to use builders:
 * Object [prototyping](https://en.wikipedia.org/wiki/Prototype_pattern)
 * Flexible and configurable defaults
 * Product [Polymorphism](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
-* Lazy instantiation. You create the Product only when you need it from parts that available earlier.
+* Lazy instantiation. You create the Product only when you need it from earlier available parts.
 
 ## Reactive Builder
 [Reactive Programming](https://en.wikipedia.org/wiki/Reactive_programming) is a programming paradigm around data flows. Some features of reactive systems were summarized by authors of the [Reactive Manifesto](https://www.reactivemanifesto.org). Properly designed reactive system is:
