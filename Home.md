@@ -89,7 +89,7 @@ Lets review few examples where conveyors can be useful:
 
 Auction service aggregates bids from many participants and has time span defined by auction rules. Its expiration and completion rules can be very tricky. Every event in the auction triggers lots of sub-events. They all though should respect timespan of the auction.
 
-**Log agregator**
+**Log aggregator**
 
 You have to group log records by certain event. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
 
