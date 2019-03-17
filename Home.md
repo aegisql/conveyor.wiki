@@ -11,7 +11,7 @@
 ## Table Of Contents
 
 * [About Conveyor](#about-conveyor)
-* [Quick Example](#quick-example)
+* [Some Examples](#some-examples)
 * [Requirements](#requirements)
 * [Aggregators](#aggregators)
 * [Builders](#builders)
@@ -77,22 +77,33 @@ _Current version is 1.4.x-SNAPSHOT_
 Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier and straightforward task.
 It is compact and has minimal dependencies.
 
-## Quick Example
+## Some Examples
 How do you know you need the Conveyor?
 * You need to aggregate, group, and/or transform data from independent sources with unpredictable order
 * You need detailed time management for all building parts and the final result
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
 
-Lets consider a quick example: **Simple Internet Auction** 
-All starts when seller puts up to auction some item. Seller sets initial bid and decides how long the auction will last. Additionally, seller can set up the highest price. Bidder who agree to pay this price wins immediately and auction completes. Also, seller has right to cancel the auction at any moment.
+Lets review few examples where conveyors can be useful:
 
-Bidders see the item and start send their offers. They don't see each other, but they can see the current highest bid. When somebody over-bids the winner, the former winner should be notified once, so he or she has a chance to raise.
+**Internet Auction** 
 
-When time comes to the end of auction negotiation can become really hot! It is not fair, if somebody set his bid at the last second. So, if it really happened, auction expiration time should be shifted for a few minutes, so that other can decide if they want to raise.
+Auction service aggregates bids from many participants and has time span defined by auction rules. Its expiration and completion rules can be very tricky. Every event in the auction triggers lots of sub-events. They all though should respect timespan of the auction.
 
-At every moment bidders and seller should see the highest bid in nearly real time. 
+**Log agregator**
 
-When auction is complete.
+You have to group log records by certain event. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
+
+**Searching in multiple sources**
+
+Task with very strict timeout requirements. Usually, user expects answer in below one second interval.
+You send parallel search requests to multiple data sources, and aggregate responses in one.
+If some of the sources take too much time, you send response on timeout with results you collected from faster supplies.
+
+**Report building**
+Similar to searching in multiple sources, but, instead of strict timing out it requires persistence in obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping data from other sources. If it has to give up, clear error path should be defined.
+
+**Exactly one event**
+Sometimes, processing the same event twice is unacceptable. Payments with credit cards or implementing any accumulators of data require that every request must be processed exactly one time.
 
 ## Requirements
 Conveyor requires Java 8 or higher.
