@@ -87,7 +87,7 @@ Lets review few examples where conveyors can be useful:
 
 **Internet Auction** 
 
-Auction service aggregates bids from many participants and has time span defined by auction rules. Its expiration and completion rules can be very tricky. Every event in the auction triggers lots of sub-events. They all though should respect timespan of the auction.
+Auction service aggregates bids from many participants and has time span defined by auction rules. Its expiration and completion rules can be very tricky. Every bidding event in the auction triggers lots of sub-events, such as sending notification for participant who has just lost his bid. They all though should respect timespan of the auction.
 
 **Log aggregator**
 
@@ -97,17 +97,17 @@ There is a reason why log aggregators are so popular. With the conveyor you prob
 
 **Searching in multiple sources**
 
-Task with very strict timeout requirements. Usually, user expects answer in below one second interval.
+Task with very strict timeout requirements. Usually, user expects an answer in below one second interval.
 You send parallel search requests to multiple data sources, and combine responses in one.
 If some of the sources take too much time to finish, you send response on timeout with all results you have collected from faster supplies.
 
 **Report building**
 
-Similar to searching in multiple sources, but, instead of strict timing out it requires persistence on obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping data from other sources. If it has to give up then clear error path should be defined.
+Similar to searching in multiple sources, but, instead of strict timing out it requires persistence on obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping valid data from other sources. If it has to give up then clear error path should be defined.
 
 **Exactly one event**
 
-Sometimes, processing the same event twice is unacceptable. Payments with credit cards or implementing any accumulators of data and statistics require that every request must be processed exactly one time.
+Sometimes processing the same event twice is unacceptable. Payments with credit cards or implementin accumulators of data and statistics require that every request must be processed exactly one time.
 
 ## Requirements
 Conveyor requires Java 8 or higher.
