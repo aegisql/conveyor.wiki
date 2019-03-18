@@ -85,31 +85,35 @@ It is compact and has minimal dependencies.
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
 * You want to be reactive and have all above mentioned features in a non blocking manner.
 
-Lets review few examples where conveyors can be useful:
+Lets consider few examples of real applications where conveyors can be useful:
 
 **Internet Auction** 
 
-Auction service aggregates bids from many participants and has time span defined by auction rules. Its expiration and completion rules can be very tricky. Every bidding event in the auction triggers lots of sub-events, such as sending notification for participant who has just lost his bid. They all though should respect timespan of the auction.
+Auction service collects bids from many participants. Auction time span id defined by auction policy. Its expiration and completion rules can be very tricky and can change dynamically. Every bidding event in the auction triggers lots of sub-events, such as sending notification for participant who has just lost his bid. They all though should respect timespan of the auction.
 
 **Log aggregator**
 
-You have to group log records by certain event and order them by time. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. Some can have different formats. It may happen when you have to aggregate logs from third party applications. 
+You have to group log records by certain event, order them by time and then transform records to a form suitable for analysis. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. Some can have different formats. It may happen when you have to aggregate logs from third party or legacy applications. 
 
 There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
 
 **Searching in multiple sources**
 
 Task with very strict timeout requirements. Usually, user expects an answer in below one second interval.
-You send parallel search requests to multiple data sources, and combine responses in one.
-If some of the sources take too much time, you send response on timeout with all results you have collected from faster supplies.
+You send parallel asynchronous search requests to multiple data sources, and combine responses in one.
+If some of the sources take too much time or failed to answer, you send response on timeout with all results you have collected from faster supplies.
 
 **Report building**
 
-Similar to searching in multiple sources, but, instead of strict timing out it requires persistence on obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule request, while keeping valid data from other sources. If it has to give up then clear error path should be defined.
+Similar to searching in multiple sources, but, instead of strict timing out it requires persistence on obtaining results form all sources included in the report. If some source became unavailable for a short time, you system should be able to reschedule the request, while keeping valid data from other sources. If it has to give up then clear error path should be defined.
 
 **Exactly one event**
 
 Sometimes processing the same event twice is unacceptable. Payments with credit cards or implementing accumulators for data and statistics require that every request must be processed exactly one time.
+
+**Smart cache**
+
+Smart cache provides rapid access to a very complex data structure, which parts has to be periodically updated  from multiple independent sources; changes become visible to clients only when they complete, consistent and validated.
 
 ## Requirements
 Conveyor requires Java 8 or higher.
