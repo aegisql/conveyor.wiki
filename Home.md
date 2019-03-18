@@ -109,7 +109,7 @@ Similar to searching in multiple sources, but, instead of strict timing out it r
 
 **Exactly one event**
 
-Sometimes processing the same event twice is unacceptable. Payments with credit cards or implementing accumulators for data and statistics require that every request must be processed exactly one time.
+Sometimes processing the same event twice is unacceptable. Payments with credit cards or accumulators for data and statistics require that every request must be processed exactly one time.
 
 **Smart cache**
 
