@@ -89,7 +89,7 @@ Lets consider few examples of real applications where conveyors can be useful:
 
 **Internet Auction** 
 
-Auction service collects bids from many participants. Auction time span id defined by auction policy. Its expiration and completion rules can be very tricky and can change dynamically. Every bidding event in the auction triggers lots of sub-events, such as sending notification for participant who has just lost his bid. They all though should respect timespan of the auction.
+Auction service collects bids from many participants. Auction time span is defined by auction policy. Its expiration and completion rules can be very tricky and can change dynamically. Every bidding event in the auction triggers lots of sub-events, such as sending notification for participant who has just lost his bid. They all though should respect timespan of the auction.
 
 **Log aggregator**
 
