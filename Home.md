@@ -620,7 +620,9 @@ Basic method which is used to send all types of messages is
 ```java
 public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 ```
-[Cart<K,V,L>](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a wrapper that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+[Cart<K,V,L>](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/cart/Cart.java) is a container that holds together key, label, value and timing for each message. In most cases you do not have to work with this method, and know all details about Carts. It can be useful though, if you would like to create your own, extended version of Conveyor, based on existing Conveyor classes.
+
+<img src=https://github.com/aegisql/conveyor/blob/master/doc/img/cart1.001.jpeg alt="Structure of a cart">
 
 More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
 
