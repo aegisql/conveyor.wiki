@@ -1,12 +1,12 @@
 # Reactive Aggregating and Creational Framework
 
-## New in 1.4.2
-* Suspend/resume running conveyor
-* Suspend command with Future
-* derby-memory persistence engine
-* Metadata-driven P-Balanced conveyor
+## New in 1.4.3
+* Additional filters for Result and Scrap consumers
+* BuilderUtils helps to add conveyor compatibility to existing builders
+* Improved performance for byName lookup
+* Derby persistence limited to version 10.14
+* Tests
 * Bugfixes
-* Improved test coverage
 
 ## Table Of Contents
 
