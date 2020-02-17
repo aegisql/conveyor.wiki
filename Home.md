@@ -1037,21 +1037,13 @@ There are two methods that can be used to scale performance. Scaling by key and 
 
 ### Scaling by key
 [KBalancedParallelConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-parallel/src/main/java/com/aegisql/conveyor/parallel/KBalancedParallelConveyor.java)
-This is a simple method. KBalancedParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function. Default value for that function is:
-
+This is a simple method. KBalancedParallelConveyor takes a key from a cart and decides to which internal conveyor it should be sent. For that it uses a balancing function.
 ```java
 cart -> { 
-   int index = cart.getKey().hashCode() % pf;
+   int index = (key.hashCode() & 0x0fffffff) % pf;
    return this.conveyors.subList(index, index+1);
 }
 ```
-But you can define your own balancing algorithm and set it using these methods:
-
-```java
-public void setBalancingCommandAlgorithm(Function<AbstractCommand<K, ?>, List<? extends Conveyor<K, L, OUT>>> balancingCommand) 
-public void setBalancingCartAlgorithm(Function<Cart<K, ?, L>, List<? extends Conveyor<K, L, OUT>>> balancingCart)
-```
-There is only one requirement for the algorithm. Same keys should always chose same conveyors.
 
 KBalancedParallelConveyor has two constructor. One with number of parallel AssemblingConveyors to be launched, the second with additional conveyor supplier, in case you need to run in parallel any different implementation of the Conveyor interface.
 
