@@ -1,10 +1,19 @@
 # Reactive Aggregating and Creational Framework
 
-## New in 1.4.3
-* Additional filters for Result and Scrap consumers
-* BuilderUtils helps to add conveyor compatibility to existing builders
-* Improved performance for byName lookup
-* Derby persistence limited to version 10.14
+## New in 1.5.1
+* Switching to OpenJDK and Java 11
+* JavaScript Engine switched to GRAAL.JS
+* DerbyDB client switched to 10.15
+
+## New in 1.4.4
+* Last release on ORACLE JDK 8
+* Added support for config properties
+* Added class Priority. Contains pre-defined suppliers for priority queue 
+* Switched SimpleConveyor to [JavaPath](https://github.com/aegisql/java-path) v 0.1.2 labels
+* Added Sample Result Consumer
+* Added Observable Result Consumer
+* Added Runnable Consumer
+* Added Observable Scrap Consumer
 * Tests
 * Bugfixes
 
