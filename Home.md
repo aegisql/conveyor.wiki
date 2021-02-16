@@ -82,7 +82,7 @@ _NOTE:_
 
 _This documentation might not reflect all current changes and features._
 
-_Current version is 1.4.x-SNAPSHOT_
+_Current version is 1.5.x-SNAPSHOT_
 
 ## About Conveyor
 Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
@@ -125,7 +125,9 @@ Sometimes processing the same event twice is unacceptable. Payments with credit 
 Smart cache provides rapid access to a very complex data structure, which parts has to be periodically updated  from multiple independent sources; changes become visible to clients only when they complete, consistent and validated.
 
 ## Requirements
-Conveyor requires Java 8 or higher.
+Conveyor requires Java 11 or higher.
+
+Last version supporting Java 8 is 1.4.4
 
 ## Aggregators
 Conveyor provides implementation of the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. You can find more details in this [Article](https://github.com/aegisql/conveyor/wiki/Conveyor-and-Enterprise-Integration-Patterns).
