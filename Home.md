@@ -202,7 +202,7 @@ It is quite obvious that each Builder and its Building parts must possess some *
 
 The project is relatively compact and should be easy to start using right out of the box. External dependencies limited to the SLF4J Logger library. 
 
-## Let us begin
+## Let's begin
 
 Make sure you using Java 11 or higher
 
@@ -212,7 +212,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.5.1</version>
+  <version>1.5.3</version>
 </dependency>
 ```
 
