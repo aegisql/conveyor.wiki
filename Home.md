@@ -27,65 +27,6 @@
 * Tests
 * Bugfixes
 
-## Table Of Contents
-
-* [About Conveyor](#about-conveyor)
-* [How do you know you need the Conveyor?](#how-do-you-know-you-need-the-conveyor)
-* [Requirements](#requirements)
-* [Aggregators](#aggregators)
-* [Builders](#builders)
-* [Reactive Builder](#reactive-builder)
-* [Let us begin](#let-us-begin)
-* [Check List](#check-list)
-* [Conveyor Configuration](#conveyor-configuration)
-    * [Instantiating the AssemblingConveyor](#instantiating-the-assemblingconveyor)
-    * [Builder Supplier](#builder-supplier)
-    * [Labels](#labels)
-    * [Readiness Evaluation](#readiness-evaluation)
-    * [Futures](#futures)
-    * [Consumers](#consumers)
-        * [Result Consumer](#result-consumer)
-        * [Scrap Consumer](#scrap-consumer)
-    * [Time control](#time-control)
-    * [Sending Data](#sending-data)
-        * [Data Loaders](#data-loaders)
-        * [Properties](#properties)
-    * [Configuration Files](#configuration-files)
-* [Some use cases](#some-use-cases)
-    * [Scalars](#scalars)
-    * [Collections](#collections)
-    * [Maps](#maps)
-    * [Batches](#batches)
-    * [Chaining conveyors](#chaining-conveyors)
-    * [Caching](#caching)
-    * [Delay Line](#delay-line)
-* [Performance optimization](#performance-optimization)
-    * [Scaling by key](#scaling-by-key)
-    * [Scaling by Label](#scaling-by-label)
-    * [Even more scaling](#even-more-scaling)
-    * [Balancing By Methadata](#balancing-by-methadata)
-    * [Priority management](#priority-management)
-* [Persistence](#persistence)
-    * [Features](#features)
-    * [Limitations](#limitations)
-    * [Persistence Interface](#persistence-interface)
-    * [Using Persistent Conveyor](#using-persistent-conveyor)
-* [Other features](#other-features)
-    * [Set conveyor name.](#set-conveyor-name)
-    * [Check conveyor health status and basic metrics](#check-conveyor-health-status-and-basic-metrics)
-    * [Conveyor failure](#conveyor-failure)
-    * [Suspending Conveyor](#suspending-conveyor)
-    * [Stopping Conveyor](#stopping-conveyor)
-    * [Build interruption](#build-interruption)
-    * [JMX](#jmx)
-* [Demo](#demo)
-* [Best Practice](#best-practice-and-implementation-ideas)
-    * [Complex products, simple parts](#complex-products-simple-parts)
-    * [Exception Handling.](#exception-handling)
-    * [Smart Labels.](#smart-labels)
-    * [Inheritance or composition](#inheritance-or-composition)
-    * [Singleton](#singleton)
-
 ### _Draft_
 
 _NOTE:_
@@ -218,6 +159,8 @@ If you use Maven - add this dependency:
 
 check for the latest release in the [Maven Repository](http://search.maven.org/#search%7Cga%7C1%7Ccom.aegisql.conveyor)
 or check out code from GitHub for the latest snapshot.
+
+For Java 8 use version 1.4.4
 
 ## Check list
 
