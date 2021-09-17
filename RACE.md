@@ -1,4 +1,4 @@
-# Reactive Aggregating and Creational Framework
+# Reactive Aggregation and Creation for Enterprise
 
 ## New in 1.5.3
 * Extended persistence connectivity with data sources and connection pools
