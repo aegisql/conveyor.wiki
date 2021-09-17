@@ -1,5 +1,15 @@
 # Reactive Aggregating and Creational Framework
 
+## New in 1.5.3
+* Extended persistence connectivity with data sources and connection pools
+* Updated dependencies
+* Added Conveyor Initiating Services support
+* Key, Label and Value converters register (alfa version)
+* Bugfixes and tests
+
+## 1.5.2
+* compatibility bugfixes
+
 ## New in 1.5.1
 * Switching to OpenJDK and Java 11
 * JavaScript Engine switched to GRAAL.JS
