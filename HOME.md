@@ -15,11 +15,11 @@ _This documentation might not reflect all current changes and features._
 
 _Current version is 1.5.x-SNAPSHOT_
 
-## About Conveyor
-Conveyor is a scaleable asynchronous enterprise integration and creational framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. Conveyor can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
+## About RACE
+RACE is a scaleable asynchronous enterprise integration and creational Java framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. RACE can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
 It is compact and has minimal dependencies.
 
-## How do you know you need the Conveyor?
+## How do you know you need the RACE?
 * You need to aggregate, group, and/or transform data from independent sources with unpredictable order
 * You need detailed time management for all building parts and the final result
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
@@ -56,13 +56,13 @@ Sometimes processing the same event twice is unacceptable. Payments with credit 
 Smart cache provides rapid access to a very complex data structure, which parts has to be periodically updated  from multiple independent sources; changes become visible to clients only when they complete, consistent and validated.
 
 ## Requirements
-Conveyor requires Java 11 or higher.
+RACE requires Java 11 or higher.
 
 Last version supporting Java 8 is 1.4.4
 
 ## Aggregators
-Conveyor provides implementation of the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. You can find more details in this [Article](https://github.com/aegisql/conveyor/wiki/Conveyor-and-Enterprise-Integration-Patterns).
-Conveyors can be used in stand-alone applications, or in distributed Integration systems. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. The the best way to keep state in OOP and to produce results from it is to use Creational Design Patterns, specifically...
+RACE provides implementation of the Enterprise Integration [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), but it go's beyond it. With the RACE you can achieve many of the Enterprise Integration goals with less efforts. You can find more details in this [Article](https://github.com/aegisql/conveyor/wiki/Conveyor-and-Enterprise-Integration-Patterns).
+RACE Conveyors can be used in stand-alone applications, or in distributed Integration systems. Meaning of the Aggregator in the Integration world is to keep state in a changing stream of data, and then provide some "aggregated" result, when ready. The the best way to keep state in OOP and to produce results from it is to use Creational Design Patterns, specifically...
 
 ## Builders
 [Builder Pattern](https://en.wikipedia.org/wiki/Builder_pattern) is a popular object creation software design pattern. You can find more details on the Wikipedia with code examples, diagrams and use cases.
