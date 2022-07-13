@@ -167,7 +167,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 ## Conveyor Configuration
 ### Instantiating the AssemblingConveyor
 
-Main class of the Reactive Builder framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java).
+Main class of the RACE framework is [AssemblingConveyor](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/AssemblingConveyor.java).
 
 The AssemblingConveyor constructor asks you to define three generic types.
 
