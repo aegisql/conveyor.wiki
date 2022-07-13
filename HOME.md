@@ -155,7 +155,7 @@ Don't be afraid. The list is pretty long, but most of the answers you already kn
 | **Build steps labeling** | Create list of steps in which you can build the product. If your list has limited number of named steps, you most likely can create constant labels from it. If not, conveyor has solutions for fluent labels too. |
 | **Building parts and their types** | This will tell you basic interface for the Builder implementation. Think if building parts require some non-trivial and resource consuming processing. List of parts and List of steps can be often combined |
 | **Mandatory, optional and default parts** | Is there any default values that can be used if some parts are not available? Where these defaults coming from? |
-| **When the build is ready?** | Readiness algorithm is a Predicate that returns true only when Builder is ready to build the Product. Some frequent readiness cases provided by the framework|
+| **When the build is ready?** | Readiness algorithm is a Predicate that returns true only when Builder is ready to build the Product. Some common frequently used readiness algorithms provided by the framework|
 | **What's the time span of the build?** | This framework provides reach timing configuration. Even if you think you do not need it, defining some default timeout and idle heartbeat is almost always a good idea to prevent memory leak in heavily loaded applications. |
 | **What to do when errors happen?** | What really? Errors will happen. This can be a tough question, with as many answers as many different errors may happen. Conveyor will provide you mechanisms to handle errors. |
 | **What to do if timeout happened?** | This is your last chance to prepare the build, using reasonable defaults, or fail. |
