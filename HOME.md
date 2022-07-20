@@ -59,7 +59,9 @@ Sometimes processing the same event twice is unacceptable. Payments with credit 
 Smart cache provides rapid access to a very complex data structure, which parts has to be periodically updated  from multiple independent sources; changes become visible to clients only when they complete, consistent and validated.
 
 ## Requirements
-RACE requires Java 11 or higher.
+RACE requires Java 17 or higher.
+
+Last version supporting Java 11 is 1.5.3
 
 Last version supporting Java 8 is 1.4.4
 
