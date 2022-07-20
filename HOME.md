@@ -1,5 +1,8 @@
 # RACE - Reactive Aggregation and Creation for Enterprise
 
+## New in 1.6.1
+* Java 17
+
 ## New in 1.5.3
 * Extended persistence connectivity with data sources and connection pools
 * Updated dependencies
@@ -13,7 +16,7 @@ _NOTE:_
 
 _This documentation might not reflect all current changes and features._
 
-_Current version is 1.5.x-SNAPSHOT_
+_Current version is 1.6.x-SNAPSHOT_
 
 ## About RACE
 RACE is a scaleable asynchronous enterprise integration and creational Java framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. RACE can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
