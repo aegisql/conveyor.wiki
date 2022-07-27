@@ -1269,7 +1269,9 @@ Pre-initialized persistence builders provided for
 * derby-client
 * derby-memory
 * sqlite
+* sqlite-memory
 * mysql
+* mariadb
 * postgres
 
 Other configurations can be created using provided API. Please contact the author if you are interested in any particular database. We'll try to include it into one of the next releases.
