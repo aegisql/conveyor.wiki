@@ -22,7 +22,7 @@ _Current version is 1.6.x-SNAPSHOT_
 RACE is a scaleable asynchronous enterprise integration and creational Java framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. RACE can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
 It is compact and has minimal dependencies.
 
-## How do you know you need the RACE?
+## Why you might want to use RACE?
 * You need to aggregate, group, and/or transform data from independent sources with unpredictable order
 * You need detailed time management for all building parts and the final result
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
