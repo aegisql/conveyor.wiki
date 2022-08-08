@@ -1,4 +1,4 @@
-# Conveyors and Enterprise Integration Patterns
+# RACE and Enterprise Integration Patterns
 ## Cookbook
 
    * [Introduction](#introduction)
@@ -78,7 +78,7 @@
 *Public Draft. Please send your comments and feedback to [aegisql@gmail.com](mailto:aegisql@gmail.com)*
 
 # Introduction
-Conveyor provides implementation of the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), 
+RACE provides implementation of the [Enterprise Integration](https://www.enterpriseintegrationpatterns.com) [Aggregator Pattern](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html), 
 but it go's far beyond it. With the Conveyor you can achieve many of the Enterprise Integration goals with less efforts. 
 It can be used in any stand-alone application on JVM platform, or combined with other Integration solutions, playing role of a "missing link".
 Aggregator in the Integration world is responsible for keeping state in a permanently changing stream of data, and then provide some 
