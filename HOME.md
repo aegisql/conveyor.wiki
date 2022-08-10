@@ -58,6 +58,10 @@ Sometimes processing the same event twice is unacceptable. Payments with credit 
 
 Smart cache provides rapid access to a very complex data structure, which parts has to be periodically updated  from multiple independent sources; changes become visible to clients only when they complete, consistent and validated.
 
+**Synchronizer**
+
+The goal of synchronizer is to produce a simple synchronization message and put it in the output stream. Synchronizer usually does not care about actual data content. It only needs to know that all required sub-goals were accomplished, and only then release the message. The message itself can be empty or contain just enough information for tracking and debugging purposes.
+
 ## Requirements
 RACE requires Java 17 or higher.
 
