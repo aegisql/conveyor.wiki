@@ -361,7 +361,7 @@ public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
 }
 ```
 
-We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable. More details about SmartLabel interface usage can be found in this [article](https://github.com/aegisql/conveyor/wiki/Smart-Labels)
+We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot of benefits. You do not have to create new instance every time, they easy to use and naturally immutable. More details about SmartLabel interface usage can be found in this [article](https://github.com/aegisql/conveyor/wiki/Smart-Labels)
 
 Now we can use this type in conveyor declaration. No need to define any cart consumers in conveyor configuration.
 
