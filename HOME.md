@@ -1434,6 +1434,54 @@ Interrupt command is always applied to the current build. No locking or synchron
 
 Result and Scrap consumers executed by the same thread, but there is no access to their inner state. You still can try to kill them sending interrupt command to the thread. Hint: use builders ready condition to find in which state the build is.
 
+### Using conveyors as Services
+
+RACE provides an interface [ConveyorInitiatingService](https://github.com/aegisql/conveyor/blob/master/conveyor-core/src/main/java/com/aegisql/conveyor/ConveyorInitiatingService.java) that allows to use conveyors as [Java Services](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html).
+
+To use conveyor as a Service you have to:
+
+Implement a class that will create and initiate your conveyor with a certain name. This name must be returned by the getInitiatedConveyorNames method.
+
+Example of implementation
+
+```java
+public class ExampleConveyorServiceInitializer implements ConveyorInitiatingService {
+
+    private final static String CONVEYOR_NAME = "example";
+
+    public CollectingConveyorServiceInitializer(){
+        Conveyor<Integer,SOME_LABELS,Integer> conveyor = new AssemblingConveyor();
+        conveyor.setName(CONVEYOR_NAME);
+        // More conveyor configurations
+        ...
+        ...
+    }
+
+    @Override
+    public List<String> getInitiatedConveyorNames() {
+        return Arrays.asList(CONVEYOR_NAME);
+    }
+}
+```
+
+create a file com.aegisql.conveyor.ConveyorInitiatingService in the src/main/resources/META-INF/services
+
+Each line in this file mast contain absolute path to the ConveyorInitiatingService implementations.
+
+Example:
+
+```
+com.my_company.my_project.ExampleConveyorServiceInitializer
+```
+
+Load all conveyors using command:
+
+```java
+Conveyor.loadServices();
+// You can also check which conveyor names known in the system:
+Set<String> knownConveyorNames = Conveyor.getKnownConveyorNames();
+```
+
 ## JMX
 Conveyors create JMX MBeans under com.aegisql.conveyor domain. For example, K-Balanced conveyor with name "Parallel User Builder" and parallelism factor of 4 will create the following MBeans:
 
