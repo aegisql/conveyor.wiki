@@ -433,7 +433,7 @@ If builder threw an exception or timed out, or data arrived too late, you can te
 
 ```java
 conveyor.scrapConsumer((scrapBin)->{
-	System.out.println(scrapBin);
+	System.err.println(scrapBin);
 }).set();
 ```
 It is probably a good idea to at least log the rejected data. So, default Scrap Consumer puts Scrap bin into the conveyor's log.
