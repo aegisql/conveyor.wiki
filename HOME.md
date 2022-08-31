@@ -38,7 +38,7 @@ Auction service collects bids from many participants. Auction time span is defin
 
 You have to group log records by certain event, order them by time and then transform records to a form suitable for analysis. Multiple events happen at the same time and leave their traces in multiple log files on multiple computers. Event started in one log can be finished in another, or, sometimes, never finished. Some records can be corrupted. Some can have different formats. It may happen when you have to aggregate logs from third party or legacy applications. 
 
-There is a reason why log aggregators are so popular. With the conveyor you probably do not need them. 
+There is a reason why log aggregators are so popular. With the RACE you probably do not need them. 
 
 **Searching in multiple sources**
 
