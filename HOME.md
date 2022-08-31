@@ -327,22 +327,12 @@ conveyor.setReadinessEvaluator(
 AssemblingConveyor<Integer, String, Person> conveyor = new AssemblingConveyor<>();
 
 conveyor.setBuilderSupplier(PersonBuilder::new);
-conveyor.setDefaultCartConsumer((label, value, builder) -> {
-			PersonBuilder personBuilder = (PersonBuilder) builder;
-			switch (label) {
-			case "FirstName":
-				personBuilder.setFirstName((String) value);
-				break;
-			case "LastName":
-				personBuilder.setLastName((String) value);
-				break;
-			case "DateOfBirth":
-				userBuilder.setDateOfBirth((Date) value);
-				break;
-			default:
-				throw new RuntimeException("Unknown label " + label);
-			}
-		});
+LabeledValueConsumer<String, ?, PersonBuilder > lvc = (l, v, b) -> throw new RuntimeException("Unknown label " + l);
+conveyor.setDefaultCartConsumer(lvc
+                                   .<String>when("FirstName", PersonBuilder::setFirstName)
+                                   .<String>when("LastName", PersonBuilder::setLastName)
+                                   .<Date>when("DateOfBirth", PersonBuilder::setDateOfBirth)
+);
 
 ```
 First method works well if you have small number of Building Parts or when number of different labels is unknown and there are use cases for that. They will be discussed later. 
@@ -351,42 +341,7 @@ First method works well if you have small number of Building Parts or when numbe
 
 Smart Label is any class that implements the [SmartLabel](https://github.com/aegisql/conveyor/tree/master/conveyor-core/src/main/java/com/aegisql/conveyor/SmartLabel.java) interface.
 
-```java
-BiConsumer<B, Object> get();
-```
-[BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) getSetter expects two parameters - builder and any object that need to be passed to this builder.
-
-Let's illustrate how to use the Smart Labels. First, builder we made for the first method need to be slightly modified. 
-
-```java
-public class PersonBuilder implements Supplier<Person>{
-   private String firstName;
-   private String lastName;
-   private Date dateOfBirth;
- 
-   public PersonBuilder() {
-   }
-
-   public static void setFirstName(PersonBuilder builder, String firstName) {
-      builder.firstName = firstName;
-   }
-   public static void setLastName(PersonBuilder builder, String lastName) {
-      builder.lastName = lastName;
-   }
-   public static void setDateOfBirth(PersonBuilder builder, Date dateOfBirth) {
-      builder.dateOfBirth = dateOfBirth;
-   }
-
-   @Override
-   public Person get() {
-      return new Person(firstName,lastName,dateOfBirth); //Create and return a new instance of the Person
-   }
-
-}
-```
-That's it. All setters became static, and since static methods have no _this_ reference, we provided one in a first methods parameter. You can use this form of Builder with the first method too. So, just always use it. 
-
-Next step, lets create a SmartLabel
+Let's illustrate how to use the Smart Labels.
 
 ```java
 public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
@@ -407,6 +362,9 @@ public enum  PersonBuilderLabel implements SmartLabel<PersonBuilder> {
 ```
 
 We created a really simple enum class which is very easy to use, but each label now contains an exact method that has to be applied to the object marked with this label. You do not always have to implement Smart Labels as enums, but enums obviously have a lot ob benefits. You do not have to create new instance every time, they easy to use and naturally immutable. More details about SmartLabel interface usage can be found in this [article](https://github.com/aegisql/conveyor/wiki/Smart-Labels)
+
+Now we can use this type in conveyor declaration. No need to define any cart consumers in conveyor configuration.
+
 ### Readiness Evaluation
 **3 - Tell the conveyor when the product is ready to be built.**
 Each time a new portion of data arrives, the conveyor should decide if the Product ready to be built or the Builder should continue to wait. We have to give it a hint. We can assume that readiness evaluation can rely either on information about already collected data, or on data stored in the builder itself. The algorithm we inject into the conveyor is an instance of Java 8 [BiPredicate](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiPredicate.html). BiPredicate takes two parameters and returns a boolean value. Where true means that the builder can finally build the Product and false that it should keep waiting.
