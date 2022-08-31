@@ -134,7 +134,7 @@ The project is relatively compact and should be easy to start using right out of
 
 ## Let's begin
 
-Make sure you using Java 11 or higher
+Make sure you using Java 17 or higher
 
 If you use Maven - add this dependency:
 
@@ -142,7 +142,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.5.3</version>
+  <version>1.6.1</version>
 </dependency>
 ```
 
