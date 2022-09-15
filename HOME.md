@@ -27,6 +27,7 @@ It is compact and has minimal dependencies.
 * You need detailed time management for all building parts and the final result
 * You need high level of control over the process. "Black Box" is great as a concept, but not for your project.
 * You want to be reactive and have all above mentioned features in a non blocking manner.
+* Your current aggregator cannot suggest a solution to all aggregation challenges you have
 
 Lets consider few examples of real applications where conveyors can be useful:
 
