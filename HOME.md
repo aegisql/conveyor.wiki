@@ -1,6 +1,6 @@
 # RACE - Reactive Aggregation and Creation for Enterprise
 
-## New in 1.6.2
+## New in 1.6.4
 * Improvements for persistence configuration
 * Tests and bugfixes
 * Driver and libraries updates
@@ -145,7 +145,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.6.2</version>
+  <version>1.6.4</version>
 </dependency>
 ```
 
