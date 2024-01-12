@@ -1,16 +1,8 @@
 # RACE - Reactive Aggregation and Creation for Enterprise
 
-## New in 1.6.4
-* Improvements for persistence configuration
-* Tests and bugfixes
-* Driver and libraries updates
-* sqlite-memory persistence
-* property based DuplicateValidator
-* Added BitSet to byte[] persistence converter
-* Utility Queue Pump conveyor
-* Simple product consumer
-* Conveyor MetaInfo
-* getMBeanInstance method in the MBEAN register
+## New in 1.6.5
+* MetaInfo parameters in configuration
+* Bugfixes and refactoring
 
 [Other releases](https://github.com/aegisql/conveyor/blob/master/README.md)
 
@@ -145,7 +137,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.6.4</version>
+  <version>1.6.5</version>
 </dependency>
 ```
 
