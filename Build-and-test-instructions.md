@@ -24,4 +24,4 @@ Set batch size for the database tests
 # Release
 [SONATYPE REPO](https://oss.sonatype.org/#stagingRepositories)
 
-'close' the 'release' the build
+'close' then 'release' the build
