@@ -1,9 +1,17 @@
 # RACE - Reactive Aggregation and Creation for Enterprise
 
-## New in 1.6.6
-* Filters for persistent parts
+## New in 1.7.1
+* Switch to Java 21
+* Some multithreading improvements
 * Dependencies updates
-* Bugfixes and refactoring
+* Added functional accessors for current ID, Label and properties
+* Added ConveyorAdapter class
+* Commands extended to complete and completeExceptionally, allows to terminate the build with default value provided or with corresponding error processing
+* Command peekId allows to iterate through existing set of correlation IDs.
+* Allows cancellation commands on shutting down a conveyor
+* AssemblingConveyor method setLongInactivityAction allows to perform some actions on a defined period of inactivity
+* Bugfixes
+* TaskPool parallel conveyor
 
 [Other releases](https://github.com/aegisql/conveyor/blob/master/README.md)
 
@@ -11,7 +19,7 @@ _NOTE:_
 
 _This documentation might not reflect all current changes and features._
 
-_Current version is 1.6.x-SNAPSHOT_
+_Current version is 1.7.x-SNAPSHOT_
 
 ## About RACE
 RACE is a scaleable asynchronous enterprise integration and creational Java framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. RACE can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.
@@ -24,7 +32,7 @@ It is compact and has minimal dependencies.
 * You want to be reactive and have all above mentioned features in a non blocking manner.
 * Your current aggregator cannot suggest a solution to all aggregation challenges you have
 
-Lets consider few examples of real applications where conveyors can be useful:
+Let's consider few examples of real applications where conveyors can be useful:
 
 **Internet Auction** 
 
@@ -59,7 +67,9 @@ Smart cache provides rapid access to a very complex data structure, which parts 
 The goal of synchronizer is to produce a simple synchronization message and put it in the output stream. Synchronizer usually does not care about actual data content. It only needs to know that all required sub-goals were accomplished, and only then release the message. The message itself can be empty or contain just enough information for tracking and debugging purposes.
 
 ## Requirements
-RACE requires Java 17 or higher.
+RACE requires Java 21 or higher.
+
+Last version supporting Java 17 is 1.6.7
 
 Last version supporting Java 11 is 1.5.3
 
@@ -107,7 +117,7 @@ RACE Framework project, thus, is an attempt to create a framework that will take
 
 Here is an incomplete wish list for the RACE Framework
 
-* Independent from any data transportation technology
+* Independent of any data transportation technology
 * Accepts building parts of any type in their natural order
 * Life circle of the Builder is data driven
 * Waits for all building parts necessary to build the Product
@@ -130,7 +140,7 @@ The project is relatively compact and should be easy to start using right out of
 
 ## Let's begin
 
-Make sure you using Java 17 or higher
+Make sure you're using Java 21 or higher
 
 If you use Maven - add this dependency:
 
@@ -138,7 +148,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.6.6</version>
+  <version>1.7.1</version>
 </dependency>
 ```
 
@@ -634,10 +644,18 @@ Again, you do not have to use the GeneralCommand (Which is a Cart itself), there
 
 The following commands are available:
 * cancel -Immediately remove existing builder and drain unfinished data.
+* complete - completes the build with a provided default product value.
+* completeExceptionally - cancels the build and process it as an error with a provided Exception object.
 * reschedule - Changes expiration time for the key which is still in waiting state.
-* timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise works as CancelCommand
-* create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version
-* check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version
+* timeout - Removes builder from processing, but try to apply onTimeout action as described above, if available. Otherwise, works as CancelCommand.
+* create -  same as CreatingCart, but bypassing the main input queue. This command is not supported in multi-key version.
+* check -  Returns a CompletableFuture<Boolean> which returns true if build exists and false if not. This command is not supported in multi-key version.
+* peek - trying to execute the get() method of the product supplier and return result as a ProductBin either as a Future, or to the ProductConsumer.
+* peekIs - Allows to access active correlation IDs.
+* memento - Stores current build state in the Memento object.
+* restore - Restores build from the memento object.
+* suspend - Temporarily suspends execution of the input balancing queue. New parts can be added though. 
+* resume - Restores reading from the earlier suspended input queue.
 
 ```java
 conveyor.command().id(1).cancel();
@@ -715,7 +733,7 @@ Include configurator dependency into your project pom.xml
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-configurator</artifactId>
-  <version>1.6.6</version>
+  <version>1.7.1</version>
 </dependency>
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
@@ -924,7 +942,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.6.6</version>
+  <version>1.7.1</version>
 </dependency>
 ```
 
@@ -1240,13 +1258,13 @@ You have to include these dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.6.6</version>
+  <version>1.7.1</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.6.6</version>
+  <version>1.7.1</version>
 </dependency>
 
 ```
