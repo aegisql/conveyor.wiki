@@ -541,7 +541,7 @@ public <V> CompletableFuture<Boolean> place(Cart<K,V,L> cart);
 
 <img src=https://github.com/aegisql/conveyor/blob/master/doc/img/cart1.001.jpeg alt="Structure of a cart">
 
-More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/Loaders). 
+More convenient way to send messages to conveyors provided by [Loaders](https://github.com/aegisql/conveyor/wiki/2.-Loaders). 
 
 ```java
 public <X> PartLoader<K, L, X, OUT, Boolean> part();
