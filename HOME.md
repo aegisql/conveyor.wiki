@@ -655,7 +655,6 @@ The following commands are available:
 * memento - Stores current build state in the Memento object.
 * restore - Restores build from the memento object.
 * suspend - Temporarily suspends execution of the input balancing queue. New parts can be added though. 
-* resume - Restores reading from the earlier suspended input queue.
 
 ```java
 conveyor.command().id(1).cancel();
