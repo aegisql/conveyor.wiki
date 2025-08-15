@@ -1,17 +1,11 @@
 # RACE - Reactive Aggregation and Creation for Enterprise
 
-## New in 1.7.1
-* Switch to Java 21
-* Some multithreading improvements
+## New in 1.7.2
+* Switch deployment plugins to Maven Central
+* TaskPoolProcessor - a new implementation of the TaskPoolProcessor that uses a thread pool to process tasks in parallel.
+* Inactive Eviction Action added to AssemblingConveyor - allows to perform cancellation and timeout actions on a defined period of inactivity.
 * Dependencies updates
-* Added functional accessors for current ID, Label and properties
-* Added ConveyorAdapter class
-* Commands extended to complete and completeExceptionally, allows to terminate the build with default value provided or with corresponding error processing
-* Command peekId allows to iterate through existing set of correlation IDs.
-* Allows cancellation commands on shutting down a conveyor
-* AssemblingConveyor method setLongInactivityAction allows to perform some actions on a defined period of inactivity
 * Bugfixes
-* TaskPool parallel conveyor
 
 [Other releases](https://github.com/aegisql/conveyor/blob/master/README.md)
 
@@ -148,7 +142,7 @@ If you use Maven - add this dependency:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-core</artifactId>
-  <version>1.7.1</version>
+  <version>1.7.2</version>
 </dependency>
 ```
 
@@ -742,7 +736,7 @@ Include configurator dependency into your project pom.xml
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-configurator</artifactId>
-  <version>1.7.1</version>
+  <version>1.7.2</version>
 </dependency>
 ```
 Now you can create and configure conveyors without writing a single line of code in Java
@@ -951,7 +945,7 @@ You need to include this dependency in your project:
 <dependency>
   <groupId>com.aegisql</groupId>
   <artifactId>conveyor-parallel</artifactId>
-  <version>1.7.1</version>
+  <version>1.7.2</version>
 </dependency>
 ```
 
@@ -1267,13 +1261,13 @@ You have to include these dependencies in your project:
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-core</artifactId>
-  <version>1.7.1</version>
+  <version>1.7.2</version>
 </dependency>
 
 <dependency>
   <groupId>com.aegisql.persistence</groupId>
   <artifactId>conveyor-persistence-jdbc</artifactId>
-  <version>1.7.1</version>
+  <version>1.7.2</version>
 </dependency>
 
 ```
