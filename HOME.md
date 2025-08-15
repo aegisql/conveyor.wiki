@@ -527,6 +527,16 @@ conveyor.setExpirationPostponeTime(100, TimeUnit.MILLISECONDS);
 
 Possible use cases for expandable TTL: Cache, where inactive factories removed, while active factories stay in the cache. Auction, add some time, so that other participant can make their own bids.
 
+**Eviction of inactive builds** - Conveyor can automatically remove all builds that were not active for a long time.
+```java
+conveyor.setInactiveEvictionAction(100_000, cancel);
+```
+This method is intended to help manage resource usage by cleaning up inactive or stalled collectors once they accumulate too many pending commands. The EvictionCommand enum provided to the action gives the necessary context to perform the cancellation or timeout.
+
+maxCollectorSize — The threshold for the collector’s size (number of commands/items) at which the eviction mechanism becomes active. When the number of collected commands reaches or exceeds this value, the configured eviction action will be triggered.
+action — A Consumer that defines the eviction strategy to apply when the threshold is reached. The consumer receives an EvictionCommand<K> describing the target collector to evict. Typically, two main strategies are supported:
+* cancel — Immediately cancels processing for the collector.
+* timeout — Marks the collector as timed out, allowing any associated timeout-handling logic to run.
 ### Sending Data
 **7 - Start sending data to the conveyor**
 ### Data Loaders 
