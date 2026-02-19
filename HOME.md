@@ -13,7 +13,14 @@ _NOTE:_
 
 _This documentation might not reflect all current changes and features._
 
-_Current version is 1.7.x-SNAPSHOT_
+_Current version is 1.7.2_
+
+## Quick Links
+* [Configuration files](https://github.com/aegisql/conveyor/wiki/1.---Configuration-Files)
+* [Loaders](https://github.com/aegisql/conveyor/wiki/2.-Loaders)
+* [Consumers](https://github.com/aegisql/conveyor/wiki/3.-Consumers)
+* [BuilderSupplier](https://github.com/aegisql/conveyor/wiki/4.-Builder-Supplier)
+* [Conveyor Service (REST + Dashboard)](https://github.com/aegisql/conveyor/wiki/Conveyor-Service)
 
 ## About RACE
 RACE is a scaleable asynchronous enterprise integration and creational Java framework. It brings re-activeness to well know Object Oriented [creational design patterns](https://en.wikipedia.org/wiki/Creational_pattern), such as Builder, Factory, Prototype, and others. Unlike other reactive technologies, it is focused more on data integrity and time management, than on data transmission mechanisms. RACE can be easily integrated with any concurrent technology, including Java threads, streams, messages, events or actors. Consider it as a complimentary "missing link", that makes joining and aggregation of asynchronous data much easier.

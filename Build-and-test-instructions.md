@@ -1,27 +1,59 @@
-# Building conveyor
+# Build and Test Instructions
 
-## Maven commands
+## Prerequisites
 
-`mvn -Dadditionalparam=-Xdoclint:none deploy`
+* Java 21+
+* Maven 3.9+
 
-`mvn release:prepare`
+## Build all modules
 
-`mvn release:perform`
+```bash
+mvn clean install
+```
 
-If something go's wrong on prepare stage:
+## Compile only
 
-`mvn release:clean`
+```bash
+mvn -DskipTests compile
+```
 
-`mvn release:rollback `
+## Run tests by module
 
-## Environment variables
-Set batch size for the database tests
+```bash
+mvn -pl conveyor-core test
+mvn -pl conveyor-parallel test
+mvn -pl conveyor-configurator test
+mvn -pl conveyor-service test
+```
 
-`export PERF_TEST_SIZE=1000`
+## Rule for conveyor-core changes
 
-# Testing with databases
+When anything in `conveyor-core` changes, run full `conveyor-core` tests before commit:
 
-# Release
-[SONATYPE REPO](https://oss.sonatype.org/#stagingRepositories)
+```bash
+mvn -pl conveyor-core -am test
+```
 
-'close' then 'release' the build
+## Conveyor service local run
+
+```bash
+mvn -pl conveyor-service -Dspring-boot.run.profiles=demo spring-boot:run
+```
+
+## Release flow (1.7.2 line)
+
+```bash
+mvn release:clean
+mvn release:prepare
+mvn release:perform
+```
+
+If prepare fails:
+
+```bash
+mvn release:rollback
+```
+
+Release portal:
+
+* [Sonatype Central](https://central.sonatype.com)
