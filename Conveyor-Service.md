@@ -20,6 +20,26 @@ Default demo credentials:
 * `viewer/viewer` - dashboard viewer (`ROLE_DASHBOARD_VIEWER`)
 * `admin/admin` - REST + dashboard admin/viewer
 
+## Key configuration
+
+Main settings are under `conveyor.service`:
+
+* `upload-dir` (default `./upload`)
+* `upload-enable` (default `true`)
+* `dashboard.default-watch-history-limit`
+* `dashboard.default-conveyor-history-limit`
+* `dashboard.default-ttl`
+* `dashboard.default-request-ttl`
+
+When `upload-enable=false`:
+
+* upload and delete are disabled in backend
+* upload/delete API calls return `403` with `errorCode=FORBIDDEN`
+* dashboard Admin tab hides upload/delete controls and shows an admin message
+* controlled reload stays available
+
+In Conveyor Details, **Upload Dir** is shown as configured (for example `./upload`), not expanded to absolute path.
+
 ## Security model
 
 * `POST /part/**`, `POST /static-part/**`, `POST /command/**` require `ROLE_REST_USER`.
