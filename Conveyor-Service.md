@@ -26,6 +26,7 @@ Main settings are under `conveyor.service`:
 
 * `upload-dir` (default `./upload`)
 * `upload-enable` (default `true`)
+* `oauth2-login-enable` (default `true`)
 * `dashboard.default-watch-history-limit`
 * `dashboard.default-conveyor-history-limit`
 * `dashboard.default-ttl`
@@ -38,6 +39,12 @@ When `upload-enable=false`:
 * dashboard Admin tab hides upload/delete controls and shows an admin message
 * controlled reload stays available
 
+When `oauth2-login-enable=false` in `prod`:
+
+* built-in OAuth2 browser login is disabled
+* JWT resource server auth and HTTP Basic remain active
+* allows replacing login flow with corporate IAM/AIM integration
+
 In Conveyor Details, **Upload Dir** is shown as configured (for example `./upload`), not expanded to absolute path.
 
 ## Security model
@@ -45,6 +52,7 @@ In Conveyor Details, **Upload Dir** is shown as configured (for example `./uploa
 * `POST /part/**`, `POST /static-part/**`, `POST /command/**` require `ROLE_REST_USER`.
 * Dashboard pages and watch APIs require dashboard roles.
 * WebSocket watch endpoint uses `/ws/watch` and dashboard auth session.
+* In `prod`, OAuth2 login can be turned on/off with `conveyor.service.oauth2-login-enable`.
 
 ## REST endpoints
 
