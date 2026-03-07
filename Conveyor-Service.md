@@ -6,7 +6,7 @@ Module: `conveyor-service`
 
 ## Version
 
-This page documents the current 1.7.3-SNAPSHOT behavior.
+This page documents the current 1.7.3 behavior.
 
 ## Dashboard UI Overview
 

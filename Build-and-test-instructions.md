@@ -40,7 +40,7 @@ mvn -pl conveyor-core -am test
 mvn -pl conveyor-service -Dspring-boot.run.profiles=demo spring-boot:run
 ```
 
-## Release flow (1.7.2 line)
+## Release flow (1.7.3 line)
 
 ```bash
 mvn release:clean
